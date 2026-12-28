@@ -1,8 +1,300 @@
 <a name="readme-top"></a>
 
-# 
+# Practice Buddy
 
-https://practiceBuddy.org
+**Use it at [bell-kevin.github.io/practiceBuddy](https://bell-kevin.github.io/practiceBuddy/).**
 
+Practice Buddy turns MusicXML or a printed sheet-music scan into an interactive
+practice player. It requires no account, keeps direct score imports on the
+device, and uses only FLOSS application components. The frontend is a static
+Vite React single-page application that GitHub Pages publishes from this
+repository. Any other static web host works too.
+
+## What works
+
+- Open `.musicxml`, `.xml`, and compressed `.mxl` scores.
+- Drag and drop a file or choose one from a phone, tablet, or computer.
+- Use the rear-camera picker on supported Android and iOS browsers.
+- Upload a PDF or image produced by a physical scanner.
+- Render notation with OpenSheetMusicDisplay.
+- Play synthesized notes with Tone.js and the browser Web Audio API.
+- Change tempo from 30 to 220 BPM, seek, restart, enable a metronome, and loop
+  a range of measures.
+- Zoom the score and export the current score as MusicXML.
+- Reopen or remove recent scores stored in the browser.
+- Try the included public-domain sample.
+
+No login, cookie session, hosted database, or Supabase project is required.
+
+## Supported inputs
+
+| Input | Where it is processed | Requires the OMR worker? |
+| --- | --- | --- |
+| `.musicxml`, `.xml` | In the browser | No |
+| `.mxl` | Decompressed in the browser | No |
+| PDF | Sent directly from the browser to the Audiveris worker | Yes |
+| PNG, JPEG, WebP, TIFF, BMP, HEIC, HEIF | Sent directly from the browser to the Audiveris worker | Yes |
+| Phone camera photo | Same direct worker path as above | Yes |
+
+Imports are limited to 25 MB. An extracted MusicXML document from an `.mxl`
+archive is limited to 40 MB.
+
+A web page cannot directly operate every physical scanner. Scan the page with
+the scanner's own software, save it as a supported PDF or image, and upload
+that file. On mobile, **Take a photo** asks the browser for its
+environment-facing camera; the exact interface is controlled by Android, iOS,
+and the browser.
+
+## Use the site
+
+1. Open Practice Buddy. There is no sign-up step.
+2. Drop a file onto **Add your score**, choose a file, use **Take a photo**, or
+   load the sample.
+3. For a photo or PDF, wait while the configured Audiveris worker recognizes
+   the page. MusicXML/MXL imports skip the network and recognition step.
+4. Press **Play**. The first press also grants the browser permission to start
+   Web Audio.
+5. Adjust the tempo, seek through the score, turn on the metronome, or select a
+   measure loop.
+
+Keyboard shortcuts in the practice view are `Space` for play/pause and `Home`
+to restart.
+
+## Architecture
+
+Practice Buddy has a fast, entirely client-side score path and an optional
+recognition path:
+
+```text
+MusicXML / XML / MXL
+  -> browser validation and optional JSZip extraction
+  -> IndexedDB on this device
+  -> MusicXML parser
+  -> OpenSheetMusicDisplay + Tone.js
+
+Camera / image / PDF
+  -> browser probes the configured worker's /health
+  -> browser POST to <worker>/recognize
+  -> Audiveris worker
+  -> Audiveris returns MXL/MusicXML
+  -> the same browser storage, rendering, and playback path
+```
+
+The static React entry point and global styles live in `src/`, with the main UI
+in `components/practice/`. Score import and on-device persistence live in
+`lib/scores/`; parsing and audio scheduling live in `lib/music/`. The
+separately deployable FLOSS recognition worker is in `omr-service/`.
+
+This split keeps MusicXML playback responsive and makes the public site a small
+set of static files. Audiveris is a JVM application with substantially higher
+CPU and memory needs, so it runs on a container host rather than inside the
+static site.
+
+## Privacy
+
+- MusicXML, XML, and MXL imports are read locally and saved only in that
+  browser's IndexedDB. They are not uploaded.
+- Recent-score storage is per browser profile and per origin. Removing a recent
+  score or choosing **Clear all** removes Practice Buddy's IndexedDB copy; it
+  does not delete the original file from the device.
+- If IndexedDB is unavailable, the current score can still open in memory but
+  may not be saved for later.
+- Photos, images, and PDFs leave the device when recognition is enabled. The
+  browser sends them directly to `VITE_OMR_SERVICE_URL`. The included worker
+  uses a unique temporary directory and removes it after the response or an
+  error.
+- A production worker host or reverse proxy may retain access logs or request
+  metadata. Configure its logging and retention policy to match the privacy
+  promise you publish.
+
+Only upload or scan music that you have the right to use.
+
+## Performance design
+
+- Direct score imports do not wait for a network round trip.
+- JSZip is loaded only for compressed MusicXML.
+- Audio scheduling and playback run in the browser.
+- Recognition uploads and results are not cached by the included worker.
+- Upload and extraction limits prevent accidentally loading extremely large
+  documents.
+
+OMR is the expensive path. For the best recognition speed, use a sharp,
+high-contrast, tightly cropped image of one straight page. A warm worker near
+the user is faster than a container that must cold-start. Give the worker
+enough CPU and memory, but keep its concurrency low to prevent simultaneous
+Audiveris jobs from exhausting the host.
+
+## Limitations
+
+- Optical music recognition is probabilistic. Always compare recognized
+  notation and playback with the source.
+- Audiveris targets printed common Western music notation. Handwritten scores
+  are not supported by the included worker.
+- Multi-page, dense, skewed, shadowed, low-resolution, or unusual scores can be
+  slow or fail.
+- Playback focuses on pitched notes, rests, ties, time signatures, parts,
+  transposition, and MusicXML tempo changes. Repeat roadmaps, dynamics,
+  articulations, ornaments, lyrics, instrument changes, and other advanced
+  engraving details may render but are not guaranteed to affect playback.
+- Playback uses a simple synthesizer; it is a practice reference, not a
+  performance-quality interpretation.
+- Browser camera capture and Web Audio behavior vary by device. HTTPS is
+  required for normal production camera behavior.
+
+## Local development
+
+### Requirements
+
+- Node.js 20.19 or newer; a current Node.js LTS release is recommended
+- npm
+- Podman (or Docker) only if local photo/PDF recognition is needed. On Windows
+  and macOS either one needs a Linux VM — WSL2 or Hyper-V — and enabling that
+  requires administrator rights.
+
+Install dependencies and start the Vite development server:
+
+```bash
+npm ci
+npm run dev
+```
+
+Open the local URL printed by Vite, normally <http://localhost:5173>.
+MusicXML, XML, MXL, local history, notation, and playback work without
+environment variables.
+
+Useful commands:
+
+```bash
+npm run dev
+npm run typecheck
+npm run build
+npm run preview
+```
+
+- `npm run dev` starts the development server.
+- `npm run typecheck` checks TypeScript without emitting files.
+- `npm run build` produces the static production site in `dist/`.
+- `npm run preview` serves the built site locally for final verification.
+
+### Optional local recognition
+
+Start the worker with [Podman](https://podman.io/), which is FLOSS
+(Apache-2.0), daemonless, and rootless:
+
+```bash
+cd omr-service
+podman compose up --build
+```
+
+Docker reads the same files; substitute `docker` for `podman` if you prefer it.
+
+No container runtime available? On Windows and macOS both Podman and Docker
+need a Linux VM, and enabling one requires administrator rights. The worker is
+only Python plus a subprocess call, so it also runs natively against an
+installed Audiveris — see [Run it without a
+container](omr-service/README.md#run-it-without-a-container-no-administrator-rights).
+
+Then run `npm run dev` in the repository root. No environment variable and no
+CORS configuration are needed: the Vite dev and preview servers proxy `/omr` to
+`http://127.0.0.1:8000`, and the app discovers the worker there on its own.
+Point the proxy somewhere else with `OMR_DEV_TARGET`.
+
+The first build downloads Audiveris and takes several minutes. The image
+targets `linux/amd64` because Audiveris publishes Ubuntu x86-64 packages only;
+on Apple Silicon it runs correctly under emulation, but slowly. See
+[`omr-service/README.md`](omr-service/README.md) for endpoint, limits, CORS, and
+production-hardening guidance.
+
+## Connecting recognition to a published site
+
+Photo and PDF recognition needs the Audiveris worker running somewhere. The app
+looks for it in this order and uses the first one that answers `GET /health`
+with a Practice Buddy worker response:
+
+| Source | Set by | Rebuild needed? |
+| --- | --- | --- |
+| This browser's saved address | **Set up recognition** in the app | No |
+| `public/omr-config.js` in the published files | Editing `omrServiceUrl` in that file | No |
+| `VITE_OMR_SERVICE_URL` | A build environment variable | Yes |
+| `/omr` on the site's own origin | A reverse proxy, or the Vite dev server | No |
+
+Anything that fails the probe is skipped, so a static host answering `/omr`
+with `index.html` is never mistaken for a worker. When nothing answers, the app
+says so up front and keeps offering MusicXML, XML, and MXL instead of accepting
+a photo and failing after the upload.
+
+The quickest route for an already-published site is to edit one line in
+`dist/omr-config.js` (or `public/omr-config.js` before deploying):
+
+```js
+window.__PRACTICE_BUDDY_CONFIG__ = { omrServiceUrl: 'https://your-worker.example' };
+```
+
+A page served over HTTPS can only reach a worker that also uses HTTPS. Deploy
+the worker behind TLS, and allow the exact site origin on it:
+
+```text
+OMR_ALLOWED_ORIGINS=https://your-practice-buddy.example
+```
+
+[`omr-service/fly.toml`](omr-service/fly.toml) is a ready configuration for one
+such host; any OCI-container host works the same way.
+
+## Publish with GitHub Pages
+
+[`.github/workflows/deploy.yml`](.github/workflows/deploy.yml) builds every push
+to `main` and publishes `dist/` at
+<https://bell-kevin.github.io/practiceBuddy/>. A copy of this repository needs
+one setting first: **Settings > Pages > Source** set to **GitHub Actions**.
+
+The build uses relative addresses, so the same `dist/` works in a folder like
+`/practiceBuddy/` and at the root of a domain.
+
+## Publish with Bolt
+
+The Vite build is static and requires no site runtime or server functions.
+Bolt/Netlify should run `npm run build` and publish `dist/`; those values are
+also checked into `netlify.toml`.
+
+1. Put this repository on public GitHub and import it as a new Bolt project.
+2. Let Bolt install dependencies and run `npm run build`.
+3. Preview the generated app, then publish it. Bolt publishes the contents of
+   `dist/`.
+4. With no environment variables, MusicXML/XML/MXL rendering and playback are
+   fully functional, and the app states plainly that photo and PDF reading is
+   off.
+5. To enable photo and PDF recognition, deploy `omr-service/` on a separate
+   container-capable host and connect it using any row of the table in
+   [Connecting recognition to a published site](#connecting-recognition-to-a-published-site).
+6. Changing `VITE_OMR_SERVICE_URL` requires a rebuild, because Vite embeds it
+   into the generated browser files at build time. Editing
+   `omr-config.js` in the published output does not.
+
+`VITE_OMR_SERVICE_URL` is public by design and must not contain credentials.
+The browser cannot safely keep an `OMR_SERVICE_TOKEN` or any other shared
+secret. Therefore, direct-browser mode must leave `OMR_SERVICE_TOKEN` unset.
+CORS controls which browser origins may read responses, but it is not
+authentication and does not block non-browser clients. Protect the public
+worker with HTTPS, strict request-size limits, per-IP rate limits, abuse
+monitoring, and a low concurrency cap at its reverse proxy.
+
+Bolt and Netlify are deployment conveniences, not proprietary application
+dependencies. The static frontend can be hosted by any static web server, and
+the worker can run on any compatible OCI-container host.
+
+## FLOSS and license
+
+Practice Buddy's original code is free/libre and open-source software licensed
+under **GNU AGPL version 3 only** (`AGPL-3.0-only`). See [LICENSE](LICENSE).
+If you run a modified version as a network service, review section 13's source
+availability requirement.
+
+Third-party components remain under their own FLOSS licenses. The main
+dependencies and source links are recorded in
+[THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md); exact versions are pinned in
+`package-lock.json` and `omr-service/requirements.txt`.
+
+Contributions are welcome through the public repository. By contributing, you
+agree to license your contribution under `AGPL-3.0-only`.
 
 <p align="right"><a href="#readme-top">back to top</a></p>

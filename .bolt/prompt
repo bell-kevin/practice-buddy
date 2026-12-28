@@ -1,0 +1,9 @@
+For all designs I ask you to make, have them be beautiful, not cookie cutter. Make webpages that are fully featured and worthy for production.
+
+This project is a static Vite React TypeScript single-page application. Keep it compatible with `npm run dev`, `npm run typecheck`, `npm run build`, and `npm run preview`. Production output must remain in `dist/`; do not add server routes or require a proprietary site runtime.
+
+MusicXML, XML, and MXL imports must stay local to the browser. Images and PDFs may be sent only to the explicitly configured `VITE_OMR_SERVICE_URL`. Treat every `VITE_` variable as public browser data; never put `OMR_SERVICE_TOKEN` or another secret in frontend code.
+
+By default, this template supports JSX syntax with Tailwind CSS classes, the shadcn/ui library, React hooks, and Lucide React for icons. Do not install other packages for UI themes, icons, etc unless absolutely necessary or I request them.
+
+Use icons from lucide-react for logos.

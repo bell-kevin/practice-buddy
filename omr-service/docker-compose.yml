@@ -1,0 +1,29 @@
+# Practice Buddy OMR worker — local, one-command run.
+# Copyright (C) 2025 Practice Buddy contributors.
+# SPDX-License-Identifier: AGPL-3.0-only
+#
+#   podman compose up --build      (FLOSS, daemonless, rootless — recommended)
+#   docker compose up --build      (identical; Docker reads the same file)
+#
+# Then run `npm run dev` in the repository root. The Vite dev server proxies
+# /omr to this container, so photo and PDF recognition works with no further
+# configuration.
+services:
+  omr:
+    build:
+      context: .
+    image: practice-buddy-omr
+    # Audiveris ships Linux packages for amd64 only. On Apple Silicon this runs
+    # under emulation: correct, but noticeably slower.
+    platform: linux/amd64
+    ports:
+      - '127.0.0.1:8000:8000'
+    environment:
+      # Exact frontend origins. The Vite dev and preview servers are listed so
+      # a direct browser-to-worker setup works without editing this file.
+      OMR_ALLOWED_ORIGINS: ${OMR_ALLOWED_ORIGINS:-http://localhost:5173,http://localhost:4173}
+      OMR_TIMEOUT_SECONDS: ${OMR_TIMEOUT_SECONDS:-240}
+      OMR_MAX_CONCURRENT_JOBS: ${OMR_MAX_CONCURRENT_JOBS:-1}
+    # Audiveris is memory-hungry; less than about 2 GB makes large pages fail.
+    mem_limit: 4g
+    restart: unless-stopped

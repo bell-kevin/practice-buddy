@@ -1,0 +1,45 @@
+# Practice Buddy OMR worker — Fly.io deployment.
+# Copyright (C) 2025 Practice Buddy contributors.
+# SPDX-License-Identifier: AGPL-3.0-only
+#
+#   fly launch --no-deploy --copy-config --name your-practice-buddy-omr
+#   fly secrets set OMR_ALLOWED_ORIGINS=https://your-practice-buddy.example
+#   fly deploy
+#
+# Fly terminates TLS, so the worker is reachable over HTTPS, which a browser on
+# an HTTPS page requires. Any other container host works the same way.
+app = 'practice-buddy-omr'
+primary_region = 'ord'
+
+[build]
+  dockerfile = 'Dockerfile'
+
+[env]
+  OMR_TIMEOUT_SECONDS = '240'
+  OMR_MAX_CONCURRENT_JOBS = '1'
+
+[http_service]
+  internal_port = 8000
+  force_https = true
+  # Recognition is bursty and single-page. Stopping idle machines keeps the
+  # cost near zero; the first request after a stop pays the start-up time.
+  auto_stop_machines = 'suspend'
+  auto_start_machines = true
+  min_machines_running = 0
+
+  [http_service.concurrency]
+    type = 'requests'
+    hard_limit = 2
+    soft_limit = 1
+
+  [[http_service.checks]]
+    grace_period = '45s'
+    interval = '30s'
+    method = 'GET'
+    timeout = '5s'
+    path = '/health'
+
+[[vm]]
+  # Audiveris needs real memory. 1 GB is not enough for a full page.
+  size = 'performance-1x'
+  memory = '4gb'

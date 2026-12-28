@@ -1,0 +1,10 @@
+__pycache__
+*.pyc
+.env
+.venv
+
+# Deployment and documentation files are not needed inside the image, and
+# editing them should not invalidate the build cache.
+README.md
+docker-compose.yml
+fly.toml
