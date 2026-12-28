@@ -1,0 +1,16 @@
+# hadolint configuration for the Practice Buddy OMR worker.
+# Copyright (C) 2025 Practice Buddy contributors.
+# SPDX-License-Identifier: AGPL-3.0-only
+#
+# Lint this image definition without a container runtime:
+#   hadolint omr-service/Dockerfile
+ignored:
+  # DL3008 "pin versions in apt-get install".
+  #
+  # Ubuntu's archive keeps only the current version of each package, so pinning
+  # `apt-get install foo=1.2.3` makes the build fail as soon as a security
+  # update lands upstream. That trades a real, recurring breakage for a small
+  # reproducibility gain. The base image tag (ubuntu:24.04) and the Audiveris
+  # version (ARG AUDIVERIS_VERSION) are pinned instead, which is where the
+  # behaviour of this image actually comes from.
+  - DL3008
