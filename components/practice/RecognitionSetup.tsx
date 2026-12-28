@@ -10,14 +10,14 @@ import {
   type OmrAvailability,
 } from '@/lib/scores/omr';
 
-const SOURCE_URL = 'https://github.com/bell-kevin/practiceBuddyBolt';
+const SOURCE_URL = 'https://github.com/bell-kevin/practiceBuddy';
 const WORKER_DOC_URL = `${SOURCE_URL}/blob/main/omr-service/README.md`;
 
 // Podman is the default here because it is FLOSS end to end, daemonless, and
 // rootless. Docker reads the same files if that is what a reader already has.
 const RUN_COMMAND = [
-  'git clone https://github.com/bell-kevin/practiceBuddyBolt',
-  'cd practiceBuddyBolt/omr-service',
+  'git clone https://github.com/bell-kevin/practiceBuddy',
+  'cd practiceBuddy/omr-service',
   'podman compose up --build',
 ].join('\n');
 

@@ -24,7 +24,7 @@ from fastapi.responses import FileResponse
 logger = logging.getLogger("practice-buddy.omr")
 logging.basicConfig(level=os.environ.get("OMR_LOG_LEVEL", "INFO"))
 
-SOURCE_URL = "https://github.com/bell-kevin/practiceBuddyBolt"
+SOURCE_URL = "https://github.com/bell-kevin/practiceBuddy"
 MAX_UPLOAD_BYTES = 25 * 1024 * 1024
 ALLOWED_SUFFIXES = {
     ".pdf", ".png", ".jpg", ".jpeg", ".webp", ".tif", ".tiff", ".bmp", ".heic", ".heif"

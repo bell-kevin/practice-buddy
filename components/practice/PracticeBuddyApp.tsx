@@ -79,7 +79,7 @@ const SCORE_ONLY_FILES = '.musicxml,.mxl,.xml';
 const ALL_SUPPORTED_FILES =
   '.musicxml,.mxl,.xml,.pdf,.png,.jpg,.jpeg,.webp,.tif,.tiff,.bmp,.heic,.heif,application/pdf,image/*';
 
-const SOURCE_URL = 'https://github.com/bell-kevin/practiceBuddyBolt';
+const SOURCE_URL = 'https://github.com/bell-kevin/practiceBuddy';
 
 const RECOGNITION_OFFLINE_MESSAGE =
   'Photos and PDFs need the Audiveris recognition service, which is not connected to this browser yet. MusicXML, XML, and MXL files open right away.';
