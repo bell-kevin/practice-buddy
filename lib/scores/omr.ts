@@ -1,17 +1,17 @@
 /**
- * Resolution and client for the optional Audiveris recognition worker.
+ * Resolution and client for the optional Audiveris recognition worker, which
+ * whoever publishes the site can set up. Visitors never have to: without a
+ * worker, their own browser reads the page (see scan.ts).
  *
- * `VITE_OMR_SERVICE_URL` is baked in at build time, so a static deploy that was
- * built without it can never reach a worker. Three later-binding sources are
- * checked first so an already-published build can be pointed at a worker
- * without rebuilding.
+ * `VITE_OMR_SERVICE_URL` is baked in at build time, so `public/omr-config.js`
+ * is checked first. It can point a published build at a worker without a
+ * rebuild.
  */
 
-const STORAGE_KEY = 'practice-buddy:omr-service-url';
 const SAME_ORIGIN_PATH = '/omr';
 const PROBE_TIMEOUT_MS = 8000;
 
-export type OmrEndpointOrigin = 'user' | 'runtime' | 'build' | 'same-origin';
+export type OmrEndpointOrigin = 'runtime' | 'build' | 'same-origin';
 
 export interface OmrEndpoint {
   url: string;
@@ -49,7 +49,7 @@ export function normalizeOmrUrl(raw: string | undefined | null): string | null {
   if (explicitScheme && explicitScheme !== 'http' && explicitScheme !== 'https') return null;
 
   // A bare host gets https, except for loopback names, which are never served
-  // over TLS in the local `docker compose` setup this dialog describes.
+  // over TLS in the local `docker compose` setup that omr-service/ describes.
   const isLoopback = /^(localhost|127\.0\.0\.1|\[::1\])(:|\/|$)/i.test(trimmed);
   const withScheme = explicitScheme
     ? trimmed
@@ -69,38 +69,10 @@ export function normalizeOmrUrl(raw: string | undefined | null): string | null {
   return `${parsed.origin}${path}`;
 }
 
-function readStoredUrl(): string | null {
-  try {
-    return normalizeOmrUrl(window.localStorage.getItem(STORAGE_KEY));
-  } catch {
-    // Private browsing can throw on localStorage access.
-    return null;
-  }
-}
-
-/** Persists a worker address for this browser, or clears it when given null. */
-export function setUserOmrUrl(raw: string | null): string | null {
-  const normalized = raw === null ? null : normalizeOmrUrl(raw);
-  try {
-    if (normalized) {
-      window.localStorage.setItem(STORAGE_KEY, normalized);
-    } else {
-      window.localStorage.removeItem(STORAGE_KEY);
-    }
-  } catch {
-    // A rejected write still leaves the value usable for this session.
-  }
-  return normalized;
-}
-
-export function getUserOmrUrl(): string | null {
-  return readStoredUrl();
-}
-
 /**
- * Candidate workers in priority order: this browser's saved address, the
- * editable `public/omr-config.js` shipped with the build, the build-time
- * variable, then a same-origin path for hosts that reverse-proxy the worker.
+ * Candidate workers in priority order: the editable `public/omr-config.js`
+ * shipped with the build, the build-time variable, then a same-origin path for
+ * hosts that reverse-proxy the worker.
  */
 export function omrEndpointCandidates(): OmrEndpoint[] {
   const candidates: OmrEndpoint[] = [];
@@ -110,7 +82,6 @@ export function omrEndpointCandidates(): OmrEndpoint[] {
     }
   };
 
-  push(readStoredUrl(), 'user');
   push(normalizeOmrUrl(window.__PRACTICE_BUDDY_CONFIG__?.omrServiceUrl), 'runtime');
   push(normalizeOmrUrl(import.meta.env.VITE_OMR_SERVICE_URL), 'build');
   push(`${window.location.origin}${SAME_ORIGIN_PATH}`, 'same-origin');

@@ -45,6 +45,8 @@ export default function SheetMusicDisplay({
           drawSubtitle: false,
           drawComposer: false,
           drawingParameters: 'compacttight',
+          // Scanned scores come without beams, which leaves a flag on every note.
+          autoBeam: !musicXml.includes('<beam'),
           followCursor: true,
           cursorsOptions: [
             {
