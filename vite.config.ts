@@ -22,6 +22,9 @@ const omrProxy = {
 };
 
 export default defineConfig({
+  // Relative addresses let one build run at the root of a domain and in a
+  // folder, which is where GitHub Pages puts it (/practiceBuddy/).
+  base: './',
   plugins: [react()],
   server: {
     watch: {

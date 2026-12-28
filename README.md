@@ -2,13 +2,13 @@
 
 # Practice Buddy
 
-https://practiceBuddy.org
+**Use it at [bell-kevin.github.io/practiceBuddy](https://bell-kevin.github.io/practiceBuddy/).**
 
 Practice Buddy turns MusicXML or a printed sheet-music scan into an interactive
 practice player. It requires no account, keeps direct score imports on the
 device, and uses only FLOSS application components. The frontend is a static
-Vite React single-page application that can be published by Bolt or any static
-web host.
+Vite React single-page application that GitHub Pages publishes from this
+repository. Any other static web host works too.
 
 ## What works
 
@@ -239,6 +239,16 @@ OMR_ALLOWED_ORIGINS=https://your-practice-buddy.example
 
 [`omr-service/fly.toml`](omr-service/fly.toml) is a ready configuration for one
 such host; any OCI-container host works the same way.
+
+## Publish with GitHub Pages
+
+[`.github/workflows/deploy.yml`](.github/workflows/deploy.yml) builds every push
+to `main` and publishes `dist/` at
+<https://bell-kevin.github.io/practiceBuddy/>. A copy of this repository needs
+one setting first: **Settings > Pages > Source** set to **GitHub Actions**.
+
+The build uses relative addresses, so the same `dist/` works in a folder like
+`/practiceBuddy/` and at the root of a domain.
 
 ## Publish with Bolt
 

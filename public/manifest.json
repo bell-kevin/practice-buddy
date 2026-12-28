@@ -2,14 +2,14 @@
   "name": "Practice Buddy",
   "short_name": "Practice Buddy",
   "description": "Turn sheet music into sound with private-first practice tools.",
-  "start_url": "/",
+  "start_url": ".",
   "display": "standalone",
   "background_color": "#f6f1e7",
   "theme_color": "#f6f1e7",
   "orientation": "any",
   "icons": [
     {
-      "src": "/icon.svg",
+      "src": "icon.svg",
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "any maskable"

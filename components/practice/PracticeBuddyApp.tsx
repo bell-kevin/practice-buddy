@@ -290,7 +290,7 @@ export default function PracticeBuddyApp() {
     });
 
     try {
-      const response = await fetch('/sample.musicxml');
+      const response = await fetch(`${import.meta.env.BASE_URL}sample.musicxml`);
       if (!response.ok) throw new Error('The sample score is unavailable.');
       const xml = await response.text();
       const score = createStoredScore(
