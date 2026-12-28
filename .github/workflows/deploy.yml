@@ -30,22 +30,23 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run build
-      # Temporary: the scanning test at /practiceBuddy/scan-test/, from its own
-      # branch. The app is already built above, and still publishes if this fails.
-      - uses: actions/checkout@v7
+      - id: pages
+        uses: actions/configure-pages@v6
+      # A page that was opened before this update still asks for the files of the
+      # version it came from, so those are published along with the new ones.
+      - name: Keep the files of the version that is live now
         continue-on-error: true
-        with:
-          ref: scan-in-browser
-          path: scan-test
-      - continue-on-error: true
         run: |
-          cd scan-test
-          # Keep its scores apart from the ones people saved in the app.
-          sed -i "s|'practice-buddy'|'practice-buddy-scan-test'|" lib/scores/library.ts
-          npm ci --ignore-scripts && npm run build
-          sed -i 's|<title>|<meta name="robots" content="noindex" /><title>Scanning test: |' dist/index.html
-          mv dist ../dist/scan-test
-      - uses: actions/configure-pages@v6
+          mkdir live && cd live
+          curl -fsSo index.html "$SITE/"
+          for round in 1 2 3; do
+            for file in $(grep -ohE '[A-Za-z0-9_.-]+-[A-Za-z0-9_-]{8}\.(js|mjs|css|wasm|png)' * | sort -u); do
+              [ -e "$file" ] || [ -e "../dist/assets/$file" ] || curl -fsSo "$file" "$SITE/assets/$file" || true
+            done
+          done
+          rm index.html && cp -v ./* ../dist/assets/
+        env:
+          SITE: ${{ steps.pages.outputs.base_url }}
       - uses: actions/upload-pages-artifact@v5
         with:
           path: dist

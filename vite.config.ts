@@ -35,13 +35,24 @@ export default defineConfig({
   preview: {
     proxy: omrProxy,
   },
+  // homr-web finds its Web Worker and onnxruntime its .wasm files relative to
+  // their own modules, which pre-bundling for the dev server would move.
+  optimizeDeps: {
+    exclude: ['homr-web', 'onnxruntime-web'],
+    include: ['homr-web > @techstark/opencv-js'],
+  },
+  // One file per worker: split up, OpenCV's chunk loads the worker's entry again.
+  worker: {
+    format: 'es',
+    rolldownOptions: { output: { inlineDynamicImports: true } },
+  },
   resolve: {
     alias: {
       '@': fileURLToPath(new URL('.', import.meta.url)),
     },
   },
   build: {
-    target: 'es2020',
+    target: 'es2022',
     sourcemap: true,
   },
 });
