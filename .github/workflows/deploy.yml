@@ -30,6 +30,21 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run build
+      # Temporary: the scanning test at /practiceBuddy/scan-test/, from its own
+      # branch. The app is already built above, and still publishes if this fails.
+      - uses: actions/checkout@v7
+        continue-on-error: true
+        with:
+          ref: scan-in-browser
+          path: scan-test
+      - continue-on-error: true
+        run: |
+          cd scan-test
+          # Keep its scores apart from the ones people saved in the app.
+          sed -i "s|'practice-buddy'|'practice-buddy-scan-test'|" lib/scores/library.ts
+          npm ci --ignore-scripts && npm run build
+          sed -i 's|<title>|<meta name="robots" content="noindex" /><title>Scanning test: |' dist/index.html
+          mv dist ../dist/scan-test
       - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v5
         with:
