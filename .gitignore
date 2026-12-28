@@ -12,6 +12,7 @@
 /.next/
 /out/
 /dist
+/public/reader
 
 # misc
 .DS_Store

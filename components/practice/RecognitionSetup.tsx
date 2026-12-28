@@ -131,11 +131,9 @@ export function RecognitionSetup({
           Reading photos and PDFs
         </h2>
         <p className="mt-3 text-sm leading-6 text-[hsl(var(--ink-soft))]">
-          MusicXML opens instantly in your browser. A photo or PDF is a picture of
-          music, so turning it into notes needs Audiveris — a free software
-          recognition engine that is too heavy to run in a browser tab. Practice
-          Buddy ships it as a container you run yourself, so your pages never pass
-          through anyone else&rsquo;s server.
+          Practice Buddy reads photos and PDFs in this browser. If you would rather
+          use Audiveris, a larger free software engine, you can run it yourself and
+          connect it here. Your pages then go to your own service and nowhere else.
         </p>
 
         {connected && (
@@ -149,7 +147,7 @@ export function RecognitionSetup({
           <li>
             <p className="text-sm font-bold">1. Start the recognition service</p>
             <p className="mt-1 text-sm leading-6 text-[hsl(var(--ink-soft))]">
-              Needs Podman or Docker. Run every line — the second one only works
+              Needs Podman or Docker. Run every line, because the second one only works
               after the first creates the folder.
             </p>
             <div className="mt-2 rounded-2xl border border-[hsl(var(--ink)/0.12)] bg-[hsl(var(--paper))]">
@@ -189,7 +187,7 @@ export function RecognitionSetup({
             {isSecurePage && (
               <p className="mt-2 rounded-xl bg-[hsl(var(--sun)/0.18)] px-3 py-2 text-xs leading-5">
                 This page is served over HTTPS, so it cannot reach a service on your
-                own computer. Put the worker on a container host with HTTPS —{' '}
+                own computer. Put the worker on a container host with HTTPS:{' '}
                 <a
                   className="font-semibold underline decoration-1 underline-offset-2"
                   href={WORKER_DOC_URL}
@@ -267,7 +265,7 @@ export function RecognitionSetup({
           >
             Read the worker setup guide
           </a>
-          , or keep using MusicXML, XML, and MXL files — those never leave your device.
+          , or let this browser read your pages, which then never leave your device.
         </p>
       </div>
     </div>

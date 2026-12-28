@@ -15,7 +15,6 @@ import {
   LockKeyhole,
   Music2,
   Play,
-  Plug,
   ScanLine,
   ShieldCheck,
   Sparkles,
@@ -54,6 +53,7 @@ import {
   resolveOmrService,
   type OmrAvailability,
 } from '@/lib/scores/omr';
+import { readScan } from '@/lib/scores/scan';
 import type { RecentScore, StoredScore } from '@/lib/scores/types';
 
 const PracticeWorkspace = lazy(() => import('./PracticeWorkspace'));
@@ -75,14 +75,10 @@ type ProcessingState = {
   stage: 1 | 2 | 3;
 } | null;
 
-const SCORE_ONLY_FILES = '.musicxml,.mxl,.xml';
-const ALL_SUPPORTED_FILES =
+const SUPPORTED_FILES =
   '.musicxml,.mxl,.xml,.pdf,.png,.jpg,.jpeg,.webp,.tif,.tiff,.bmp,.heic,.heif,application/pdf,image/*';
 
 const SOURCE_URL = 'https://github.com/bell-kevin/practiceBuddy';
-
-const RECOGNITION_OFFLINE_MESSAGE =
-  'Photos and PDFs need the Audiveris recognition service, which is not connected to this browser yet. MusicXML, XML, and MXL files open right away.';
 
 function sourceLabel(source: RecentScore['source']) {
   if (source === 'scan') return 'Recognized scan';
@@ -116,9 +112,6 @@ export default function PracticeBuddyApp() {
   const [setupOpen, setSetupOpen] = useState(false);
   const [canCancel, setCanCancel] = useState(false);
 
-  const recognitionReady = omr.state === 'ready';
-  const recognitionChecking = omr.state === 'checking';
-
   const refreshRecents = useCallback(async () => {
     try {
       setRecentScores(await listRecentScores());
@@ -133,8 +126,8 @@ export default function PracticeBuddyApp() {
     refreshRecents();
   }, [refreshRecents]);
 
-  // Probing on load lets the page offer photo and PDF import honestly instead
-  // of accepting a scan and failing after the upload.
+  // Photos and PDFs are read in this browser unless someone has connected an
+  // Audiveris service of their own, which then takes over.
   useEffect(() => {
     const controller = new AbortController();
     let active = true;
@@ -178,52 +171,42 @@ export default function PracticeBuddyApp() {
 
   const recognizeScan = useCallback(
     async (file: File) => {
-      setScanError(null);
-      setProcessing({
-        title: 'Preparing your scan',
-        detail: 'Making sure Audiveris is reachable before your page is uploaded…',
-        stage: 1,
-      });
-
-      // The page-load probe can be stale, so re-check only when it did not
-      // find a worker; a worker may have started since then.
-      let availability = omr;
-      if (availability.state !== 'ready') {
-        availability = await resolveOmrService();
-        setOmr(availability);
-      }
-
-      if (availability.state !== 'ready') {
-        setProcessing(null);
-        setScanError(
-          availability.state === 'unreachable'
-            ? `${availability.reason} Photos and PDFs need that service; MusicXML, XML, and MXL still open right away.`
-            : RECOGNITION_OFFLINE_MESSAGE
-        );
-        return;
-      }
-
       const controller = new AbortController();
       abortRef.current = controller;
       setCanCancel(true);
+      setScanError(null);
+      const startedAt = Date.now();
 
       try {
-        setProcessing({
-          title: 'Reading the notation',
-          detail:
-            'Audiveris is finding staves, notes, rhythms, and voices. A clear single page works best.',
-          stage: 2,
-        });
-
-        const recognized = await recognizeWithWorker(
-          availability.endpoint.url,
-          file,
-          controller.signal
-        );
-        const xml = await fileToMusicXml(recognized.blob, recognized.fileName);
+        let xml: string;
+        if (omr.state === 'ready') {
+          setProcessing({
+            title: 'Reading the notation',
+            detail:
+              'Audiveris is finding staves, notes, rhythms, and voices. A clear single page works best.',
+            stage: 2,
+          });
+          const recognized = await recognizeWithWorker(
+            omr.endpoint.url,
+            file,
+            controller.signal
+          );
+          xml = await fileToMusicXml(recognized.blob, recognized.fileName);
+        } else {
+          setProcessing({
+            title: 'Opening your page',
+            detail: 'It stays on this device.',
+            stage: 1,
+          });
+          xml = await readScan(file, {
+            signal: controller.signal,
+            onStep: (step) => setProcessing({ ...step, stage: 2 }),
+          });
+        }
         const score = createStoredScore(xml, file.name, 'scan', true);
         await finishImport(score);
-        toast.success('Scan recognized. Compare the playback with your original page.');
+        const seconds = Math.round((Date.now() - startedAt) / 1000);
+        toast.success(`Read in ${seconds} seconds. Compare the playback with your original page.`);
       } catch (error) {
         // `fetch` rejects with a DOMException on abort, so match on the name
         // rather than on the constructor.
@@ -361,7 +344,7 @@ export default function PracticeBuddyApp() {
       <input
         ref={fileInputRef}
         type="file"
-        accept={recognitionReady ? ALL_SUPPORTED_FILES : SCORE_ONLY_FILES}
+        accept={SUPPORTED_FILES}
         className="sr-only"
         onChange={(event) => {
           handleFile(event.target.files?.[0]);
@@ -476,31 +459,16 @@ export default function PracticeBuddyApp() {
               <div className="grid gap-3">
                 <button
                   type="button"
-                  onClick={() =>
-                    recognitionReady ? cameraInputRef.current?.click() : setSetupOpen(true)
-                  }
-                  aria-describedby={
-                    !recognitionChecking && !recognitionReady ? 'recognition-state' : undefined
-                  }
+                  onClick={() => cameraInputRef.current?.click()}
                   className="group flex min-h-[94px] items-center gap-4 rounded-2xl border border-[hsl(var(--ink)/0.12)] bg-[hsl(var(--paper)/0.68)] p-4 text-left transition hover:-translate-y-0.5 hover:border-[hsl(var(--coral)/0.55)] hover:bg-white hover:shadow-md sm:p-5"
                 >
-                  <span
-                    className={`grid h-12 w-12 shrink-0 place-items-center rounded-2xl text-white shadow-sm ${
-                      recognitionReady
-                        ? 'bg-[hsl(var(--coral))]'
-                        : 'bg-[hsl(var(--coral)/0.45)]'
-                    }`}
-                  >
+                  <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-[hsl(var(--coral))] text-white shadow-sm">
                     <Camera className="h-5 w-5" />
                   </span>
                   <span className="min-w-0 flex-1">
                     <span className="block font-bold">Take a photo</span>
                     <span className="mt-1 block text-sm leading-5 text-[hsl(var(--ink-soft))]">
-                      {recognitionChecking
-                        ? 'Checking whether recognition is available…'
-                        : recognitionReady
-                          ? 'Use your phone’s rear camera'
-                          : 'Needs the recognition service — set it up'}
+                      Use your phone’s rear camera
                     </span>
                   </span>
                   <ChevronRight className="h-5 w-5 text-[hsl(var(--ink-soft))] transition-transform group-hover:translate-x-1" />
@@ -522,9 +490,7 @@ export default function PracticeBuddyApp() {
                       </span>
                     </span>
                     <span className="mt-1 block text-sm leading-5 text-[hsl(var(--ink-soft))]">
-                      {recognitionReady
-                        ? 'PDF, image, MusicXML, XML, or MXL'
-                        : 'MusicXML, XML, or MXL'}
+                      PDF, image, MusicXML, XML, or MXL
                     </span>
                   </span>
                   <ChevronRight className="h-5 w-5 text-[hsl(var(--ink-soft))] transition-transform group-hover:translate-x-1" />
@@ -544,38 +510,9 @@ export default function PracticeBuddyApp() {
               </div>
 
               <p className="mt-4 text-center text-xs leading-5 text-[hsl(var(--ink-soft))]">
-                {recognitionReady
-                  ? 'Drop a file here, or use a physical scanner first and upload its PDF or image.'
-                  : 'Drop a MusicXML, XML, or MXL file here.'}
+                Photos and PDFs are read on this device. The first one downloads the
+                music reader, 100 to 200 MB, so Wi-Fi is best.
               </p>
-
-              {!recognitionChecking && !recognitionReady && (
-                <div
-                  id="recognition-state"
-                  className="mt-4 rounded-2xl border border-[hsl(var(--ink)/0.12)] bg-[hsl(var(--paper)/0.72)] p-4 text-sm leading-6"
-                >
-                  <div className="flex gap-3">
-                    <Plug className="mt-0.5 h-5 w-5 shrink-0 text-[hsl(var(--ink-soft))]" />
-                    <div className="min-w-0">
-                      <p className="font-bold text-[hsl(var(--ink))]">
-                        Photo and PDF reading is off
-                      </p>
-                      <p className="mt-1 text-[hsl(var(--ink-soft))]">
-                        {omr.state === 'unreachable'
-                          ? omr.reason
-                          : 'Turning a picture of music into notes needs the Audiveris service, which you run yourself. Scores in MusicXML, XML, or MXL open here instantly.'}
-                      </p>
-                      <button
-                        type="button"
-                        onClick={() => setSetupOpen(true)}
-                        className="mt-2 font-bold text-[hsl(var(--mint))] underline decoration-2 underline-offset-4"
-                      >
-                        Set up recognition
-                      </button>
-                    </div>
-                  </div>
-                </div>
-              )}
 
               {scanError && (
                 <div
@@ -598,15 +535,13 @@ export default function PracticeBuddyApp() {
                         >
                           Choose another file
                         </button>
-                        {!recognitionReady && (
-                          <button
-                            type="button"
-                            onClick={() => setSetupOpen(true)}
-                            className="font-bold text-[hsl(var(--coral-dark))] underline decoration-2 underline-offset-4"
-                          >
-                            Set up recognition
-                          </button>
-                        )}
+                        <button
+                          type="button"
+                          onClick={() => setSetupOpen(true)}
+                          className="font-bold text-[hsl(var(--coral-dark))] underline decoration-2 underline-offset-4"
+                        >
+                          Use your own recognition service
+                        </button>
                       </div>
                     </div>
                   </div>
@@ -689,8 +624,8 @@ export default function PracticeBuddyApp() {
                 From page to practice in three beats.
               </h2>
               <p className="mt-6 max-w-md leading-7 text-[hsl(var(--ink-soft))]">
-                The fast route stays in your browser. Recognition is there when the
-                score only exists on paper.
+                It all happens in your browser, even when the score only exists on
+                paper.
               </p>
             </div>
 
@@ -706,7 +641,7 @@ export default function PracticeBuddyApp() {
                   number: '02',
                   icon: ScanLine,
                   title: 'Read the notes',
-                  text: 'MusicXML opens locally. Printed pages use the optional FLOSS recognizer.',
+                  text: 'Everything is read in your browser, printed pages included.',
                 },
                 {
                   number: '03',
@@ -794,13 +729,12 @@ export default function PracticeBuddyApp() {
             <article className="rounded-[2rem] bg-[hsl(var(--mint))] p-8 text-white lg:col-span-2 sm:p-10">
               <LockKeyhole className="h-8 w-8" />
               <h2 className="font-display mt-12 max-w-xl text-4xl font-medium leading-tight sm:text-5xl">
-                Your MusicXML stays on your device.
+                Your music stays on your device.
               </h2>
               <p className="mt-5 max-w-2xl leading-7 text-white/78">
-                Direct score files are parsed, rendered, played, and saved in your
-                browser. No account and no database. Photos and PDFs are sent only when
-                recognition is enabled, processed in temporary storage, then deleted by
-                the included worker.
+                Scores, photos, and PDFs are read, played, and saved in your browser. No
+                account and no database. A photo or PDF leaves your device only if you
+                connect a recognition service of your own.
               </p>
             </article>
             <article className="rounded-[2rem] border border-[hsl(var(--ink)/0.12)] bg-[hsl(var(--card))] p-8 sm:p-10">
@@ -808,7 +742,7 @@ export default function PracticeBuddyApp() {
               <h3 className="mt-12 text-xl font-bold">A useful boundary</h3>
               <p className="mt-4 text-sm leading-6 text-[hsl(var(--ink-soft))]">
                 Optical recognition is an estimate. It can miss notes, voices, rhythms,
-                repeats, and markings—especially in handwriting or shadowed photos.
+                repeats, and markings, especially in handwriting or shadowed photos.
                 Always compare playback with the original.
               </p>
             </article>
@@ -826,9 +760,34 @@ export default function PracticeBuddyApp() {
                 Keep it, study it, improve it, share it.
               </h2>
               <p className="mt-5 max-w-2xl leading-7 text-[hsl(var(--ink-soft))]">
-                Practice Buddy is licensed AGPLv3. The browser app, playback stack, and
-                optional Audiveris recognition worker use FLOSS components with source
-                available for public collaboration.
+                Practice Buddy is licensed AGPLv3 and built from free software. Photos and
+                PDFs are read with{' '}
+                <a
+                  className="font-semibold underline decoration-1 underline-offset-2 hover:text-[hsl(var(--ink))]"
+                  href="https://github.com/liebharc/homr"
+                  target="_blank"
+                  rel="noreferrer noopener"
+                >
+                  homr
+                </a>
+                , whose recognition models are shared under{' '}
+                <a
+                  className="font-semibold underline decoration-1 underline-offset-2 hover:text-[hsl(var(--ink))]"
+                  href="https://creativecommons.org/licenses/by-sa/4.0/"
+                  target="_blank"
+                  rel="noreferrer noopener"
+                >
+                  CC BY-SA 4.0
+                </a>
+                .{' '}
+                <a
+                  className="font-semibold underline decoration-1 underline-offset-2 hover:text-[hsl(var(--ink))]"
+                  href={`${import.meta.env.BASE_URL}reader/credits.txt`}
+                  target="_blank"
+                  rel="noreferrer noopener"
+                >
+                  All credits
+                </a>
               </p>
             </div>
             <div className="flex flex-wrap gap-3">
