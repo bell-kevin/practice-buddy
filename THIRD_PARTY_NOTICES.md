@@ -30,9 +30,9 @@ Additional UI and utility packages listed in `package.json` and their
 transitive dependencies retain the notices and FLOSS license terms included in
 their npm distributions.
 
-All 147 installed npm packages were audited by reading each package's own
-metadata and license file. Every one is FLOSS, and none is incompatible with
-`AGPL-3.0-only`:
+Before the music reader below was added, all 147 installed npm packages were
+audited by reading each package's own metadata and license file. Every one is
+FLOSS, and none is incompatible with `AGPL-3.0-only`:
 
 | Declared license | Packages | Relationship to AGPL-3.0-only |
 | --- | --- | --- |
@@ -54,6 +54,42 @@ unmodified that is not linked into the shipped bundle.
 Some packages — chiefly the Radix UI primitives — declare MIT in their
 metadata without shipping a `LICENSE` file. Their copyright notices are
 retained through this document and their published metadata.
+
+The music reader brought in 22 more packages, whose declared licenses are
+BSD-3-Clause (11), Apache-2.0 (4), MIT (3), ISC (2), AGPL-3.0-only (1, homr-web),
+and the Unlicense (1), all compatible with `AGPL-3.0-only`. npm also installs
+`@napi-rs/canvas` (MIT), an optional part of PDF.js that browsers never load.
+
+## Music reader in the browser
+
+Photos and PDFs are read on the visitor's own device by the software and
+recognition models below. The models are downloaded unchanged when the site is
+built, checked against a fixed SHA-256, and served with the site.
+
+| Component | Purpose | License | Source |
+| --- | --- | --- | --- |
+| homr-web | Optical music recognition in the browser, a TypeScript port of homr | AGPL-3.0-only | [jymen/homr-web](https://github.com/jymen/homr-web) |
+| homr, by Christian Liebhardt | The recognition method that homr-web ports | AGPL-3.0 | [liebharc/homr](https://github.com/liebharc/homr) |
+| oemer | Basis of homr's segmentation models | MIT | [BreezeWhite/oemer](https://github.com/BreezeWhite/oemer) |
+| Polyphonic-TrOMR | Basis of homr's transformer | Apache-2.0 | [NetEase/Polyphonic-TrOMR](https://github.com/NetEase/Polyphonic-TrOMR) |
+| ONNX Runtime Web | Runs the models | MIT | [microsoft/onnxruntime](https://github.com/microsoft/onnxruntime) |
+| OpenCV, as `@techstark/opencv-js` | Image processing | Apache-2.0 | [opencv/opencv](https://github.com/opencv/opencv), [TechStark/opencv-js](https://github.com/TechStark/opencv-js) |
+| delaunator and robust-predicates | Geometry | ISC and the Unlicense | [mapbox/delaunator](https://github.com/mapbox/delaunator) |
+| Clipper, by Angus Johnson | Polygon offsets, ported inside homr-web | BSL-1.0 | [angusj.com](http://www.angusj.com/delphi/clipper.php) |
+| PDF.js, as `pdfjs-dist` | Opens PDF pages | Apache-2.0 | [mozilla/pdf.js](https://github.com/mozilla/pdf.js) |
+
+Recognition models:
+
+- homr model weights by the homr contributors,
+  <https://github.com/liebharc/homr>, licensed under
+  [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+- Text models from [PaddleOCR](https://github.com/PaddlePaddle/PaddleOCR), as
+  published by [RapidOCR](https://github.com/RapidAI/RapidOCR), licensed under
+  Apache-2.0.
+- Tab digit classifier by the homr-web project, trained on the MNIST database
+  of handwritten digits by Yann LeCun, Corinna Cortes, and Christopher J.C.
+  Burges, licensed under
+  [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/).
 
 ## Optional OMR worker
 
