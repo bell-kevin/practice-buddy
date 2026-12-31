@@ -18,7 +18,7 @@ repository. Any other static web host works too.
 - Open a PDF or image produced by a physical scanner.
 - Read photos and PDFs of printed music right in the browser, with no server.
 - Render notation with OpenSheetMusicDisplay.
-- Play synthesized notes with Tone.js and the browser Web Audio API.
+- Hear it on a recorded grand piano, with Tone.js and the browser Web Audio API.
 - Change tempo from 30 to 220 BPM, seek, restart, enable a metronome, and loop
   a range of measures.
 - Zoom the score and export the current score as MusicXML.
@@ -157,8 +157,9 @@ Audiveris jobs from exhausting the host.
   transposition, and MusicXML tempo changes. Repeat roadmaps, dynamics,
   articulations, ornaments, lyrics, instrument changes, and other advanced
   engraving details may render but are not guaranteed to affect playback.
-- Playback uses a simple synthesizer; it is a practice reference, not a
-  performance-quality interpretation.
+- Playback uses one recorded piano at one loudness, for every instrument; it is a
+  practice reference, not a performance-quality interpretation. A simple
+  synthesizer plays when the recordings (1.1 MB) cannot be downloaded.
 - Browser camera capture and Web Audio behavior vary by device. HTTPS is
   required for normal production camera behavior.
 

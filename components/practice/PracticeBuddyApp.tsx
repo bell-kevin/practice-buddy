@@ -799,6 +799,15 @@ export default function PracticeBuddyApp() {
                 >
                   CC BY-SA 4.0
                 </a>
+                . The piano was recorded by Alexander Holm and is shared under{' '}
+                <a
+                  className="font-semibold underline decoration-1 underline-offset-2 hover:text-[hsl(var(--ink))]"
+                  href="https://creativecommons.org/licenses/by/3.0/"
+                  target="_blank"
+                  rel="noreferrer noopener"
+                >
+                  CC BY 3.0
+                </a>
                 .{' '}
                 <a
                   className="font-semibold underline decoration-1 underline-offset-2 hover:text-[hsl(var(--ink))]"
