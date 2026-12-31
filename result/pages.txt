@@ -1,0 +1,70 @@
+/tmp/cello/bwv1007-viola-let.pdf
+/tmp/cello/bwv1007-let.pdf
+out/cello-mids/bwv1007-viola-1.mid
+out/cello-mids/bwv1007.mid
+out/cello-mids/bwv1007-3.mid
+out/cello-mids/bwv1007-viola-5.mid
+out/cello-mids/bwv1007-viola.mid
+out/cello-mids/bwv1007-5.mid
+out/cello-mids/bwv1007-viola-4.mid
+out/cello-mids/bwv1007-2.mid
+out/cello-mids/bwv1007-viola-3.mid
+out/cello-mids/bwv1007-4.mid
+out/cello-mids/bwv1007-viola-6.mid
+out/cello-mids/bwv1007-1.mid
+out/cello-mids/bwv1007-viola-2.mid
+out/cello-mids/bwv1007-6.mid
+using /tmp/cello/bwv1007-let.pdf
+
+Running kernel seems to be up-to-date.
+
+Restarting services...
+
+Service restarts being deferred:
+ systemctl restart hosted-compute-agent.service
+
+No containers need to be restarted.
+
+No user sessions are running outdated binaries.
+
+No VM guests are running outdated hypervisor (qemu) binaries on this host.
+/home/runner/work/practiceBuddy/practiceBuddy/pages/cello-suite.pdf: PDF document, version 1.4, 6 page(s)
+/home/runner/work/practiceBuddy/practiceBuddy/pages/dykes.jpg:       JPEG image data, JFIF standard 1.01, resolution (DPI), density 96x96, segment length 16, baseline, precision 8, 1552x1046, components 3
+/home/runner/work/practiceBuddy/practiceBuddy/pages/elise.pdf:       PDF document, version 1.4, 3 page(s)
+/home/runner/work/practiceBuddy/practiceBuddy/pages/gutenberg.png:   PNG image data, 468 x 600, 8-bit colormap, non-interlaced
+/home/runner/work/practiceBuddy/practiceBuddy/pages/minuet.pdf:      PDF document, version 1.4, 1 page(s)
+/home/runner/work/practiceBuddy/practiceBuddy/pages/minuet.png:      PNG image data, 1700 x 2200, 8-bit/color RGB, non-interlaced
+/home/runner/work/practiceBuddy/practiceBuddy/pages/truth:           directory
+melody pages 1
+cello pages 1
+hymn pages 1
+piano pages 1
+total 3248
+drwxr-xr-x  3 runner runner   4096 Dec 31 04:20 .
+drwxr-xr-x 16 runner runner   4096 Dec 31 04:20 ..
+-rw-r--r--  1 runner runner 280363 Dec 31 04:20 cello-suite.pdf
+-rw-r--r--  1 runner runner  17309 Dec 31 04:20 cello.pdf
+-rw-r--r--  1 runner runner  90330 Dec 31 04:20 cello.png
+-rw-r--r--  1 runner runner  56738 Dec 31 04:20 cello.svg
+-rw-r--r--  1 runner runner 287150 Dec 31 04:20 dykes-photo.jpg
+-rw-r--r--  1 runner runner 345280 Dec 31 04:20 dykes.jpg
+-rw-r--r--  1 runner runner 222255 Dec 31 04:20 elise.pdf
+-rw-r--r--  1 runner runner  42363 Dec 31 04:20 gutenberg.png
+-rw-r--r--  1 runner runner 162326 Dec 31 04:20 hymn-photo.jpg
+-rw-r--r--  1 runner runner 226729 Dec 31 04:20 hymn-sideways.jpg
+-rw-r--r--  1 runner runner 226693 Dec 31 04:20 hymn-turned.jpg
+-rw-r--r--  1 runner runner  17139 Dec 31 04:20 hymn.pdf
+-rw-r--r--  1 runner runner 107646 Dec 31 04:20 hymn.png
+-rw-r--r--  1 runner runner  77006 Dec 31 04:20 hymn.svg
+-rw-r--r--  1 runner runner   9410 Dec 31 04:20 melody.musicxml
+-rw-r--r--  1 runner runner    955 Dec 31 04:20 melody.mxl
+-rw-r--r--  1 runner runner  16777 Dec 31 04:20 melody.pdf
+-rw-r--r--  1 runner runner  77936 Dec 31 04:20 melody.png
+-rw-r--r--  1 runner runner  46744 Dec 31 04:20 melody.svg
+-rw-r--r--  1 runner runner 317289 Dec 31 04:20 minuet-photo.jpg
+-rw-r--r--  1 runner runner 180775 Dec 31 04:20 minuet.pdf
+-rw-r--r--  1 runner runner 207496 Dec 31 04:20 minuet.png
+-rw-r--r--  1 runner runner  21907 Dec 31 04:20 piano.pdf
+-rw-r--r--  1 runner runner 124976 Dec 31 04:20 piano.png
+-rw-r--r--  1 runner runner  84533 Dec 31 04:20 piano.svg
+drwxr-xr-x  2 runner runner   4096 Dec 31 04:20 truth
