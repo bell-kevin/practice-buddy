@@ -79,7 +79,7 @@ type ProcessingState = {
 const SUPPORTED_FILES =
   '.musicxml,.mxl,.xml,.pdf,.png,.jpg,.jpeg,.webp,.tif,.tiff,.bmp,.heic,.heif,application/pdf,image/*';
 
-const SOURCE_URL = 'https://github.com/bell-kevin/practiceBuddy';
+const SOURCE_URL = 'https://github.com/bell-kevin/practice-buddy';
 
 function sourceLabel(source: RecentScore['source']) {
   if (source === 'scan') return 'Recognized scan';

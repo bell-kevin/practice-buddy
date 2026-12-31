@@ -1,6 +1,6 @@
 name: Deploy to GitHub Pages
 
-# Publishes main at https://bell-kevin.github.io/practiceBuddy/ after it builds.
+# Publishes main as this repository's GitHub Pages site after it builds.
 # Needs Settings > Pages > Source set to "GitHub Actions" once.
 on:
   push:
