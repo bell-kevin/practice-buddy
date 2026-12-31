@@ -28,6 +28,8 @@ export interface ScanStep {
 export interface ScanOptions {
   signal: AbortSignal;
   onStep: (step: ScanStep) => void;
+  /** Kept with the scan, so that one that goes on later still knows how long it has taken. */
+  startedAt: number;
 }
 
 const READER_FILES = new URL('reader/', document.baseURI);
@@ -55,7 +57,9 @@ export async function readScan(file: File, options: ScanOptions): Promise<string
  * The scan that this browser did not get to finish because it closed the page,
  * to be handed to `readScan` again, or a message when that would not help.
  */
-export async function interruptedScan(): Promise<File | string | null> {
+export async function interruptedScan(): Promise<
+  { file: File; startedAt: number } | string | null
+> {
   const locks = await navigator.locks?.query();
   if (locks?.held?.some(({ name }) => name === LOCK)) return null;
   const found = await findInterrupted();
@@ -66,13 +70,13 @@ export async function interruptedScan(): Promise<File | string | null> {
       : 'Your browser closed the page while it was reading. Please choose your music again.';
   }
   if (found.stoppedOn === 'graphics') remember(CHOICE_KEY, 'processor');
-  return found.file;
+  return { file: found.file, startedAt: found.startedAt };
 }
 
 /** `keep` is false when another tab is scanning, because only one scan is kept at a time. */
 async function readFile(
   file: File,
-  { signal, onStep }: ScanOptions,
+  { signal, onStep, startedAt }: ScanOptions,
   keep: boolean
 ): Promise<string> {
   const pages = await openPages(file);
@@ -86,7 +90,7 @@ async function readFile(
   const noteAway = () => noteScan({ away: document.hidden });
   const noteLeaving = () => noteScan({ away: true });
   if (keep) {
-    await beginScan(file);
+    await beginScan(file, startedAt);
     document.addEventListener('visibilitychange', noteAway);
     window.addEventListener('pagehide', noteLeaving);
   }

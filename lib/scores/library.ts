@@ -1,5 +1,6 @@
 import type { RecentScore, StoredScore } from './types';
 import { scoreSummary } from './types';
+import { isOldFileTitle, titleFromFile } from './title';
 
 const DATABASE_NAME = 'practice-buddy';
 const DATABASE_VERSION = 1;
@@ -52,6 +53,12 @@ async function transaction<T>(
   });
 }
 
+/** Scans kept by earlier versions are called by their file's name, however long the number. */
+const withTitle = (score: StoredScore): StoredScore =>
+  isOldFileTitle(score.title, score.fileName)
+    ? { ...score, title: titleFromFile(score.fileName, score.createdAt) }
+    : score;
+
 export async function saveScore(score: StoredScore): Promise<void> {
   return transaction('readwrite', (store, resolve, reject) => {
     const request = store.put(score);
@@ -64,7 +71,10 @@ export async function saveScore(score: StoredScore): Promise<void> {
 export async function loadScore(id: string): Promise<StoredScore | null> {
   return transaction('readonly', (store, resolve, reject) => {
     const request = store.get(id);
-    request.onsuccess = () => resolve((request.result as StoredScore | undefined) || null);
+    request.onsuccess = () => {
+      const score = request.result as StoredScore | undefined;
+      resolve(score ? withTitle(score) : null);
+    };
     request.onerror = () =>
       reject(request.error || new Error('Could not open this saved score.'));
   });
@@ -77,7 +87,7 @@ export async function listRecentScores(limit = 6): Promise<RecentScore[]> {
       const scores = (request.result as StoredScore[])
         .sort((a, b) => b.openedAt - a.openedAt)
         .slice(0, limit)
-        .map(scoreSummary);
+        .map((score) => scoreSummary(withTitle(score)));
       resolve(scores);
     };
     request.onerror = () =>

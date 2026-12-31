@@ -30,12 +30,14 @@ import { soundIsAllowed } from '@/lib/music/sound';
 import type { MusicData } from '@/lib/music/types';
 import type { StoredScore } from '@/lib/scores/types';
 import { BrandMark } from './BrandMark';
+import ScoreTitle from './ScoreTitle';
 import SheetMusicDisplay from './SheetMusicDisplay';
 
 interface PracticeWorkspaceProps {
   score: StoredScore;
   /** Play as soon as the notes are on the screen, where the browser allows it. */
   startPlaying: boolean;
+  onRename: (title: string) => void;
   onClose: () => void;
   onChooseAnother: () => void;
 }
@@ -54,6 +56,7 @@ function clamp(value: number, min: number, max: number) {
 export default function PracticeWorkspace({
   score,
   startPlaying,
+  onRename,
   onClose,
   onChooseAnother,
 }: PracticeWorkspaceProps) {
@@ -111,7 +114,7 @@ export default function PracticeWorkspace({
       engineRef.current?.dispose();
       engineRef.current = null;
     };
-  }, [score]);
+  }, [score.xml]);
 
   // Without a tap first, the browser may refuse. Then Play is there to tap.
   useEffect(() => {
@@ -280,14 +283,14 @@ export default function PracticeWorkspace({
           </div>
           <div className="min-w-0 flex-1 md:pl-2">
             <div className="flex min-w-0 items-center gap-2">
-              <h1 className="truncate text-sm font-bold sm:text-base">{score.title}</h1>
+              <ScoreTitle title={score.title} onRename={onRename} />
               {score.recognitionWarning && (
                 <span className="hidden shrink-0 rounded-full bg-[hsl(var(--sun)/0.35)] px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wider sm:inline">
                   Recognized scan
                 </span>
               )}
             </div>
-            <p className="mt-0.5 truncate text-xs text-[hsl(var(--ink-soft))]">
+            <p className="truncate text-xs text-[hsl(var(--ink-soft))]">
               {score.composer || 'Composer not listed'}
             </p>
           </div>
