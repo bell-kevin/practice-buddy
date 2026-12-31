@@ -8,6 +8,16 @@
  */
 
 import type { Backend, Progress, Recognizer } from 'homr-web';
+import { DownloadStopped, downloadModels, untilVisible, type ReaderKind } from './reader-models';
+import { stayAwake } from './stay-awake';
+import {
+  beginScan,
+  finishedPage,
+  forgetScan,
+  interruptedScan as findInterrupted,
+  keepPage,
+  noteScan,
+} from './unfinished-scan';
 
 /** What the reader is doing now, in words for the person waiting. */
 export interface ScanStep {
@@ -27,11 +37,44 @@ const MAX_PAGES = 12;
 
 const cancelled = () => new DOMException('Recognition cancelled.', 'AbortError');
 
+/** Held while a scan runs, so that a second tab does not take the scan for an abandoned one. */
+const LOCK = 'practice-buddy-scan';
+
 /**
  * Returns the score as MusicXML. Rejects with an `AbortError` when cancelled,
  * and otherwise with a message meant for the reader of the page.
  */
-export async function readScan(file: File, { signal, onStep }: ScanOptions): Promise<string> {
+export async function readScan(file: File, options: ScanOptions): Promise<string> {
+  if (!navigator.locks) return readFile(file, options, true);
+  return navigator.locks.request(LOCK, { ifAvailable: true }, (lock) =>
+    readFile(file, options, lock !== null)
+  );
+}
+
+/**
+ * The scan that this browser did not get to finish because it closed the page,
+ * to be handed to `readScan` again, or a message when that would not help.
+ */
+export async function interruptedScan(): Promise<File | string | null> {
+  const locks = await navigator.locks?.query();
+  if (locks?.held?.some(({ name }) => name === LOCK)) return null;
+  const found = await findInterrupted();
+  if (!found) return null;
+  if (!found.file) {
+    return found.reason === 'memory'
+      ? 'Your browser closed the page while it was reading, most likely because this device ran low on memory. Close other apps and tabs and try again with one page, or use a computer.'
+      : 'Your browser closed the page while it was reading. Please choose your music again.';
+  }
+  if (found.stoppedOn === 'graphics') remember(CHOICE_KEY, 'processor');
+  return found.file;
+}
+
+/** `keep` is false when another tab is scanning, because only one scan is kept at a time. */
+async function readFile(
+  file: File,
+  { signal, onStep }: ScanOptions,
+  keep: boolean
+): Promise<string> {
   const pages = await openPages(file);
   if (pages.count > MAX_PAGES) {
     throw new Error(
@@ -39,28 +82,44 @@ export async function readScan(file: File, { signal, onStep }: ScanOptions): Pro
     );
   }
 
-  // A phone that dims its screen halfway also stops the reader.
-  const awake = await navigator.wakeLock?.request('screen').catch(() => null);
+  const letSleep = stayAwake();
+  const noteAway = () => noteScan({ away: document.hidden });
+  const noteLeaving = () => noteScan({ away: true });
+  if (keep) {
+    await beginScan(file);
+    document.addEventListener('visibilitychange', noteAway);
+    window.addEventListener('pagehide', noteLeaving);
+  }
+
   const read: string[] = [];
   let problem = '';
   try {
     for (let index = 0; index < pages.count; index++) {
       if (signal.aborted) throw cancelled();
-      const title =
-        pages.count > 1 ? `Reading page ${index + 1} of ${pages.count}` : 'Reading the notes';
-      onStep({ title, detail: 'Getting the page ready…' });
-
-      const result = await readPage(await pages.render(index), signal, (detail) =>
-        onStep({ title, detail })
-      );
-      if (result.ok) read.push(result.musicXml);
-      // A cover or a page of text has no music on it, which is no reason to
-      // give up on the pages that do.
-      else if (result.error === 'not_music') problem = messageFor(result.error);
-      else throw new Error(messageFor(result.error));
+      let musicXml = keep ? await finishedPage(index) : undefined;
+      if (musicXml === undefined) {
+        const title =
+          pages.count > 1 ? `Reading page ${index + 1} of ${pages.count}` : 'Reading the notes';
+        onStep({ title, detail: 'Getting the page ready…' });
+        const result = await readPage(await pages.render(index), signal, (detail) =>
+          onStep({ title, detail })
+        );
+        // A cover or a page of text has no music on it, which is no reason to
+        // give up on the pages that do.
+        if (!result.ok && result.error !== 'not_music') throw new Error(messageFor(result.error));
+        musicXml = result.ok ? result.musicXml : '';
+        if (keep) await keepPage(index, musicXml);
+      }
+      if (musicXml) read.push(musicXml);
+      else problem = messageFor('not_music');
     }
   } finally {
-    await awake?.release();
+    letSleep();
+    if (keep) {
+      document.removeEventListener('visibilitychange', noteAway);
+      window.removeEventListener('pagehide', noteLeaving);
+      await forgetScan();
+    }
   }
 
   if (!read.length) throw new Error(problem);
@@ -162,89 +221,180 @@ const PROCESSOR: Backend = globalThis.crossOriginIsolated ? 'wasm-threads' : 'wa
 const CHOICE_KEY = `practice-buddy:reader:${navigator.userAgent}`;
 
 type Reading = { ok: true; musicXml: string } | { ok: false; error: string };
+type OnDetail = (detail: string) => void;
 
-let engine: { recognizer: Recognizer; onGraphics: boolean } | null = null;
+let engine: { recognizer: Recognizer; kind: ReaderKind } | null = null;
 
 /**
  * Reads one page on the graphics chip where the browser offers one, because it
  * is several times faster, and otherwise on the processor.
  *
- * Some graphics chips run the models without an error and get the numbers
- * wrong, which looks like a page without music or, worse, like other music.
- * So a chip first has to read the check line, and one that cannot is not used.
+ * A phone can take the chip, the connection or the worker away while its
+ * screen is dark. That says nothing about the page or the chip, so the page is
+ * then read again once someone is back.
  */
 async function readPage(
   page: ImageBitmap,
   signal: AbortSignal,
-  onDetail: (detail: string) => void
+  onDetail: OnDetail
 ): Promise<Reading> {
   try {
-    if (engine ? engine.onGraphics : recall(CHOICE_KEY) !== 'processor') {
-      const reading = await readOnGraphics(page, signal, onDetail);
-      if (reading) return reading;
-      onDetail('Trying a slower way that works on more devices…');
+    for (;;) {
+      const visit = watchVisit();
+      try {
+        const reading = await readOnce(page, signal, onDetail, visit);
+        const broke = !reading.ok && ['engine_failed', 'worker_lost'].includes(reading.error);
+        if (!broke || !visit.left) return reading;
+      } finally {
+        visit.end();
+      }
+      await untilVisible(signal);
+      onDetail('Picking up where it left off…');
+      await stopEngine();
     }
-    if (!(await startEngine(PROCESSOR))) return { ok: false, error: 'engine_failed' };
-    return await recognize(page, signal, onDetail);
   } finally {
     page.close();
   }
 }
 
-/** Resolves to null when the processor should read the page instead. */
+/** Whether anyone looked away since this was made, and what to do when that changes. */
+function watchVisit() {
+  const visit = { left: document.hidden, onChange: () => {}, end: () => {} };
+  const change = () => {
+    visit.left ||= document.hidden;
+    visit.onChange();
+  };
+  document.addEventListener('visibilitychange', change);
+  visit.end = () => document.removeEventListener('visibilitychange', change);
+  return visit;
+}
+type Visit = ReturnType<typeof watchVisit>;
+
+async function readOnce(
+  page: ImageBitmap,
+  signal: AbortSignal,
+  onDetail: OnDetail,
+  visit: Visit
+): Promise<Reading> {
+  if (engine ? engine.kind === 'graphics' : recall(CHOICE_KEY) !== 'processor') {
+    const reading = await readOnGraphics(page, signal, onDetail, visit);
+    if (reading) return reading;
+    onDetail('Trying a slower way that works on more devices…');
+  }
+  const start = await startEngine(PROCESSOR, signal, onDetail);
+  return start.ok ? recognize(page, signal, onDetail, visit) : start;
+}
+
+/**
+ * Resolves to null when the processor should read the page instead.
+ *
+ * Some graphics chips run the models without an error and get the numbers
+ * wrong, which looks like a page without music or, worse, like other music.
+ * So a chip first has to read the check line, and one that cannot is not used.
+ */
 async function readOnGraphics(
   page: ImageBitmap,
   signal: AbortSignal,
-  onDetail: (detail: string) => void
+  onDetail: OnDetail,
+  visit: Visit
 ): Promise<Reading | null> {
-  if (!(await startEngine('webgpu'))) return null;
+  const start = await startEngine('webgpu', signal, onDetail);
+  if (!start.ok) return start.error === 'engine_missing' || visit.left ? start : null;
 
-  if (engine?.onGraphics && recall(CHOICE_KEY) !== 'graphics') {
-    const line = await recognize(await (await fetch(CHECK_LINE)).blob(), signal, onDetail);
-    if (!line.ok && line.error === 'engine_missing') return line;
+  if (engine?.kind === 'graphics' && recall(CHOICE_KEY) !== 'graphics') {
+    const line = await recognize(
+      await (await fetch(CHECK_LINE)).blob(),
+      signal,
+      () => onDetail('Checking the music reader…'),
+      visit
+    );
+    if (!line.ok && visit.left) return line;
     const trusted = line.ok && notesIn(line.musicXml) === CHECK_NOTES;
     remember(CHOICE_KEY, trusted ? 'graphics' : 'processor');
     if (!trusted) return null;
   }
 
-  const reading = await recognize(page, signal, onDetail);
-  const engineBroke = !reading.ok && ['engine_failed', 'worker_lost'].includes(reading.error);
-  return engineBroke ? null : reading;
+  const reading = await recognize(page, signal, onDetail, visit);
+  const broke = !reading.ok && ['engine_failed', 'worker_lost'].includes(reading.error);
+  return broke && !visit.left ? null : reading;
+}
+
+async function stopEngine() {
+  await engine?.recognizer.dispose();
+  engine = null;
 }
 
 /** One engine at a time: a phone does not have the memory for two. */
-async function startEngine(prefer: Backend): Promise<boolean> {
-  if (engine && (prefer === 'webgpu' || !engine.onGraphics)) return true;
-  await engine?.recognizer.dispose();
-  engine = null;
+async function startEngine(
+  prefer: Backend,
+  signal: AbortSignal,
+  onDetail: OnDetail
+): Promise<{ ok: true } | { ok: false; error: string }> {
+  if (engine && (prefer === 'webgpu' || engine.kind === 'processor')) {
+    noteScan({ on: engine.kind });
+    return { ok: true };
+  }
+  await stopEngine();
+  onDetail('Starting the music reader…');
   try {
     const { createRecognizer } = await import('homr-web');
     const recognizer = await createRecognizer({ baseUrl: new URL('models/', READER_FILES), prefer });
-    engine = { recognizer, onGraphics: recognizer.backend === 'webgpu' };
+    engine = { recognizer, kind: recognizer.backend === 'webgpu' ? 'graphics' : 'processor' };
+    noteScan({ on: engine.kind });
+    await downloadModels(engine.kind, READER_FILES, signal, (done, total) =>
+      onDetail(
+        `Getting the music reader ready: ${done} of ${total} MB. This happens once, so Wi-Fi is best.`
+      )
+    );
+    return { ok: true };
   } catch (cause) {
+    if (signal.aborted) throw cancelled();
+    await stopEngine();
+    if (cause instanceof DownloadStopped) return { ok: false, error: 'engine_missing' };
     console.warn(`The music reader did not start on ${prefer}.`, cause);
+    return { ok: false, error: 'engine_failed' };
   }
-  return engine !== null;
 }
+
+/** Someone is back, and the reader still says nothing: the phone has stopped it for good. */
+const SILENT_MS = 90_000;
 
 async function recognize(
   page: ImageBitmap | Blob,
   signal: AbortSignal,
-  onDetail: (detail: string) => void
+  onDetail: OnDetail,
+  visit: Visit
 ): Promise<Reading> {
-  const { recognizer, onGraphics } = engine!;
+  const { recognizer } = engine!;
+  const attempt = new AbortController();
+  const stop = () => attempt.abort();
+  signal.addEventListener('abort', stop);
+  let silence = 0;
+  visit.onChange = () => {
+    window.clearTimeout(silence);
+    if (visit.left && !document.hidden) silence = window.setTimeout(stop, SILENT_MS);
+  };
+
   const result = await recognizer.recognizePage(page, {
     ocr: false,
-    signal,
-    onProgress: (progress) => onDetail(describe(progress, onGraphics)),
+    signal: attempt.signal,
+    onProgress: (progress) => {
+      visit.onChange();
+      onDetail(describe(progress));
+    },
   });
+
+  visit.onChange = () => {};
+  window.clearTimeout(silence);
+  signal.removeEventListener('abort', stop);
   if (signal.aborted) throw cancelled();
   if (result.ok) return { ok: true, musicXml: result.musicXml };
 
-  console.warn(`The music reader answered ${result.error} on ${recognizer.backend}.`, result.log);
-  if (result.error === 'worker_lost') engine = null;
-  const offline = result.error === 'engine_failed' && /failed to fetch/i.test(result.log);
-  return { ok: false, error: offline ? 'engine_missing' : result.error };
+  const error = attempt.signal.aborted ? 'worker_lost' : result.error;
+  console.warn(`The music reader answered ${error} on ${recognizer.backend}.`, result.log);
+  if (error === 'worker_lost') engine = null;
+  const offline = error === 'engine_failed' && /failed to fetch/i.test(result.log);
+  return { ok: false, error: offline ? 'engine_missing' : error };
 }
 
 const notesIn = (musicXml: string) =>
@@ -270,13 +420,10 @@ function remember(key: string, value: string) {
   }
 }
 
-function describe({ stage, done, total }: Progress, onGraphics: boolean): string {
+function describe({ stage, done, total }: Progress): string {
   switch (stage) {
-    case 'models': {
-      // `total` also counts models for lyrics and chord names, which are not read here.
-      const needed = onGraphics ? 102 : 157;
-      return `Getting the music reader ready: ${Math.min(needed, Math.round(done / 1e6))} of ${needed} MB. It downloads once.`;
-    }
+    case 'models':
+      return 'Starting the music reader…';
     case 'segment':
       return 'Finding the staves…';
     case 'staff':
@@ -293,7 +440,7 @@ function messageFor(error: string): string {
     case 'tablature_only':
       return 'This page only has tablature, which cannot be turned into sound yet.';
     case 'engine_missing':
-      return 'The music reader could not be downloaded. Check your connection and try again.';
+      return 'The music reader could not be downloaded. Check your connection and try again. It goes on from where it stopped.';
     default:
       return 'This device could not finish reading the page. Closing other tabs or cropping the photo to the music can help.';
   }

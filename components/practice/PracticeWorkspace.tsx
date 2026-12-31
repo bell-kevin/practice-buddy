@@ -26,6 +26,7 @@ import { Slider } from '@/components/ui/slider';
 import { Switch } from '@/components/ui/switch';
 import { AudioEngine } from '@/lib/music/engine';
 import { musicXMLParser } from '@/lib/music/parser';
+import { soundIsAllowed } from '@/lib/music/sound';
 import type { MusicData } from '@/lib/music/types';
 import type { StoredScore } from '@/lib/scores/types';
 import { BrandMark } from './BrandMark';
@@ -33,6 +34,8 @@ import SheetMusicDisplay from './SheetMusicDisplay';
 
 interface PracticeWorkspaceProps {
   score: StoredScore;
+  /** Play as soon as the notes are on the screen, where the browser allows it. */
+  startPlaying: boolean;
   onClose: () => void;
   onChooseAnother: () => void;
 }
@@ -50,6 +53,7 @@ function clamp(value: number, min: number, max: number) {
 
 export default function PracticeWorkspace({
   score,
+  startPlaying,
   onClose,
   onChooseAnother,
 }: PracticeWorkspaceProps) {
@@ -68,6 +72,8 @@ export default function PracticeWorkspace({
   );
   const [scoreReady, setScoreReady] = useState(false);
   const [detailsOpen, setDetailsOpen] = useState(false);
+  /** The notation is drawn, or could not be. Drawing holds everything else up, sound included. */
+  const [drawn, setDrawn] = useState(false);
 
   useEffect(() => {
     let active = true;
@@ -106,6 +112,27 @@ export default function PracticeWorkspace({
       engineRef.current = null;
     };
   }, [score]);
+
+  // Without a tap first, the browser may refuse. Then Play is there to tap.
+  useEffect(() => {
+    if (!startPlaying || !drawn || !musicData) return;
+    let active = true;
+
+    const start = async () => {
+      if (document.hidden) return; // Not in someone's pocket.
+      document.removeEventListener('visibilitychange', start);
+      if (!(await soundIsAllowed()) || !active) return;
+      await engineRef.current?.play();
+      if (active) setIsPlaying(true);
+    };
+    document.addEventListener('visibilitychange', start);
+    void start();
+
+    return () => {
+      active = false;
+      document.removeEventListener('visibilitychange', start);
+    };
+  }, [startPlaying, drawn, musicData]);
 
   useEffect(() => {
     if (!isPlaying) return;
@@ -227,11 +254,14 @@ export default function PracticeWorkspace({
     URL.revokeObjectURL(url);
   }, [score]);
 
-  const scoreReadyCallback = useCallback(() => setScoreReady(true), []);
-  const scoreErrorCallback = useCallback(
-    () => toast.error('The score audio may still work, but its notation did not render.'),
-    []
-  );
+  const scoreReadyCallback = useCallback(() => {
+    setScoreReady(true);
+    setDrawn(true);
+  }, []);
+  const scoreErrorCallback = useCallback(() => {
+    toast.error('The score audio may still work, but its notation did not render.');
+    setDrawn(true);
+  }, []);
 
   return (
     <div className="min-h-screen bg-[hsl(var(--paper-deep))] pb-24 lg:pb-0">

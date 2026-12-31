@@ -45,21 +45,20 @@ Imports are limited to 25 MB. An extracted MusicXML document from an `.mxl`
 archive is limited to 40 MB.
 
 A web page cannot directly operate every physical scanner. Scan the page with
-the scanner's own software, save it as a supported PDF or image, and upload
-that file. On mobile, **Take a photo** asks the browser for its
+the scanner's own software, save it as a supported PDF or image, and choose
+that file. On mobile, **Take a picture** asks the browser for its
 environment-facing camera; the exact interface is controlled by Android, iOS,
 and the browser.
 
 ## Use the site
 
 1. Open Practice Buddy. There is no sign-up step.
-2. Drop a file onto **Add your score**, choose a file, use **Take a photo**, or
-   load the sample.
-3. For a photo or PDF, wait while the page is read, about a minute or two each.
+2. Tap **Take a picture**, or choose a picture, a PDF, or a MusicXML file.
+3. For a picture or PDF, wait while the page is read, about a minute or two each.
    The first one also downloads the music reader, 100 to 200 MB, which the
    browser then keeps. MusicXML/MXL imports open right away.
-4. Press **Play**. The first press also grants the browser permission to start
-   Web Audio.
+4. The music starts by itself. Where the browser does not allow that, press
+   **Play**.
 5. Adjust the tempo, seek through the score, turn on the metronome, or select a
    measure loop.
 
@@ -103,6 +102,12 @@ correctly, and on the processor otherwise. `npm run reader` downloads its models
 into `public/reader/`, checks each against a fixed SHA-256, and leaves them out
 of git; `npm run dev` and `npm run build` do this on their own. The browser loads
 the reader only when someone opens a photo or PDF.
+
+Phones pause or close pages while their screen is dark, so nothing starts over.
+`stay-awake.ts` keeps the screen on, `reader-models.ts` downloads the models in
+small pieces that the browser keeps, and `unfinished-scan.ts` keeps the file and
+the pages that are already read, so the scan goes on when the page is opened
+again.
 
 ## Privacy
 
@@ -223,13 +228,13 @@ production-hardening guidance.
 
 ## Using your own recognition service
 
-Photos and PDFs are read in the browser. To have Audiveris read them instead,
-run its worker somewhere. The app looks for it in this order and uses the first
-one that answers `GET /health` with a Practice Buddy worker response:
+Visitors have nothing to set up: photos and PDFs are read in their browser. If
+you publish a copy of the site and would rather have Audiveris read them, run its
+worker somewhere. The app looks for it in this order and uses the first one that
+answers `GET /health` with a Practice Buddy worker response:
 
 | Source | Set by | Rebuild needed? |
 | --- | --- | --- |
-| This browser's saved address | **Use your own recognition service**, offered when a page could not be read | No |
 | `public/omr-config.js` in the published files | Editing `omrServiceUrl` in that file | No |
 | `VITE_OMR_SERVICE_URL` | A build environment variable | Yes |
 | `/omr` on the site's own origin | A reverse proxy, or the Vite dev server | No |

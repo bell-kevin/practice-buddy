@@ -3,6 +3,7 @@
  * public/reader/, where Vite serves and copies them:
  *
  *   models/<sha256>/<file>  homr's recognition models, as homr-web asks for them
+ *   models.json             which of them a page needs, for lib/scores/reader-models.ts
  *   pdf/                    the image decoders PDF.js needs for scanned PDFs
  *   credits.txt             who made all this, so each published copy carries it
  *
@@ -60,7 +61,7 @@ async function model(hash, file) {
   return bytes;
 }
 
-const { ARTIFACTS } = await import(
+const { ARTIFACTS, DEFAULT_CATALOG, resolveRole } = await import(
   pathToFileURL(join(root, 'node_modules/homr-web/dist/models/manifest.js')).href
 );
 
@@ -77,6 +78,17 @@ for (const [id, artifact] of Object.entries(ARTIFACTS)) {
   await writeFile(join(target, 'models', hash, file), bytes);
   total += bytes.length;
 }
+
+const neededOn = (backend) =>
+  ['segnet', 'encoder', 'decoder'].map((role) => {
+    const placement = { artifactsFor: backend, provider: backend };
+    const { urlPath, bytes } = resolveRole(DEFAULT_CATALOG, role, placement).artifact;
+    return { path: urlPath, bytes };
+  });
+await writeFile(
+  join(target, 'models.json'),
+  JSON.stringify({ graphics: neededOn('webgpu'), processor: neededOn('wasm') })
+);
 
 await cp(join(root, 'node_modules/pdfjs-dist/wasm'), join(target, 'pdf'), { recursive: true });
 await cp(join(root, 'THIRD_PARTY_NOTICES.md'), join(target, 'credits.txt'));

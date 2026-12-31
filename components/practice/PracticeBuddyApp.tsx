@@ -1,8 +1,6 @@
 'use client';
 
 import {
-  ArrowRight,
-  BadgeCheck,
   Camera,
   ChevronRight,
   CircleHelp,
@@ -17,11 +15,9 @@ import {
   Play,
   ScanLine,
   ShieldCheck,
-  Sparkles,
   Trash2,
   Upload,
   X,
-  Zap,
 } from 'lucide-react';
 import {
   lazy,
@@ -33,7 +29,6 @@ import {
 } from 'react';
 import { toast } from 'sonner';
 import { BrandMark } from './BrandMark';
-import { RecognitionSetup } from './RecognitionSetup';
 import {
   createStoredScore,
   fileToMusicXml,
@@ -53,10 +48,14 @@ import {
   resolveOmrService,
   type OmrAvailability,
 } from '@/lib/scores/omr';
-import { readScan } from '@/lib/scores/scan';
+import { interruptedScan, readScan } from '@/lib/scores/scan';
 import type { RecentScore, StoredScore } from '@/lib/scores/types';
 
 const PracticeWorkspace = lazy(() => import('./PracticeWorkspace'));
+
+/** Called on the taps that pick music, so that the music can start by itself once it is read. */
+const loadSound = () => import('@/lib/music/sound').catch(() => null);
+const allowSound = () => void loadSound().then((sound) => sound?.allowSound());
 
 function WorkspaceFallback() {
   return (
@@ -102,6 +101,7 @@ export default function PracticeBuddyApp() {
   const fileInputRef = useRef<HTMLInputElement>(null);
   const cameraInputRef = useRef<HTMLInputElement>(null);
   const abortRef = useRef<AbortController | null>(null);
+  const alertRef = useRef<HTMLDivElement>(null);
   const [currentScore, setCurrentScore] = useState<StoredScore | null>(null);
   const [recentScores, setRecentScores] = useState<RecentScore[]>([]);
   const [processing, setProcessing] = useState<ProcessingState>(null);
@@ -109,8 +109,10 @@ export default function PracticeBuddyApp() {
   const [dragActive, setDragActive] = useState(false);
   const [recentsReady, setRecentsReady] = useState(false);
   const [omr, setOmr] = useState<OmrAvailability>({ state: 'checking' });
-  const [setupOpen, setSetupOpen] = useState(false);
   const [canCancel, setCanCancel] = useState(false);
+  /** A score someone just brought starts by itself; one from the list waits for Play. */
+  const [startPlaying, setStartPlaying] = useState(false);
+  const askedForInterrupted = useRef(false);
 
   const refreshRecents = useCallback(async () => {
     try {
@@ -125,6 +127,17 @@ export default function PracticeBuddyApp() {
   useEffect(() => {
     refreshRecents();
   }, [refreshRecents]);
+
+  // iPhones give sound to a tap only when the sound code is already here.
+  useEffect(() => {
+    const timer = window.setTimeout(loadSound, 1000);
+    return () => window.clearTimeout(timer);
+  }, []);
+
+  // On a phone the notice can sit below the edge of the screen.
+  useEffect(() => {
+    if (scanError) alertRef.current?.scrollIntoView({ block: 'center' });
+  }, [scanError]);
 
   // Photos and PDFs are read in this browser unless someone has connected an
   // Audiveris service of their own, which then takes over.
@@ -161,6 +174,7 @@ export default function PracticeBuddyApp() {
         toast.info('The score is open, but this browser did not allow on-device saving.');
       }
 
+      setStartPlaying(true);
       setCurrentScore(score);
       setProcessing(null);
       setScanError(null);
@@ -170,12 +184,11 @@ export default function PracticeBuddyApp() {
   );
 
   const recognizeScan = useCallback(
-    async (file: File) => {
+    async (file: File, goesOn = false) => {
       const controller = new AbortController();
       abortRef.current = controller;
       setCanCancel(true);
       setScanError(null);
-      const startedAt = Date.now();
 
       try {
         let xml: string;
@@ -194,8 +207,10 @@ export default function PracticeBuddyApp() {
           xml = await fileToMusicXml(recognized.blob, recognized.fileName);
         } else {
           setProcessing({
-            title: 'Opening your page',
-            detail: 'It stays on this device.',
+            title: goesOn ? 'Picking up where it left off' : 'Opening your page',
+            detail: goesOn
+              ? 'Your browser had closed Practice Buddy.'
+              : 'It stays on this device.',
             stage: 1,
           });
           xml = await readScan(file, {
@@ -203,10 +218,7 @@ export default function PracticeBuddyApp() {
             onStep: (step) => setProcessing({ ...step, stage: 2 }),
           });
         }
-        const score = createStoredScore(xml, file.name, 'scan', true);
-        await finishImport(score);
-        const seconds = Math.round((Date.now() - startedAt) / 1000);
-        toast.success(`Read in ${seconds} seconds. Compare the playback with your original page.`);
+        await finishImport(createStoredScore(xml, file.name, 'scan', true));
       } catch (error) {
         // `fetch` rejects with a DOMException on abort, so match on the name
         // rather than on the constructor.
@@ -226,9 +238,21 @@ export default function PracticeBuddyApp() {
     [finishImport, omr]
   );
 
+  // A phone can close a page in the middle of a scan. The scan then goes on
+  // when the page is opened again.
+  useEffect(() => {
+    if (askedForInterrupted.current) return;
+    askedForInterrupted.current = true;
+    void interruptedScan().then((found) => {
+      if (typeof found === 'string') setScanError(found);
+      else if (found) void recognizeScan(found, true);
+    });
+  }, [recognizeScan]);
+
   const handleFile = useCallback(
     async (file?: File) => {
       if (!file) return;
+      allowSound();
 
       try {
         if (isDirectScoreFile(file)) {
@@ -240,7 +264,6 @@ export default function PracticeBuddyApp() {
           });
           const score = await openScoreFile(file);
           await finishImport(score);
-          toast.success('Score ready to practice.');
           return;
         }
 
@@ -265,6 +288,7 @@ export default function PracticeBuddyApp() {
   );
 
   const loadSample = useCallback(async () => {
+    allowSound();
     setScanError(null);
     setProcessing({
       title: 'Loading the sample',
@@ -299,6 +323,7 @@ export default function PracticeBuddyApp() {
       if (!score) throw new Error('This score is no longer stored on this device.');
       score.openedAt = Date.now();
       await saveScore(score);
+      setStartPlaying(false);
       setCurrentScore(score);
       setProcessing(null);
     } catch (error) {
@@ -326,6 +351,7 @@ export default function PracticeBuddyApp() {
       <Suspense fallback={<WorkspaceFallback />}>
         <PracticeWorkspace
           score={currentScore}
+          startPlaying={startPlaying}
           onClose={() => {
             setCurrentScore(null);
             refreshRecents();
@@ -364,7 +390,7 @@ export default function PracticeBuddyApp() {
       />
 
       <header className="relative z-20 border-b border-[hsl(var(--ink)/0.09)]">
-        <div className="mx-auto flex h-[74px] max-w-7xl items-center justify-between px-5 sm:px-8">
+        <div className="mx-auto flex h-[74px] max-w-7xl items-center justify-between gap-3 px-5 sm:px-8">
           <a href="#top" aria-label="Practice Buddy home">
             <BrandMark />
           </a>
@@ -384,7 +410,7 @@ export default function PracticeBuddyApp() {
             onClick={loadSample}
             className="inline-flex h-10 items-center gap-2 rounded-full border border-[hsl(var(--ink)/0.18)] bg-white/45 px-4 text-sm font-semibold transition hover:-translate-y-0.5 hover:bg-white"
           >
-            <Play className="h-3.5 w-3.5 fill-current" />
+            <Play className="hidden h-3.5 w-3.5 fill-current sm:block" />
             <span className="hidden sm:inline">Try a sample</span>
             <span className="sm:hidden">Demo</span>
           </button>
@@ -392,34 +418,19 @@ export default function PracticeBuddyApp() {
       </header>
 
       <main id="top">
-        <section className="relative mx-auto grid max-w-7xl gap-12 px-5 pb-20 pt-14 sm:px-8 sm:pt-20 lg:grid-cols-[0.9fr_1.1fr] lg:items-center lg:gap-16 lg:pb-28">
-          <div className="relative z-10 max-w-2xl">
-            <div className="mb-7 inline-flex items-center gap-2 rounded-full border border-[hsl(var(--mint)/0.3)] bg-[hsl(var(--mint)/0.1)] px-3 py-1.5 text-xs font-bold uppercase tracking-[0.13em] text-[hsl(var(--mint))]">
-              <Sparkles className="h-3.5 w-3.5" />
-              No account. No lock-in.
-            </div>
-            <h1 className="font-display text-balance text-[clamp(3.7rem,8.5vw,7.6rem)] font-medium leading-[0.82] text-[hsl(var(--ink))]">
-              Turn sheet music
-              <span className="mt-3 block italic text-[hsl(var(--coral))]">into sound.</span>
+        <section className="relative mx-auto grid max-w-7xl gap-7 px-5 pb-16 pt-8 sm:gap-12 sm:px-8 sm:pb-20 sm:pt-20 lg:grid-cols-[0.9fr_1.1fr] lg:items-center lg:gap-16 lg:pb-28">
+          <div className="relative z-10 min-w-0 max-w-2xl">
+            <h1 className="font-display text-balance text-[clamp(2.4rem,8.5vw,7.6rem)] font-medium leading-[0.95] text-[hsl(var(--ink))] sm:leading-[0.82]">
+              Turn sheet music{' '}
+              <span className="italic text-[hsl(var(--coral))] sm:mt-3 sm:block">into sound.</span>
             </h1>
-            <p className="mt-8 max-w-xl text-balance text-lg leading-8 text-[hsl(var(--ink-soft))] sm:text-xl">
-              Take a photo or add a PDF or MusicXML score. Practice Buddy reads the
-              notation and gives you a patient player with tempo, looping, and a
-              metronome.
+            <p className="mt-4 max-w-xl text-lg leading-7 text-[hsl(var(--ink-soft))] sm:mt-8 sm:text-xl sm:leading-8">
+              Take a picture of your music and hear it played. There is no account and
+              nothing to set up.
             </p>
-            <div className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-3 text-sm text-[hsl(var(--ink-soft))]">
-              <span className="inline-flex items-center gap-2">
-                <BadgeCheck className="h-4 w-4 text-[hsl(var(--mint))]" />
-                Works on iPhone & Android
-              </span>
-              <span className="inline-flex items-center gap-2">
-                <Zap className="h-4 w-4 text-[hsl(var(--coral))]" />
-                MusicXML opens instantly
-              </span>
-            </div>
           </div>
 
-          <div className="relative">
+          <div className="relative min-w-0">
             <div
               className={`relative overflow-hidden rounded-[2rem] border-2 bg-[hsl(var(--card))] p-4 shadow-paper transition sm:p-6 ${
                 dragActive
@@ -442,87 +453,67 @@ export default function PracticeBuddyApp() {
                 handleFile(event.dataTransfer.files?.[0]);
               }}
             >
-              <div className="mb-4 flex items-center justify-between px-1">
-                <div>
-                  <p className="text-xs font-bold uppercase tracking-[0.16em] text-[hsl(var(--ink-soft))]">
-                    Add your score
-                  </p>
-                  <p className="mt-1 text-sm text-[hsl(var(--ink-soft))]">
-                    Choose the easiest route in.
-                  </p>
-                </div>
-                <span className="rounded-full bg-[hsl(var(--mint)/0.1)] px-3 py-1 text-xs font-bold text-[hsl(var(--mint))]">
-                  Private-first
-                </span>
-              </div>
-
               <div className="grid gap-3">
                 <button
                   type="button"
-                  onClick={() => cameraInputRef.current?.click()}
-                  className="group flex min-h-[94px] items-center gap-4 rounded-2xl border border-[hsl(var(--ink)/0.12)] bg-[hsl(var(--paper)/0.68)] p-4 text-left transition hover:-translate-y-0.5 hover:border-[hsl(var(--coral)/0.55)] hover:bg-white hover:shadow-md sm:p-5"
+                  onClick={() => {
+                    allowSound();
+                    cameraInputRef.current?.click();
+                  }}
+                  className="group flex min-h-[104px] items-center gap-4 rounded-2xl bg-[hsl(var(--coral-dark))] p-4 text-left text-white shadow-md transition hover:-translate-y-0.5 hover:shadow-lg sm:p-6"
                 >
-                  <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-[hsl(var(--coral))] text-white shadow-sm">
-                    <Camera className="h-5 w-5" />
+                  <span className="grid h-14 w-14 shrink-0 place-items-center rounded-2xl bg-white/20">
+                    <Camera className="h-7 w-7" />
                   </span>
                   <span className="min-w-0 flex-1">
-                    <span className="block font-bold">Take a photo</span>
-                    <span className="mt-1 block text-sm leading-5 text-[hsl(var(--ink-soft))]">
-                      Use your phone’s rear camera
-                    </span>
+                    <span className="block text-xl font-bold leading-7">Take a picture</span>
+                    <span className="mt-0.5 block text-sm leading-5">of a page of printed music</span>
                   </span>
-                  <ChevronRight className="h-5 w-5 text-[hsl(var(--ink-soft))] transition-transform group-hover:translate-x-1" />
+                  <ChevronRight className="h-6 w-6 shrink-0 transition-transform group-hover:translate-x-1" />
                 </button>
 
                 <button
                   type="button"
-                  onClick={() => fileInputRef.current?.click()}
-                  className="group flex min-h-[94px] items-center gap-4 rounded-2xl border border-[hsl(var(--ink)/0.12)] bg-[hsl(var(--paper)/0.68)] p-4 text-left transition hover:-translate-y-0.5 hover:border-[hsl(var(--mint)/0.65)] hover:bg-white hover:shadow-md sm:p-5"
+                  onClick={() => {
+                    allowSound();
+                    fileInputRef.current?.click();
+                  }}
+                  className="group flex items-center gap-4 rounded-2xl border border-[hsl(var(--ink)/0.12)] bg-[hsl(var(--paper)/0.68)] p-4 text-left transition hover:-translate-y-0.5 hover:border-[hsl(var(--mint)/0.65)] hover:bg-white hover:shadow-md sm:px-6"
                 >
-                  <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-[hsl(var(--ink))] text-[hsl(var(--paper))] shadow-sm">
+                  <span className="grid h-10 w-14 shrink-0 place-items-center text-[hsl(var(--ink))]">
                     <Upload className="h-5 w-5" />
                   </span>
                   <span className="min-w-0 flex-1">
-                    <span className="flex flex-wrap items-center gap-2 font-bold">
-                      Choose a file
-                      <span className="rounded-full bg-[hsl(var(--sun)/0.35)] px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wider">
-                        XML is fastest
-                      </span>
-                    </span>
-                    <span className="mt-1 block text-sm leading-5 text-[hsl(var(--ink-soft))]">
-                      PDF, image, MusicXML, XML, or MXL
+                    <span className="block font-bold">Choose a picture or PDF</span>
+                    <span className="mt-0.5 block text-sm leading-5 text-[hsl(var(--ink-soft))]">
+                      MusicXML files work too
                     </span>
                   </span>
-                  <ChevronRight className="h-5 w-5 text-[hsl(var(--ink-soft))] transition-transform group-hover:translate-x-1" />
+                  <ChevronRight className="h-5 w-5 shrink-0 text-[hsl(var(--ink-soft))] transition-transform group-hover:translate-x-1" />
                 </button>
 
                 <button
                   type="button"
                   onClick={loadSample}
-                  className="group flex items-center justify-between rounded-2xl border border-dashed border-[hsl(var(--ink)/0.2)] px-5 py-3.5 text-sm font-semibold text-[hsl(var(--ink-soft))] transition hover:border-[hsl(var(--ink)/0.4)] hover:bg-[hsl(var(--paper))] hover:text-[hsl(var(--ink))]"
+                  className="group flex items-center gap-4 rounded-2xl border border-dashed border-[hsl(var(--ink)/0.2)] px-4 py-3 text-left text-sm font-semibold text-[hsl(var(--ink-soft))] transition hover:border-[hsl(var(--ink)/0.4)] hover:bg-[hsl(var(--paper))] hover:text-[hsl(var(--ink))] sm:px-6"
                 >
-                  <span className="inline-flex items-center gap-2">
+                  <span className="grid w-14 shrink-0 place-items-center">
                     <Play className="h-4 w-4 fill-current" />
-                    Not ready to upload? Hear the sample
                   </span>
-                  <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                  Hear a sample first
                 </button>
               </div>
 
-              <p className="mt-4 text-center text-xs leading-5 text-[hsl(var(--ink-soft))]">
-                Photos and PDFs are read on this device. The first one downloads the
-                music reader, 100 to 200 MB, so Wi-Fi is best.
-              </p>
-
               {scanError && (
                 <div
+                  ref={alertRef}
                   role="alert"
                   className="mt-4 rounded-2xl border border-[hsl(var(--coral)/0.3)] bg-[hsl(var(--coral)/0.07)] p-4 text-sm leading-6"
                 >
                   <div className="flex gap-3">
                     <CircleHelp className="mt-0.5 h-5 w-5 shrink-0 text-[hsl(var(--coral-dark))]" />
                     <div className="min-w-0">
-                      <p className="font-bold text-[hsl(var(--ink))]">That route needs attention</p>
+                      <p className="font-bold text-[hsl(var(--ink))]">That didn’t work</p>
                       <p className="mt-1 text-[hsl(var(--ink-soft))]">{scanError}</p>
                       <div className="mt-2 flex flex-wrap gap-x-5 gap-y-1">
                         <button
@@ -535,18 +526,33 @@ export default function PracticeBuddyApp() {
                         >
                           Choose another file
                         </button>
-                        <button
-                          type="button"
-                          onClick={() => setSetupOpen(true)}
-                          className="font-bold text-[hsl(var(--coral-dark))] underline decoration-2 underline-offset-4"
-                        >
-                          Use your own recognition service
-                        </button>
                       </div>
                     </div>
                   </div>
                 </div>
               )}
+
+              <div className="mt-5 px-1 text-sm leading-6 text-[hsl(var(--ink-soft))]">
+                <h2 className="font-bold text-[hsl(var(--ink))]">Good to know</h2>
+                <ul className="mt-1 list-disc space-y-1 pl-5">
+                  <li>
+                    Use Wi-Fi the first time. It downloads the music reader, 100 to 200 MB,
+                    and your device keeps it.
+                  </li>
+                  <li>
+                    Clean printed pages read best. Lay the page flat in good light, hold the
+                    phone straight above it, and fill the picture.
+                  </li>
+                  <li>
+                    Tilted or blurry pictures and old, faint prints get wrong notes.
+                    Handwriting can’t be read.
+                  </li>
+                  <li>
+                    A page takes a minute or two. The screen stays on by itself, and if the
+                    phone pauses it, it goes on when you come back.
+                  </li>
+                </ul>
+              </div>
             </div>
 
             <div className="pointer-events-none absolute -right-20 -top-20 -z-10 h-64 w-64 rounded-full bg-[hsl(var(--sun)/0.28)] blur-3xl" />
@@ -733,8 +739,7 @@ export default function PracticeBuddyApp() {
               </h2>
               <p className="mt-5 max-w-2xl leading-7 text-white/78">
                 Scores, photos, and PDFs are read, played, and saved in your browser. No
-                account and no database. A photo or PDF leaves your device only if you
-                connect a recognition service of your own.
+                account and no database. Nothing you open here is uploaded.
               </p>
             </article>
             <article className="rounded-[2rem] border border-[hsl(var(--ink)/0.12)] bg-[hsl(var(--card))] p-8 sm:p-10">
@@ -820,25 +825,11 @@ export default function PracticeBuddyApp() {
               >
                 AGPLv3 free software
               </a>
-              . Get the source of this version, including the recognition worker.
+              . Get the source of this version.
             </p>
           </div>
         </div>
       </footer>
-
-      {setupOpen && (
-        <RecognitionSetup
-          availability={omr}
-          onConnected={(url) => {
-            setOmr({ state: 'ready', endpoint: { url, origin: 'user' } });
-            setScanError(null);
-            setSetupOpen(false);
-            toast.success('Recognition connected. Photos and PDFs are ready.');
-          }}
-          onDisconnected={() => setOmr({ state: 'unconfigured' })}
-          onClose={() => setSetupOpen(false)}
-        />
-      )}
 
       {processing && (
         <div
@@ -894,6 +885,12 @@ export default function PracticeBuddyApp() {
                 );
               })}
             </div>
+            {canCancel && (
+              <p className="mt-6 text-sm leading-6 text-[hsl(var(--ink-soft))]">
+                The screen stays on by itself. If your phone pauses this, it goes on when
+                you come back.
+              </p>
+            )}
           </div>
         </div>
       )}
