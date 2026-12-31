@@ -1,0 +1,46 @@
+
+> practice-buddy@1.0.0 build
+> npm run reader && tsc --noEmit && vite build
+
+
+> practice-buddy@1.0.0 reader
+> node scripts/fetch-scan-reader.mjs
+
+Scan reader ready in public/reader (245 MB of models).
+[33m(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:
+  - ESM syntax in a file loaded as CommonJS (vite.config.ts:4:1). Use a `.mjs` extension or set `"type": "module"` in the closest package.json
+Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.[39m
+[36mvite v8.4.5 [32mbuilding client environment for production...[36m[39m
+transforming...
+
+ WARN  `inlineDynamicImports` option is deprecated, please use `codeSplitting: false` instead.
+
+[33m[plugin rolldown:vite-resolve] Module "path" has been externalized for browser compatibility, imported by "/home/runner/work/practiceBuddy/practiceBuddy/node_modules/@techstark/opencv-js/dist/opencv.js". See https://vite.dev/guide/troubleshooting.html#module-externalized-for-browser-compatibility for more details.[39m
+[33m[plugin rolldown:vite-resolve] Module "crypto" has been externalized for browser compatibility, imported by "/home/runner/work/practiceBuddy/practiceBuddy/node_modules/@techstark/opencv-js/dist/opencv.js". See https://vite.dev/guide/troubleshooting.html#module-externalized-for-browser-compatibility for more details.[39m
+[33m[plugin rolldown:vite-resolve] Module "fs" has been externalized for browser compatibility, imported by "/home/runner/work/practiceBuddy/practiceBuddy/node_modules/@techstark/opencv-js/dist/opencv.js". See https://vite.dev/guide/troubleshooting.html#module-externalized-for-browser-compatibility for more details.[39m
+[33m[plugin rolldown:vite-resolve] Module "path" has been externalized for browser compatibility, imported by "/home/runner/work/practiceBuddy/practiceBuddy/node_modules/@techstark/opencv-js/dist/opencv.js". See https://vite.dev/guide/troubleshooting.html#module-externalized-for-browser-compatibility for more details.[39m
+[33m[plugin rolldown:vite-resolve] Module "crypto" has been externalized for browser compatibility, imported by "/home/runner/work/practiceBuddy/practiceBuddy/node_modules/@techstark/opencv-js/dist/opencv.js". See https://vite.dev/guide/troubleshooting.html#module-externalized-for-browser-compatibility for more details.[39m
+[33m[plugin rolldown:vite-resolve] Module "fs" has been externalized for browser compatibility, imported by "/home/runner/work/practiceBuddy/practiceBuddy/node_modules/@techstark/opencv-js/dist/opencv.js". See https://vite.dev/guide/troubleshooting.html#module-externalized-for-browser-compatibility for more details.[39m
+✓ 2553 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                                             1.25 kB │ gzip:     0.59 kB
+dist/assets/reader-check-CV1TjRZM.png                      16.15 kB
+dist/assets/pdf.worker.min-B5Yc7dP4.mjs                 1,327.59 kB
+dist/assets/worker-CEH1sB-A.js                         11,391.12 kB
+dist/assets/ort-wasm-simd-threaded.jsep-MDYUKy93.wasm  28,312.02 kB │ gzip: 6,804.65 kB
+dist/assets/index-BT_vNQIy.css                             30.77 kB │ gzip:     6.79 kB
+dist/assets/pdf.worker.min-DslHqOBp.js                      0.13 kB │ gzip:     0.14 kB │ map:     0.40 kB
+dist/assets/jszip.min-C42d4aqY.js                          95.76 kB │ gzip:    28.43 kB │ map:   222.04 kB
+dist/assets/index-DSREl4le.js                             222.13 kB │ gzip:    70.92 kB │ map:   549.22 kB
+dist/assets/sound-CyKXAv6g.js                             241.09 kB │ gzip:    60.30 kB │ map: 1,352.30 kB
+dist/assets/dist-IJdZBu74.js                              410.09 kB │ gzip:   111.42 kB │ map:   963.30 kB
+dist/assets/pdf-BQsJ4-A-.js                               499.99 kB │ gzip:   152.51 kB │ map: 1,865.16 kB
+dist/assets/PracticeWorkspace-BRsHR7DP.js               1,323.04 kB │ gzip:   345.19 kB │ map: 2,788.52 kB
+
+[33m[plugin builtin:vite-reporter] 
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.[39m
+[32m✓ built in 2.84s[39m

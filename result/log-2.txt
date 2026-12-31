@@ -1,0 +1,12 @@
+    Failed to load resource: net::ERR_EMPTY_RESPONSE
+    Failed to load resource: net::ERR_EMPTY_RESPONSE
+    Failed to load resource: net::ERR_EMPTY_RESPONSE
+    Failed to load resource: net::ERR_EMPTY_RESPONSE
+    Failed to load resource: net::ERR_EMPTY_RESPONSE
+    Failed to load resource: net::ERR_EMPTY_RESPONSE
+    Failed to load resource: net::ERR_EMPTY_RESPONSE
+    Failed to load resource: net::ERR_EMPTY_RESPONSE
+    Failed to load resource: net::ERR_EMPTY_RESPONSE
+connection lost for 7 s: {"cutAtMB":69,"result":"16 measures · 62 notes","downloadedMB":157,"steps":["Opening your page: It stays on this device.","Reading the notes: Starting the music reader…","Reading the notes: Getting the music reader ready: N of 157 MB. This happens once, so Wi-Fi is best.","Reading the notes: Finding the staves…","Reading the notes: Working out the notation…","Reading the notes: Reading the notes: staff 2 of 3…","Reading the notes: Reading the notes: staff 3 of 3…"]}
+wake lock: {"asked":1,"released":1}
+page closed while downloading: {"closedAtMB":97,"result":"16 measures · 62 notes","downloadedMB":161,"steps":["Reading the notes: Starting the music reader…","Reading the notes: Getting the music reader ready: N of 157 MB. This happens once, so Wi-Fi is best.","Reading the notes: Finding the staves…","Reading the notes: Working out the notation…"],"playing":0,"left":[null,["homr-web-models","practice-buddy-reader-pieces"]]}
