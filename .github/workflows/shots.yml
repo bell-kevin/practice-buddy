@@ -1,0 +1,28 @@
+name: Pictures (temporary)
+on:
+  push:
+    branches: ["readme-pictures"]
+permissions:
+  contents: write
+jobs:
+  shots:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - run: |
+          sudo apt-get update -q >/dev/null; sudo apt-get install -yq fonts-roboto fonts-noto-core >/dev/null
+          mkdir -p ~/.config/fontconfig; cat > ~/.config/fontconfig/fonts.conf <<'F'
+          <?xml version="1.0"?><!DOCTYPE fontconfig SYSTEM "fonts.dtd"><fontconfig>
+          <match target="pattern"><test name="family"><string>system-ui</string></test><edit name="family" mode="assign" binding="strong"><string>Roboto</string></edit></match>
+          <match target="pattern"><test name="family"><string>sans-serif</string></test><edit name="family" mode="assign" binding="strong"><string>Roboto</string></edit></match>
+          <match target="pattern"><test name="family"><string>Georgia</string></test><edit name="family" mode="assign" binding="strong"><string>Noto Serif</string></edit></match>
+          <match target="pattern"><test name="family"><string>Times New Roman</string></test><edit name="family" mode="assign" binding="strong"><string>Noto Serif</string></edit></match>
+          </fontconfig>
+          F
+          fc-cache -f; fc-match system-ui; fc-match Georgia
+          cd .github/shots && npm init -y >/dev/null && npm i --ignore-scripts --no-audit --no-fund playwright-core@1.55.0 >/dev/null && node shots.mjs 2>&1 | tee log.txt; mkdir -p out; mv log.txt out/
+      - if: always()
+        run: |
+          git config user.name Claude; git config user.email noreply@anthropic.com; mv .github/shots/out /tmp/out; git checkout -q --orphan r; git rm -rfq . || true; mkdir -p pictures; cp -r /tmp/out/. pictures/
+          git add -f pictures; git commit -qm "[pictures] $GITHUB_RUN_ID"; git push -q origin HEAD:refs/heads/readme-pictures-out --force
