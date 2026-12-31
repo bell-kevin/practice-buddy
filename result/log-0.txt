@@ -1,0 +1,54 @@
+first frames, phone dark, picked nothing: ["255.0.255 255.0.255","19.23.32 19.23.32","25.31.46 25.30.44"]
+first frames, phone light, picked dark: ["255.0.255 255.0.255","19.23.32 19.23.32","25.31.46 25.30.44"]
+first frames, phone dark, picked light: ["255.0.255 255.0.255","245.242.234 245.242.234","240.239.237 248.247.243"]
+phone dark, nothing picked: {"pick":"auto","dark":true,"page":"rgb(19, 23, 32)","bar":"#131720","scheme":"dark","metaScheme":"dark","saved":null}
+phone turns light: {"pick":"auto","dark":false,"page":"rgb(245, 242, 234)","bar":"#f6f1e7","scheme":"normal","metaScheme":"only light","saved":null}
+button says: Colors: Auto
+menu: [["Light","false",56],["Dark","false",56],["Auto","true",56]]
+picked Dark: {"pick":"dark","dark":true,"page":"rgb(19, 23, 32)","bar":"#131720","scheme":"dark","metaScheme":"dark","saved":"dark","menuClosed":true,"button":"Colors: Dark"}
+second tab: true
+first tab follows the second: {"pick":"light","dark":false,"page":"rgb(245, 242, 234)","bar":"#f6f1e7","scheme":"normal","metaScheme":"only light","saved":"light"}
+after a reload: {"pick":"light","dark":false,"page":"rgb(245, 242, 234)","bar":"#f6f1e7","scheme":"normal","metaScheme":"only light","saved":"light"}
+Light stays when the phone turns dark: true
+back to Auto: {"pick":"auto","dark":true,"page":"rgb(19, 23, 32)","bar":"#131720","scheme":"dark","metaScheme":"dark","saved":"auto"}
+Escape closes it: true
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+locator.tap: Timeout 30000ms exceeded.
+Call log:
+  - waiting for locator('h1')
+    - locator resolved to <h1 class="font-display text-balance text-[clamp(2.4rem,8.5vw,7.6rem)] font-medium leading-[0.95] text-[hsl(var(--ink))] sm:leading-[0.82]">…</h1>
+  - attempting tap action
+    2 × waiting for element to be visible, enabled and stable
+      - element is visible, enabled and stable
+      - scrolling into view if needed
+      - done scrolling
+      - <button type="button" aria-pressed="false" class="grid min-h-[56px] place-items-center content-center gap-1 rounded-xl text-sm font-bold text-[hsl(var(--ink-soft))] transition hover:text-[hsl(var(--ink))] aria-pressed:bg-[hsl(var(--primary))] aria-pressed:text-[hsl(var(--primary-foreground))]">…</button> from <header class="relative z-20 border-b border-[hsl(var(--ink)/0.09)]">…</header> subtree intercepts pointer events
+    - retrying tap action
+    - waiting 20ms
+    2 × waiting for element to be visible, enabled and stable
+      - element is visible, enabled and stable
+      - scrolling into view if needed
+      - done scrolling
+      - <button type="button" aria-pressed="false" class="grid min-h-[56px] place-items-center content-center gap-1 rounded-xl text-sm font-bold text-[hsl(var(--ink-soft))] transition hover:text-[hsl(var(--ink))] aria-pressed:bg-[hsl(var(--primary))] aria-pressed:text-[hsl(var(--primary-foreground))]">…</button> from <header class="relative z-20 border-b border-[hsl(var(--ink)/0.09)]">…</header> subtree intercepts pointer events
+    - retrying tap action
+      - waiting 100ms
+    - waiting for element to be visible, enabled and stable
+    - element is not stable
+  57 × retrying tap action
+       - waiting 500ms
+       - waiting for element to be visible, enabled and stable
+       - element is visible, enabled and stable
+       - scrolling into view if needed
+       - done scrolling
+       - <button type="button" aria-pressed="false" class="grid min-h-[56px] place-items-center content-center gap-1 rounded-xl text-sm font-bold text-[hsl(var(--ink-soft))] transition hover:text-[hsl(var(--ink))] aria-pressed:bg-[hsl(var(--primary))] aria-pressed:text-[hsl(var(--primary-foreground))]">…</button> from <header class="relative z-20 border-b border-[hsl(var(--ink)/0.09)]">…</header> subtree intercepts pointer events
+  - retrying tap action
+    - waiting 500ms
+
+    at /tmp/w/colors.mjs:34:183 {
+  name: 'TimeoutError'
+}
+
+Node.js v24.24.0

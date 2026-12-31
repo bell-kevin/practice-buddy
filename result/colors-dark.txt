@@ -1,0 +1,13 @@
+dark start: {"texts":62,"low":[],"sideways":0}
+dark menu: {"texts":66,"low":[],"sideways":0}
+dark scanning: {"texts":70,"low":[],"sideways":0}
+dark error: {"texts":65,"low":[],"sideways":0}
+dark player: {"texts":61,"low":[],"sideways":0}
+dark player-all: {"texts":77,"low":[],"sideways":0}
+dark title-edit: {"texts":76,"low":[],"sideways":0}
+notation colors: ["1x svg fill=null stroke=null style=font-size: 38.9376px; -> rgb(241, 237, 228) / none","266x g fill=null stroke=null style=font-size: 38.9376px; -> rgb(241, 237, 228) / none","87x path fill=none stroke=#000000 style=font-size: 38.9376px; -> none / rgb(241, 237, 228)","11x rect fill=#000000 stroke=#000000 style=font-size: 38.9376px; -> rgb(241, 237, 228) / rgb(241, 237, 228)","116x path fill=#000000 stroke=none style=font-size: 38.9376px; -> rgb(241, 237, 228) / none","17x text fill=#000000 stroke=none style=font-size: 31.2px; -> rgb(241, 237, 228) / none","1x text fill=#000000 stroke=none style=font-size: 35.88px; -> rgb(241, 237, 228) / none","1x path fill=none stroke=#FF0000 style=font-size: 38.9376px; -> none / rgb(255, 0, 0)","2x path fill=#FF0000 stroke=none style=font-size: 38.9376px; -> rgb(255, 0, 0) / none","5x text fill=#000000 stroke=none style=font-size: 23.4px; -> rgb(241, 237, 228) / none"]
+dark highlight: {"shown":"block","box":[20,197,361,1]}
+dark on paper: {"page":"rgb(245, 242, 234)","sheet":"rgb(255, 253, 247)","note":"none","words":"rgb(25, 31, 47)"}
+dark recent: {"texts":69,"low":[],"sideways":0}
+dark message: {"texts":63,"low":[],"sideways":0}
+dark message: ["rgb(0, 31, 15)","rgb(89, 243, 166)","rgb(0, 61, 28)","dark"]
