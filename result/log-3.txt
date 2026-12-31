@@ -1,0 +1,3 @@
+highlight by measure: ["1: 20,43 361x40","2: 20,197 361x40","3: 20,314 361x39","3: 20,314 361x39","4: 20,441 218x40","4: 20,441 218x40","5: 239,441 142x40","5: 239,441 142x40"]
+scan warning: {"texts":63,"low":[]}
+switched on the music page: {"pick":"light","dark":false,"page":"rgb(245, 242, 234)","bar":"#f6f1e7","scheme":"normal","metaScheme":"only light","saved":"light","note":"none"}
