@@ -1,0 +1,16 @@
+// Nobody starts over: a lost connection, a page the phone closed, a dark screen that took the reader away, two crashes in a row.
+import { chromium } from 'playwright-core'; import { writeFileSync } from 'node:fs'; import { serve } from './serve.mjs';
+const [DIST, W, OUT] = process.argv.slice(2); const rows = []; const log = (n, v) => { rows.push(`${n}: ${JSON.stringify(v)}`); console.log(rows.at(-1)); writeFileSync(`${OUT}/cuts.txt`, rows.join('\n')); };
+const browser = await chromium.launch({ channel: 'chrome' }); const net = await serve(DIST); const wait = (ms) => new Promise((ok) => setTimeout(ok, ms)); const mb = () => Math.round(net.modelBytes / 1e6);
+const visit = async (c) => { const p = await c.newPage(); p.steps = new Set(); p.on('console', (m) => /warn|error/.test(m.type()) && !/404|omr/.test(m.text()) && console.log('   ', m.text().slice(0, 200)));
+  await p.addInitScript(() => { const W = window.Worker; window.Worker = class extends W { constructor(...a) { super(...a); window.__worker = this; } }; window.__locks = 0; if (navigator.wakeLock) navigator.wakeLock.request = async () => { window.__locks++; return { release: async () => { window.__released = (window.__released ?? 0) + 1; } }; }; window.__hide = (h) => { Object.defineProperty(document, 'hidden', { configurable: true, get: () => h }); Object.defineProperty(document, 'visibilityState', { configurable: true, get: () => (h ? 'hidden' : 'visible') }); document.dispatchEvent(new Event('visibilitychange')); }; });
+  await p.goto(net.base); return p; };
+const state = (p) => p.evaluate(() => ({ dialog: document.querySelector('[role=dialog] [aria-live]')?.innerText ?? '', alert: document.querySelector('[role=alert]')?.innerText ?? '', text: document.body.innerText.match(/\d+ measures? · \d+ notes/)?.[0] ?? '' }));
+const until = async (p, test, limit = 200000) => { const t = Date.now(); for (;;) { const s = await state(p); if (s.dialog) p.steps.add(s.dialog.replace(/\n+/g, ': ').replace(/\d+ of (\d+ MB)/, 'N of $1')); if (test(s)) return s; if (Date.now() - t > limit) return { late: true, ...s }; await wait(150); } };
+const give = (p, f) => p.locator('input[type=file]').first().setInputFiles(`${W}/${f}`); const got = (s) => +(s.dialog.match(/(\d+) of \d+ MB/)?.[1] ?? 0); const over = (s) => s.text || s.alert;
+const phone = () => browser.newContext({ viewport: { width: 427, height: 795 }, isMobile: true, hasTouch: true });
+const note = (p) => p.evaluate(() => localStorage.getItem('practice-buddy:unfinished-scan'));
+{ const c = await phone(); let p;
+  for (let i = 0; i < 3; i++) { p = await visit(c); log(`visit ${i + 1}: note on arrival`, await note(p)); if (!i) await give(p, 'melody.png'); const s = await until(p, (s) => over(s) || /staves|notation|staff/.test(s.dialog), 90000); log(`visit ${i + 1}: shows`, s); if (over(s)) break; await wait(500); log(`visit ${i + 1}: note before the crash`, await note(p)); const died = new Promise((ok) => p.on('crash', () => ok(true))); p.goto('chrome://crash').catch(() => {}); log(`visit ${i + 1}: crashed`, await Promise.race([died, wait(5000)]) ?? false); await Promise.race([p.close().catch(() => {}), wait(2000)]); }
+  p = await visit(c); await wait(2500); log('the visit after that', await state(p)); await c.close(); }
+await browser.close(); process.exit(0);

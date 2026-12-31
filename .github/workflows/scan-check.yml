@@ -1,0 +1,74 @@
+name: Scan check (temporary)
+on:
+  push:
+    branches: ["scan-check-phones"]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - uses: actions/cache@v5
+        with: { path: node_modules/.cache/scan-reader, key: scan-reader-1 }
+      - run: mkdir out; npm run build 2>&1 | tee out/build.txt; test -f dist/index.html
+      - name: The same step as in the deploy workflow
+        run: |
+          mkdir live && cd live
+          curl -fsSo index.html "$SITE/"
+          for round in 1 2 3; do
+            for file in $(grep -ohE '[A-Za-z0-9_.-]+-[A-Za-z0-9_-]{8}\.(js|mjs|css|wasm|png)' * | sort -u); do
+              [ -e "$file" ] || [ -e "../dist/assets/$file" ] || curl -fsSo "$file" "$SITE/assets/$file" || true
+            done
+          done
+          rm index.html && { cp -v ./* ../dist/assets/ || true; }
+        env:
+          SITE: https://bell-kevin.github.io/practiceBuddy
+      - run: |
+          curl -fsS https://bell-kevin.github.io/practiceBuddy/ > old-index.html; cp old-index.html out/; ls -la dist dist/assets dist/reader dist/scan-test > out/ls.txt; cat dist/reader/models.json >> out/ls.txt; du -sm dist >> out/ls.txt; npm audit > out/audit.txt || true
+          bash .github/scan-check/pages.sh > out/pages.txt 2>&1; pdfunite pages/melody.pdf pages/cello.pdf pages/two.pdf
+      - uses: actions/upload-artifact@v6
+        with: { name: site, path: "dist\npages\nold-index.html\n", retention-days: 1, compression-level: 0 }
+      - if: always()
+        uses: actions/upload-artifact@v6
+        with: { name: out-build, path: out, retention-days: 1 }
+  android:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix: { app: [chrome, duck] }
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v7
+        with: { name: site }
+      - run: |
+          mkdir -p out/read; echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm.rules >/dev/null; sudo udevadm control --reload-rules; sudo udevadm trigger --name-match=kvm; sudo chmod 666 /dev/kvm || true
+          export ANDROID_AVD_HOME=$HOME/.android/avd; mkdir -p $ANDROID_AVD_HOME; B=$ANDROID_HOME/cmdline-tools/latest/bin; IMG="system-images;android-35;google_apis_playstore;x86_64"; (yes 2>/dev/null || true) | $B/sdkmanager --install "$IMG" emulator platform-tools > out/sdk.txt 2>&1 || true; tail -c 400 out/sdk.txt; date; echo no | $B/avdmanager create avd -n p -k "$IMG" -d pixel_7 --force 2>&1 | tail -5; ls $ANDROID_AVD_HOME
+          export PATH=$ANDROID_HOME/emulator:$ANDROID_HOME/platform-tools:$PATH
+          nohup emulator -avd p -no-window -no-audio -no-boot-anim -no-snapshot -gpu swiftshader_indirect -memory 6144 -cores 4 > out/emulator.txt 2>&1 &
+          sleep 20; tail -15 out/emulator.txt; timeout 90 adb wait-for-device || { tail -40 out/emulator.txt; ls -la /dev/kvm; exit 1; }; for i in $(seq 90); do [ "$(adb shell getprop sys.boot_completed | tr -d '\r')" = 1 ] && break; sleep 2; done; sleep 10; adb shell input keyevent 82
+          adb shell "echo 'chrome --disable-fre --no-default-browser-check --no-first-run' > /data/local/tmp/chrome-command-line"; adb shell am set-debug-app --persistent com.android.chrome
+          if [ ${{ matrix.app }} = duck ]; then U=$(curl -fsSL https://api.github.com/repos/duckduckgo/Android/releases/latest | python3 -c "import json,sys; print([a['browser_download_url'] for a in json.load(sys.stdin)['assets'] if a['name'].endswith('.apk')][0])"); echo $U; curl -fsSLo d.apk "$U"; adb install -r -g d.apk; fi
+          adb shell dumpsys package com.google.android.webview com.android.chrome | grep versionName | head -4 | tee out/versions-${{ matrix.app }}.txt
+          node .github/scan-check/phones.mjs ${{ matrix.app }} dist pages out
+      - if: always()
+        uses: actions/upload-artifact@v6
+        with: { name: "out-android-${{ matrix.app }}", path: out, retention-days: 1 }
+  publish:
+    needs: [build, android]
+    if: always()
+    runs-on: ubuntu-latest
+    permissions: { contents: write }
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v7
+        with: { pattern: "out-*", path: result, merge-multiple: true }
+      - run: |
+          git config user.name Claude; git config user.email noreply@anthropic.com
+          git checkout -q -b r-$GITHUB_RUN_ID; git add -f result; git commit -qm "[results] ${{ github.run_id }}"; git push origin HEAD:refs/heads/scan-check-results-${{ github.run_id }} --force
