@@ -15,6 +15,8 @@ interface Note {
   away: boolean;
   /** How often the browser has closed it in full view since a page was last finished. */
   restarts: number;
+  /** Missing from notes made before the timer was added. */
+  startedAt?: number;
   at: number;
 }
 
@@ -54,9 +56,9 @@ export function noteScan(change: Partial<Note>) {
 }
 
 /** Remembers `file` as the scan under way. The pages of a scan that goes on are kept. */
-export async function beginScan(file: File) {
+export async function beginScan(file: File, startedAt: number) {
   const restarts = (file === resumed && readNote()?.restarts) || 0;
-  writeNote({ on: 'processor', away: document.hidden, restarts });
+  writeNote({ on: 'processor', away: document.hidden, restarts, startedAt });
   if (file === resumed) return;
   await attempt(async () => {
     await caches.delete(STORE);
@@ -86,7 +88,7 @@ export async function forgetScan() {
 
 export type Interrupted =
   /** The scan can go on with this file. `stoppedOn` is set when it ended in full view. */
-  | { file: File; stoppedOn: ReaderKind | null }
+  | { file: File; startedAt: number; stoppedOn: ReaderKind | null }
   /** It cannot go on, and why. */
   | { file: null; reason: 'memory' | 'gone' };
 
@@ -110,5 +112,9 @@ export async function interruptedScan(): Promise<Interrupted | null> {
   noteScan({ restarts });
   const name = decodeURIComponent(kept!.headers.get('X-Name') ?? 'Scan');
   resumed = new File([blob], name, { type: blob.type });
-  return { file: resumed, stoppedOn: note.away ? null : note.on };
+  return {
+    file: resumed,
+    startedAt: note.startedAt ?? note.at,
+    stoppedOn: note.away ? null : note.on,
+  };
 }

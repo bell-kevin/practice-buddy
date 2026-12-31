@@ -29,6 +29,7 @@ import {
 } from 'react';
 import { toast } from 'sonner';
 import { BrandMark } from './BrandMark';
+import ElapsedTime from './ElapsedTime';
 import {
   createStoredScore,
   fileToMusicXml,
@@ -109,7 +110,8 @@ export default function PracticeBuddyApp() {
   const [dragActive, setDragActive] = useState(false);
   const [recentsReady, setRecentsReady] = useState(false);
   const [omr, setOmr] = useState<OmrAvailability>({ state: 'checking' });
-  const [canCancel, setCanCancel] = useState(false);
+  /** When the scan under way was started. Only a scan can be cancelled, and only a scan is timed. */
+  const [scanStarted, setScanStarted] = useState<number | null>(null);
   /** A score someone just brought starts by itself; one from the list waits for Play. */
   const [startPlaying, setStartPlaying] = useState(false);
   const askedForInterrupted = useRef(false);
@@ -184,10 +186,11 @@ export default function PracticeBuddyApp() {
   );
 
   const recognizeScan = useCallback(
-    async (file: File, goesOn = false) => {
+    async (file: File, goesOnSince?: number) => {
+      const startedAt = goesOnSince ?? Date.now();
       const controller = new AbortController();
       abortRef.current = controller;
-      setCanCancel(true);
+      setScanStarted(startedAt);
       setScanError(null);
 
       try {
@@ -207,14 +210,15 @@ export default function PracticeBuddyApp() {
           xml = await fileToMusicXml(recognized.blob, recognized.fileName);
         } else {
           setProcessing({
-            title: goesOn ? 'Picking up where it left off' : 'Opening your page',
-            detail: goesOn
+            title: goesOnSince ? 'Picking up where it left off' : 'Opening your page',
+            detail: goesOnSince
               ? 'Your browser had closed Practice Buddy.'
               : 'It stays on this device.',
             stage: 1,
           });
           xml = await readScan(file, {
             signal: controller.signal,
+            startedAt,
             onStep: (step) => setProcessing({ ...step, stage: 2 }),
           });
         }
@@ -232,7 +236,7 @@ export default function PracticeBuddyApp() {
         setProcessing(null);
       } finally {
         abortRef.current = null;
-        setCanCancel(false);
+        setScanStarted(null);
       }
     },
     [finishImport, omr]
@@ -245,7 +249,7 @@ export default function PracticeBuddyApp() {
     askedForInterrupted.current = true;
     void interruptedScan().then((found) => {
       if (typeof found === 'string') setScanError(found);
-      else if (found) void recognizeScan(found, true);
+      else if (found) void recognizeScan(found.file, found.startedAt);
     });
   }, [recognizeScan]);
 
@@ -843,7 +847,7 @@ export default function PracticeBuddyApp() {
               <div className="grid h-12 w-12 place-items-center rounded-2xl bg-[hsl(var(--coral)/0.12)] text-[hsl(var(--coral-dark))]">
                 <Loader2 className="h-5 w-5 animate-spin" />
               </div>
-              {canCancel && (
+              {scanStarted !== null && (
                 <button
                   type="button"
                   onClick={() => abortRef.current?.abort()}
@@ -860,6 +864,7 @@ export default function PracticeBuddyApp() {
                 {processing.detail}
               </p>
             </div>
+            {scanStarted !== null && <ElapsedTime since={scanStarted} />}
             <div className="mt-8 grid grid-cols-3 gap-2" aria-label={`Step ${processing.stage} of 3`}>
               {['Prepare', 'Recognize', 'Build'].map((label, index) => {
                 const step = index + 1;
@@ -885,7 +890,7 @@ export default function PracticeBuddyApp() {
                 );
               })}
             </div>
-            {canCancel && (
+            {scanStarted !== null && (
               <p className="mt-6 text-sm leading-6 text-[hsl(var(--ink-soft))]">
                 The screen stays on by itself. If your phone pauses this, it goes on when
                 you come back.
