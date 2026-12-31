@@ -104,7 +104,7 @@ hadolint --config .hadolint.yaml Dockerfile
 ## Deploy it
 
 Deploy the image on any OCI-container host, then connect it to the site using
-any row of the table in the [root README](../README.md#using-your-own-recognition-service).
+any row of the table in [Connect it to a site](../docs/recognition-service.md#connect-it-to-a-site).
 [`fly.toml`](fly.toml) is a ready configuration for one such host:
 
 ```bash
