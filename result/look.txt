@@ -1,0 +1,56 @@
+427x795 text 1.56 start: {"sideways":0,"cut":[]}
+  Take a picture: 395 to 525 of 795
+427x795 text 1.56 buttons: {"sideways":0,"cut":[]}
+427x795 text 1.56 progress: {"sideways":0,"cut":[]}
+427x795 text 1.56 cancelled: {"sideways":0,"cut":[]}
+  error in view by itself: true
+427x795 text 1.56 error: {"sideways":0,"cut":[]}
+  error text: That didn’t work
+
+The music reader could not be downloaded. Check your connection and try again. It goes on from where it stopped.
+
+Choose another file
+427x795 text 1.56 player: {"sideways":0,"cut":[]}
+427x795 text 1.56 player-all: {"sideways":0,"cut":[]}
+427x795 text 1 start: {"sideways":0,"cut":[]}
+  Take a picture: 326 to 430 of 795
+427x795 text 1 buttons: {"sideways":0,"cut":[]}
+427x795 text 1 progress: {"sideways":0,"cut":[]}
+427x795 text 1 cancelled: {"sideways":0,"cut":[]}
+  error in view by itself: true
+427x795 text 1 error: {"sideways":0,"cut":[]}
+  error text: That didn’t work
+
+The music reader could not be downloaded. Check your connection and try again. It goes on from where it stopped.
+
+Choose another file
+427x795 text 1 player: {"sideways":0,"cut":[]}
+427x795 text 1 player-all: {"sideways":0,"cut":[]}
+360x700 text 2 start: {"sideways":0,"cut":[]}
+  Take a picture: 584 to 734 of 700
+360x700 text 2 buttons: {"sideways":0,"cut":[]}
+360x700 text 2 progress: {"sideways":0,"cut":[]}
+360x700 text 2 cancelled: {"sideways":0,"cut":[]}
+  error in view by itself: true
+360x700 text 2 error: {"sideways":0,"cut":[]}
+  error text: That didn’t work
+
+The music reader could not be downloaded. Check your connection and try again. It goes on from where it stopped.
+
+Choose another file
+360x700 text 2 player: {"sideways":0,"cut":[]}
+360x700 text 2 player-all: {"sideways":0,"cut":[]}
+320x640 text 1.56 start: {"sideways":0,"cut":[]}
+  Take a picture: 508 to 658 of 640
+320x640 text 1.56 buttons: {"sideways":0,"cut":[]}
+320x640 text 1.56 progress: {"sideways":0,"cut":[]}
+320x640 text 1.56 cancelled: {"sideways":0,"cut":[]}
+  error in view by itself: true
+320x640 text 1.56 error: {"sideways":0,"cut":[]}
+  error text: That didn’t work
+
+The music reader could not be downloaded. Check your connection and try again. It goes on from where it stopped.
+
+Choose another file
+320x640 text 1.56 player: {"sideways":0,"cut":[]}
+320x640 text 1.56 player-all: {"sideways":0,"cut":[]}

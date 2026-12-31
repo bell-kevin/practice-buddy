@@ -1,0 +1,1634 @@
+error Failed to load resource: the server responded with a status of 404 (Not Found)
+log %c * Tone.js v15.1.22 *  background: #000; color: #fff
+warning The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+warning The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+error An uncaught WebGPU validation error was raised: Error while parsing WGSL: :33:68 error: 'f16' type used without 'f16' extension enabled
+        @group(0) @binding(0) var<storage, read> aData: array<vec4<f16>>;
+                                                                   ^^^
+
+
+ - While calling [Device].CreateShaderModule([ShaderModuleDescriptor ""Sub""]).
+
+error An uncaught WebGPU validation error was raised: [Invalid ShaderModule "Sub"] is invalid due to a previous error.
+ - While validating compute stage ([Invalid ShaderModule "Sub"], entryPoint: "main").
+ - While calling [Device].CreateComputePipeline([ComputePipelineDescriptor ""Sub""]).
+
+error An uncaught WebGPU validation error was raised: [Invalid ComputePipeline "Sub"] is invalid due to a previous error.
+ - While Validating GetBindGroupLayout (0) on [Invalid ComputePipeline "Sub"]
+
+error An uncaught WebGPU validation error was raised: [Invalid BindGroupLayout (unlabeled)] is invalid due to a previous error.
+ - While validating [BindGroupDescriptor ""Sub""] against [Invalid BindGroupLayout (unlabeled)]
+ - While calling [Device].CreateBindGroup([BindGroupDescriptor ""Sub""]).
+
+error An uncaught WebGPU validation error was raised: Error while parsing WGSL: :33:68 error: 'f16' type used without 'f16' extension enabled
+        @group(0) @binding(0) var<storage, read> aData: array<vec4<f16>>;
+                                                                   ^^^
+
+
+ - While calling [Device].CreateShaderModule([ShaderModuleDescriptor ""Div""]).
+
+error An uncaught WebGPU validation error was raised: [Invalid ShaderModule "Div"] is invalid due to a previous error.
+ - While validating compute stage ([Invalid ShaderModule "Div"], entryPoint: "main").
+ - While calling [Device].CreateComputePipeline([ComputePipelineDescriptor ""Div""]).
+
+error An uncaught WebGPU validation error was raised: [Invalid ComputePipeline "Div"] is invalid due to a previous error.
+ - While Validating GetBindGroupLayout (0) on [Invalid ComputePipeline "Div"]
+
+error An uncaught WebGPU validation error was raised: [Invalid BindGroupLayout (unlabeled)] is invalid due to a previous error.
+ - While validating [BindGroupDescriptor ""Div""] against [Invalid BindGroupLayout (unlabeled)]
+ - While calling [Device].CreateBindGroup([BindGroupDescriptor ""Div""]).
+
+error An uncaught WebGPU validation error was raised: Error while parsing WGSL: :35:53 error: 'f16' type used without 'f16' extension enabled
+  @group(0) @binding(0) var<storage, read> a: array<f16>;
+                                                    ^^^
+
+
+ - While calling [Device].CreateShaderModule([ShaderModuleDescriptor ""Transpose""]).
+
+error An uncaught WebGPU validation error was raised: [Invalid ShaderModule "Transpose"] is invalid due to a previous error.
+ - While validating compute stage ([Invalid ShaderModule "Transpose"], entryPoint: "main").
+ - While calling [Device].CreateComputePipeline([ComputePipelineDescriptor ""Transpose""]).
+
+error An uncaught WebGPU validation error was raised: [Invalid ComputePipeline "Transpose"] is invalid due to a previous error.
+ - While Validating GetBindGroupLayout (0) on [Invalid ComputePipeline "Transpose"]
+
+error An uncaught WebGPU validation error was raised: [Invalid BindGroupLayout (unlabeled)] is invalid due to a previous error.
+ - While validating [BindGroupDescriptor ""Transpose""] against [Invalid BindGroupLayout (unlabeled)]
+ - While calling [Device].CreateBindGroup([BindGroupDescriptor ""Transpose""]).
+
+error An uncaught WebGPU validation error was raised: Error while parsing WGSL: :35:53 error: 'f16' type used without 'f16' extension enabled
+  @group(0) @binding(0) var<storage, read> a: array<f16>;
+                                                    ^^^
+
+
+ - While calling [Device].CreateShaderModule([ShaderModuleDescriptor ""Transpose""]).
+
+error An uncaught WebGPU validation error was raised: [Invalid ShaderModule "Transpose"] is invalid due to a previous error.
+ - While validating compute stage ([Invalid ShaderModule "Transpose"], entryPoint: "main").
+ - While calling [Device].CreateComputePipeline([ComputePipelineDescriptor ""Transpose""]).
+
+error An uncaught WebGPU validation error was raised: [Invalid ComputePipeline "Transpose"] is invalid due to a previous error.
+ - While Validating GetBindGroupLayout (0) on [Invalid ComputePipeline "Transpose"]
+
+error An uncaught WebGPU validation error was raised: [Invalid BindGroupLayout (unlabeled)] is invalid due to a previous error.
+ - While validating [BindGroupDescriptor ""Transpose""] against [Invalid BindGroupLayout (unlabeled)]
+ - While calling [Device].CreateBindGroup([BindGroupDescriptor ""Transpose""]).
+
+error An uncaught WebGPU validation error was raised: Error while parsing WGSL: :22:59 error: 'f16' type used without 'f16' extension enabled
+        @group(0) @binding(0) var<storage, read> x: array<f16>;
+                                                          ^^^
+
+
+ - While calling [Device].CreateShaderModule([ShaderModuleDescriptor ""Conv2DMatMul""]).
+
+error An uncaught WebGPU validation error was raised: [Invalid ShaderModule "Conv2DMatMul"] is invalid due to a previous error.
+ - While validating compute stage ([Invalid ShaderModule "Conv2DMatMul"], entryPoint: "main").
+ - While calling [Device].CreateComputePipeline([ComputePipelineDescriptor ""Conv2DMatMul""]).
+
+error An uncaught WebGPU validation error was raised: [Invalid ComputePipeline "Conv2DMatMul"] is invalid due to a previous error.
+ - While Validating GetBindGroupLayout (0) on [Invalid ComputePipeline "Conv2DMatMul"]
+
+error An uncaught WebGPU validation error was raised: [Invalid BindGroupLayout (unlabeled)] is invalid due to a previous error.
+ - While validating [BindGroupDescriptor ""Conv2DMatMul""] against [Invalid BindGroupLayout (unlabeled)]
+ - While calling [Device].CreateBindGroup([BindGroupDescriptor ""Conv2DMatMul""]).
+
+error An uncaught WebGPU validation error was raised: Error while parsing WGSL: :35:53 error: 'f16' type used without 'f16' extension enabled
+  @group(0) @binding(0) var<storage, read> a: array<f16>;
+                                                    ^^^
+
+
+ - While calling [Device].CreateShaderModule([ShaderModuleDescriptor ""Transpose""]).
+
+error An uncaught WebGPU validation error was raised: [Invalid ShaderModule "Transpose"] is invalid due to a previous error.
+ - While validating compute stage ([Invalid ShaderModule "Transpose"], entryPoint: "main").
+ - While calling [Device].CreateComputePipeline([ComputePipelineDescriptor ""Transpose""]).
+
+error An uncaught WebGPU validation error was raised: [Invalid ComputePipeline "Transpose"] is invalid due to a previous error.
+ - While Validating GetBindGroupLayout (0) on [Invalid ComputePipeline "Transpose"]
+
+error An uncaught WebGPU validation error was raised: [Invalid BindGroupLayout (unlabeled)] is invalid due to a previous error.
+ - While validating [BindGroupDescriptor ""Transpose""] against [Invalid BindGroupLayout (unlabeled)]
+ - While calling [Device].CreateBindGroup([BindGroupDescriptor ""Transpose""]).
+
+error An uncaught WebGPU validation error was raised: Error while parsing WGSL: :31:63 error: 'f16' type used without 'f16' extension enabled
+            @group(0) @binding(0) var<storage, read> x: array<f16>;
+                                                              ^^^
+
+
+ - While calling [Device].CreateShaderModule([ShaderModuleDescriptor ""MaxPool""]).
+
+error An uncaught WebGPU validation error was raised: [Invalid ShaderModule "MaxPool"] is invalid due to a previous error.
+ - While validating compute stage ([Invalid ShaderModule "MaxPool"], entryPoint: "main").
+ - While calling [Device].CreateComputePipeline([ComputePipelineDescriptor ""MaxPool""]).
+
+error An uncaught WebGPU validation error was raised: [Invalid ComputePipeline "MaxPool"] is invalid due to a previous error.
+ - While Validating GetBindGroupLayout (0) on [Invalid ComputePipeline "MaxPool"]
+
+error An uncaught WebGPU validation error was raised: [Invalid BindGroupLayout (unlabeled)] is invalid due to a previous error.
+ - While validating [BindGroupDescriptor ""MaxPool""] against [Invalid BindGroupLayout (unlabeled)]
+ - While calling [Device].CreateBindGroup([BindGroupDescriptor ""MaxPool""]).
+
+error An uncaught WebGPU validation error was raised: [Invalid ComputePipeline "Transpose"] is invalid due to a previous error.
+ - While Validating GetBindGroupLayout (0) on [Invalid ComputePipeline "Transpose"]
+
+error An uncaught WebGPU validation error was raised: [Invalid BindGroupLayout (unlabeled)] is invalid due to a previous error.
+ - While validating [BindGroupDescriptor ""Transpose""] against [Invalid BindGroupLayout (unlabeled)]
+ - While calling [Device].CreateBindGroup([BindGroupDescriptor ""Transpose""]).
+
+error An uncaught WebGPU validation error was raised: Error while parsing WGSL: :22:64 error: 'f16' type used without 'f16' extension enabled
+        @group(0) @binding(0) var<storage, read> x: array<vec4<f16>>;
+                                                               ^^^
+
+
+ - While calling [Device].CreateShaderModule([ShaderModuleDescriptor ""Conv2DMatMul""]).
+
+error An uncaught WebGPU validation error was raised: [Invalid ShaderModule "Conv2DMatMul"] is invalid due to a previous error.
+ - While validating compute stage ([Invalid ShaderModule "Conv2DMatMul"], entryPoint: "main").
+ - While calling [Device].CreateComputePipeline([ComputePipelineDescriptor ""Conv2DMatMul""]).
+
+error An uncaught WebGPU validation error was raised: [Invalid ComputePipeline "Conv2DMatMul"] is invalid due to a previous error.
+ - While Validating GetBindGroupLayout (0) on [Invalid ComputePipeline "Conv2DMatMul"]
+
+error An uncaught WebGPU validation error was raised: [Invalid BindGroupLayout (unlabeled)] is invalid due to a previous error.
+ - While validating [BindGroupDescriptor ""Conv2DMatMul""] against [Invalid BindGroupLayout (unlabeled)]
+ - While calling [Device].CreateBindGroup([BindGroupDescriptor ""Conv2DMatMul""]).
+
+error An uncaught WebGPU validation error was raised: [Invalid ComputePipeline "Transpose"] is invalid due to a previous error.
+ - While Validating GetBindGroupLayout (0) on [Invalid ComputePipeline "Transpose"]
+
+error An uncaught WebGPU validation error was raised: [Invalid BindGroupLayout (unlabeled)] is invalid due to a previous error.
+ - While validating [BindGroupDescriptor ""Transpose""] against [Invalid BindGroupLayout (unlabeled)]
+ - While calling [Device].CreateBindGroup([BindGroupDescriptor ""Transpose""]).
+
+error An uncaught WebGPU validation error was raised: Error while parsing WGSL: :22:64 error: 'f16' type used without 'f16' extension enabled
+        @group(0) @binding(0) var<storage, read> x: array<vec4<f16>>;
+                                                               ^^^
+
+
+ - While calling [Device].CreateShaderModule([ShaderModuleDescriptor ""Conv2DMatMul""]).
+
+error An uncaught WebGPU validation error was raised: [Invalid ShaderModule "Conv2DMatMul"] is invalid due to a previous error.
+ - While validating compute stage ([Invalid ShaderModule "Conv2DMatMul"], entryPoint: "main").
+ - While calling [Device].CreateComputePipeline([ComputePipelineDescriptor ""Conv2DMatMul""]).
+
+error An uncaught WebGPU validation error was raised: [Invalid ComputePipeline "Conv2DMatMul"] is invalid due to a previous error.
+ - While Validating GetBindGroupLayout (0) on [Invalid ComputePipeline "Conv2DMatMul"]
+
+error An uncaught WebGPU validation error was raised: [Invalid BindGroupLayout (unlabeled)] is invalid due to a previous error.
+ - While validating [BindGroupDescriptor ""Conv2DMatMul""] against [Invalid BindGroupLayout (unlabeled)]
+ - While calling [Device].CreateBindGroup([BindGroupDescriptor ""Conv2DMatMul""]).
+
+error An uncaught WebGPU validation error was raised: Error while parsing WGSL: :8:68 error: 'f16' type used without 'f16' extension enabled
+        @group(0) @binding(0) var<storage, read> aData: array<vec4<f16>>;
+                                                                   ^^^
+
+
+ - While calling [Device].CreateShaderModule([ShaderModuleDescriptor ""Add""]).
+
+error An uncaught WebGPU validation error was raised: [Invalid ShaderModule "Add"] is invalid due to a previous error.
+ - While validating compute stage ([Invalid ShaderModule "Add"], entryPoint: "main").
+ - While calling [Device].CreateComputePipeline([ComputePipelineDescriptor ""Add""]).
+
+error An uncaught WebGPU validation error was raised: [Invalid ComputePipeline "Add"] is invalid due to a previous error.
+ - While Validating GetBindGroupLayout (0) on [Invalid ComputePipeline "Add"]
+
+error An uncaught WebGPU validation error was raised: [Invalid BindGroupLayout (unlabeled)] is invalid due to a previous error.
+ - While validating [BindGroupDescriptor ""Add""] against [Invalid BindGroupLayout (unlabeled)]
+ - While calling [Device].CreateBindGroup([BindGroupDescriptor ""Add""]).
+
+error An uncaught WebGPU validation error was raised: Error while parsing WGSL: :7:70 error: 'f16' type used without 'f16' extension enabled
+      @group(0) @binding(0) var<storage, read> inputData: array<vec4<f16>>;
+                                                                     ^^^
+
+
+ - While calling [Device].CreateShaderModule([ShaderModuleDescriptor ""Relu""]).
+
+error An uncaught WebGPU validation error was raised: [Invalid ShaderModule "Relu"] is invalid due to a previous error.
+ - While validating compute stage ([Invalid ShaderModule "Relu"], entryPoint: "main").
+ - While calling [Device].CreateComputePipeline([ComputePipelineDescriptor ""Relu""]).
+
+error An uncaught WebGPU validation error was raised: [Invalid ComputePipeline "Relu"] is invalid due to a previous error.
+ - While Validating GetBindGroupLayout (0) on [Invalid ComputePipeline "Relu"]
+
+error An uncaught WebGPU validation error was raised: [Invalid BindGroupLayout (unlabeled)] is invalid due to a previous error.
+ - While validating [BindGroupDescriptor ""Relu""] against [Invalid BindGroupLayout (unlabeled)]
+ - While calling [Device].CreateBindGroup([BindGroupDescriptor ""Relu""]).
+
+error An uncaught WebGPU validation error was raised: [Invalid ComputePipeline "Transpose"] is invalid due to a previous error.
+ - While Validating GetBindGroupLayout (0) on [Invalid ComputePipeline "Transpose"]
+
+error An uncaught WebGPU validation error was raised: [Invalid BindGroupLayout (unlabeled)] is invalid due to a previous error.
+ - While validating [BindGroupDescriptor ""Transpose""] against [Invalid BindGroupLayout (unlabeled)]
+ - While calling [Device].CreateBindGroup([BindGroupDescriptor ""Transpose""]).
+
+error An uncaught WebGPU validation error was raised: [Invalid ComputePipeline "Conv2DMatMul"] is invalid due to a previous error.
+ - While Validating GetBindGroupLayout (0) on [Invalid ComputePipeline "Conv2DMatMul"]
+
+error An uncaught WebGPU validation error was raised: [Invalid BindGroupLayout (unlabeled)] is invalid due to a previous error.
+ - While validating [BindGroupDescriptor ""Conv2DMatMul""] against [Invalid BindGroupLayout (unlabeled)]
+ - While calling [Device].CreateBindGroup([BindGroupDescriptor ""Conv2DMatMul""]).
+
+error An uncaught WebGPU validation error was raised: [Invalid ComputePipeline "Transpose"] is invalid due to a previous error.
+ - While Validating GetBindGroupLayout (0) on [Invalid ComputePipeline "Transpose"]
+
+error An uncaught WebGPU validation error was raised: [Invalid BindGroupLayout (unlabeled)] is invalid due to a previous error.
+ - While validating [BindGroupDescriptor ""Transpose""] against [Invalid BindGroupLayout (unlabeled)]
+ - While calling [Device].CreateBindGroup([BindGroupDescriptor ""Transpose""]).
+
+error An uncaught WebGPU validation error was raised: [Invalid ComputePipeline "Sub"] is invalid due to a previous error.
+ - While encoding [ComputePassEncoder (unlabeled)].SetPipeline([Invalid ComputePipeline "Sub"]).
+ - While finishing [CommandEncoder (unlabeled)].
+
+error An uncaught WebGPU validation error was raised: [Invalid CommandBuffer] is invalid due to a previous error.
+ - While calling [Queue].Submit([[Invalid CommandBuffer]])
+
+error An uncaught WebGPU validation error was raised: [Invalid ComputePipeline "Conv2DMatMul"] is invalid due to a previous error.
+ - While Validating GetBindGroupLayout (0) on [Invalid ComputePipeline "Conv2DMatMul"]
+
+error An uncaught WebGPU validation error was raised: [Invalid BindGroupLayout (unlabeled)] is invalid due to a previous error.
+ - While validating [BindGroupDescriptor ""Conv2DMatMul""] against [Invalid BindGroupLayout (unlabeled)]
+ - While calling [Device].CreateBindGroup([BindGroupDescriptor ""Conv2DMatMul""]).
+
+error An uncaught WebGPU validation error was raised: [Invalid ComputePipeline "Add"] is invalid due to a previous error.
+ - While Validating GetBindGroupLayout (0) on [Invalid ComputePipeline "Add"]
+
+error An uncaught WebGPU validation error was raised: [Invalid BindGroupLayout (unlabeled)] is invalid due to a previous error.
+ - While validating [BindGroupDescriptor ""Add""] against [Invalid BindGroupLayout (unlabeled)]
+ - While calling [Device].CreateBindGroup([BindGroupDescriptor ""Add""]).
+
+error An uncaught WebGPU validation error was raised: [Invalid ComputePipeline "Relu"] is invalid due to a previous error.
+ - While Validating GetBindGroupLayout (0) on [Invalid ComputePipeline "Relu"]
+
+error An uncaught WebGPU validation error was raised: [Invalid BindGroupLayout (unlabeled)] is invalid due to a previous error.
+ - While validating [BindGroupDescriptor ""Relu""] against [Invalid BindGroupLayout (unlabeled)]
+ - While calling [Device].CreateBindGroup([BindGroupDescriptor ""Relu""]).
+
+error An uncaught WebGPU validation error was raised: Error while parsing WGSL: :35:53 error: 'f16' type used without 'f16' extension enabled
+  @group(0) @binding(0) var<storage, read> a: array<f16>;
+                                                    ^^^
+
+
+ - While calling [Device].CreateShaderModule([ShaderModuleDescriptor ""Transpose""]).
+
+error An uncaught WebGPU validation error was raised: [Invalid ShaderModule "Transpose"] is invalid due to a previous error.
+ - While validating compute stage ([Invalid ShaderModule "Transpose"], entryPoint: "main").
+ - While calling [Device].CreateComputePipeline([ComputePipelineDescriptor ""Transpose""]).
+
+error An uncaught WebGPU validation error was raised: [Invalid ComputePipeline "Transpose"] is invalid due to a previous error.
+ - While Validating GetBindGroupLayout (0) on [Invalid ComputePipeline "Transpose"]
+
+error An uncaught WebGPU validation error was raised: [Invalid BindGroupLayout (unlabeled)] is invalid due to a previous error.
+ - While validating [BindGroupDescriptor ""Transpose""] against [Invalid BindGroupLayout (unlabeled)]
+ - While calling [Device].CreateBindGroup([BindGroupDescriptor ""Transpose""]).
+
+error An uncaught WebGPU validation error was raised: [Invalid ComputePipeline "Transpose"] is invalid due to a previous error.
+ - While Validating GetBindGroupLayout (0) on [Invalid ComputePipeline "Transpose"]
+
+error An uncaught WebGPU validation error was raised: [Invalid BindGroupLayout (unlabeled)] is invalid due to a previous error.
+ - While validating [BindGroupDescriptor ""Transpose""] against [Invalid BindGroupLayout (unlabeled)]
+ - While calling [Device].CreateBindGroup([BindGroupDescriptor ""Transpose""]).
+
+error An uncaught WebGPU validation error was raised: [Invalid ComputePipeline "Conv2DMatMul"] is invalid due to a previous error.
+ - While Validating GetBindGroupLayout (0) on [Invalid ComputePipeline "Conv2DMatMul"]
+
+error An uncaught WebGPU validation error was raised: [Invalid BindGroupLayout (unlabeled)] is invalid due to a previous error.
+ - While validating [BindGroupDescriptor ""Conv2DMatMul""] against [Invalid BindGroupLayout (unlabeled)]
+ - While calling [Device].CreateBindGroup([BindGroupDescriptor ""Conv2DMatMul""]).
+
+error An uncaught WebGPU validation error was raised: [Invalid ComputePipeline "Transpose"] is invalid due to a previous error.
+ - While Validating GetBindGroupLayout (0) on [Invalid ComputePipeline "Transpose"]
+
+error An uncaught WebGPU validation error was raised: [Invalid BindGroupLayout (unlabeled)] is invalid due to a previous error.
+ - While validating [BindGroupDescriptor ""Transpose""] against [Invalid BindGroupLayout (unlabeled)]
+ - While calling [Device].CreateBindGroup([BindGroupDescriptor ""Transpose""]).
+
+error An uncaught WebGPU validation error was raised: [Invalid ComputePipeline "Conv2DMatMul"] is invalid due to a previous error.
+ - While Validating GetBindGroupLayout (0) on [Invalid ComputePipeline "Conv2DMatMul"]
+
+error An uncaught WebGPU validation error was raised: [Invalid BindGroupLayout (unlabeled)] is invalid due to a previous error.
+ - While validating [BindGroupDescriptor ""Conv2DMatMul""] against [Invalid BindGroupLayout (unlabeled)]
+ - While calling [Device].CreateBindGroup([BindGroupDescriptor ""Conv2DMatMul""]).
+
+error An uncaught WebGPU validation error was raised: Error while parsing WGSL: :21:53 error: 'f16' type used without 'f16' extension enabled
+  @group(0) @binding(0) var<storage, read> a: array<f16>;
+                                                    ^^^
+
+
+ - While calling [Device].CreateShaderModule([ShaderModuleDescriptor ""TransposeShared""]).
+
+error An uncaught WebGPU validation error was raised: [Invalid ShaderModule "TransposeShared"] is invalid due to a previous error.
+ - While validating compute stage ([Invalid ShaderModule "TransposeShared"], entryPoint: "main").
+ - While calling [Device].CreateComputePipeline([ComputePipelineDescriptor ""TransposeShared""]).
+
+error An uncaught WebGPU validation error was raised: [Invalid ComputePipeline "TransposeShared"] is invalid due to a previous error.
+ - While Validating GetBindGroupLayout (0) on [Invalid ComputePipeline "TransposeShared"]
+
+error An uncaught WebGPU validation error was raised: [Invalid BindGroupLayout (unlabeled)] is invalid due to a previous error.
+ - While validating [BindGroupDescriptor ""TransposeShared""] against [Invalid BindGroupLayout (unlabeled)]
+ - While calling [Device].CreateBindGroup([BindGroupDescriptor ""TransposeShared""]).
+
+error An uncaught WebGPU validation error was raised: [Invalid ComputePipeline "Conv2DMatMul"] is invalid due to a previous error.
+ - While Validating GetBindGroupLayout (0) on [Invalid ComputePipeline "Conv2DMatMul"]
+
+error An uncaught WebGPU validation error was raised: [Invalid BindGroupLayout (unlabeled)] is invalid due to a previous error.
+ - While validating [BindGroupDescriptor ""Conv2DMatMul""] against [Invalid BindGroupLayout (unlabeled)]
+ - While calling [Device].CreateBindGroup([BindGroupDescriptor ""Conv2DMatMul""]).
+
+error An uncaught WebGPU validation error was raised: [Invalid ComputePipeline "Add"] is invalid due to a previous error.
+ - While Validating GetBindGroupLayout (0) on [Invalid ComputePipeline "Add"]
+
+error An uncaught WebGPU validation error was raised: [Invalid BindGroupLayout (unlabeled)] is invalid due to a previous error.
+ - While validating [BindGroupDescriptor ""Add""] against [Invalid BindGroupLayout (unlabeled)]
+ - While calling [Device].CreateBindGroup([BindGroupDescriptor ""Add""]).
+
+error An uncaught WebGPU validation error was raised: [Invalid ComputePipeline "Relu"] is invalid due to a previous error.
+ - While Validating GetBindGroupLayout (0) on [Invalid ComputePipeline "Relu"]
+
+error An uncaught WebGPU validation error was raised: [Invalid BindGroupLayout (unlabeled)] is invalid due to a previous error.
+ - While validating [BindGroupDescriptor ""Relu""] against [Invalid BindGroupLayout (unlabeled)]
+ - While calling [Device].CreateBindGroup([BindGroupDescriptor ""Relu""]).
+
+error An uncaught WebGPU validation error was raised: [Invalid ComputePipeline "Transpose"] is invalid due to a previous error.
+ - While Validating GetBindGroupLayout (0) on [Invalid ComputePipeline "Transpose"]
+
+error An uncaught WebGPU validation error was raised: [Invalid BindGroupLayout (unlabeled)] is invalid due to a previous error.
+ - While validating [BindGroupDescriptor ""Transpose""] against [Invalid BindGroupLayout (unlabeled)]
+ - While calling [Device].CreateBindGroup([BindGroupDescriptor ""Transpose""]).
+
+error An uncaught WebGPU validation error was raised: [Invalid ComputePipeline "Conv2DMatMul"] is invalid due to a previous error.
+ - While Validating GetBindGroupLayout (0) on [Invalid ComputePipeline "Conv2DMatMul"]
+
+error An uncaught WebGPU validation error was raised: [Invalid BindGroupLayout (unlabeled)] is invalid due to a previous error.
+ - While validating [BindGroupDescriptor ""Conv2DMatMul""] against [Invalid BindGroupLayout (unlabeled)]
+ - While calling [Device].CreateBindGroup([BindGroupDescriptor ""Conv2DMatMul""]).
+
+error An uncaught WebGPU validation error was raised: [Invalid ComputePipeline "Transpose"] is invalid due to a previous error.
+ - While Validating GetBindGroupLayout (0) on [Invalid ComputePipeline "Transpose"]
+
+error An uncaught WebGPU validation error was raised: [Invalid BindGroupLayout (unlabeled)] is invalid due to a previous error.
+ - While validating [BindGroupDescriptor ""Transpose""] against [Invalid BindGroupLayout (unlabeled)]
+ - While calling [Device].CreateBindGroup([BindGroupDescriptor ""Transpose""]).
+
+error An uncaught WebGPU validation error was raised: [Invalid ComputePipeline "Conv2DMatMul"] is invalid due to a previous error.
+ - While Validating GetBindGroupLayout (0) on [Invalid ComputePipeline "Conv2DMatMul"]
+
+error An uncaught WebGPU validation error was raised: [Invalid BindGroupLayout (unlabeled)] is invalid due to a previous error.
+ - While validating [BindGroupDescriptor ""Conv2DMatMul""] against [Invalid BindGroupLayout (unlabeled)]
+ - While calling [Device].CreateBindGroup([BindGroupDescriptor ""Conv2DMatMul""]).
+
+error An uncaught WebGPU validation error was raised: [Invalid ComputePipeline "Conv2DMatMul"] is invalid due to a previous error.
+ - While encoding [ComputePassEncoder (unlabeled)].SetPipeline([Invalid ComputePipeline "Conv2DMatMul"]).
+ - While finishing [CommandEncoder (unlabeled)].
+
+error An uncaught WebGPU validation error was raised: [Invalid CommandBuffer] is invalid due to a previous error.
+ - While calling [Queue].Submit([[Invalid CommandBuffer]])
+
+error An uncaught WebGPU validation error was raised: [Invalid ComputePipeline "Add"] is invalid due to a previous error.
+ - While Validating GetBindGroupLayout (0) on [Invalid ComputePipeline "Add"]
+
+error An uncaught WebGPU validation error was raised: [Invalid BindGroupLayout (unlabeled)] is invalid due to a previous error.
+ - While validating [BindGroupDescriptor ""Add""] against [Invalid BindGroupLayout (unlabeled)]
+ - While calling [Device].CreateBindGroup([BindGroupDescriptor ""Add""]).
+
+error An uncaught WebGPU validation error was raised: [Invalid ComputePipeline "Relu"] is invalid due to a previous error.
+ - While Validating GetBindGroupLayout (0) on [Invalid ComputePipeline "Relu"]
+
+error An uncaught WebGPU validation error was raised: [Invalid BindGroupLayout (unlabeled)] is invalid due to a previous error.
+ - While validating [BindGroupDescriptor ""Relu""] against [Invalid BindGroupLayout (unlabeled)]
+ - While calling [Device].CreateBindGroup([BindGroupDescriptor ""Relu""]).
+
+error An uncaught WebGPU validation error was raised: [Invalid ComputePipeline "Transpose"] is invalid due to a previous error.
+ - While Validating GetBindGroupLayout (0) on [Invalid ComputePipeline "Transpose"]
+
+error An uncaught WebGPU validation error was raised: [Invalid BindGroupLayout (unlabeled)] is invalid due to a previous error.
+ - While validating [BindGroupDescriptor ""Transpose""] against [Invalid BindGroupLayout (unlabeled)]
+ - While calling [Device].CreateBindGroup([BindGroupDescriptor ""Transpose""]).
+
+error An uncaught WebGPU validation error was raised: [Invalid ComputePipeline "Transpose"] is invalid due to a previous error.
+ - While Validating GetBindGroupLayout (0) on [Invalid ComputePipeline "Transpose"]
+
+error An uncaught WebGPU validation error was raised: [Invalid BindGroupLayout (unlabeled)] is invalid due to a previous error.
+ - While validating [BindGroupDescriptor ""Transpose""] against [Invalid BindGroupLayout (unlabeled)]
+ - While calling [Device].CreateBindGroup([BindGroupDescriptor ""Transpose""]).
+
+error An uncaught WebGPU validation error was raised: Error while parsing WGSL: :22:64 error: 'f16' type used without 'f16' extension enabled
+        @group(0) @binding(0) var<storage, read> x: array<vec4<f16>>;
+                                                               ^^^
+
+
+ - While calling [Device].CreateShaderModule([ShaderModuleDescriptor ""Conv2DMatMul""]).
+
+error An uncaught WebGPU validation error was raised: [Invalid ShaderModule "Conv2DMatMul"] is invalid due to a previous error.
+ - While validating compute stage ([Invalid ShaderModule "Conv2DMatMul"], entryPoint: "main").
+ - While calling [Device].CreateComputePipeline([ComputePipelineDescriptor ""Conv2DMatMul""]).
+
+error An uncaught WebGPU validation error was raised: [Invalid ComputePipeline "Conv2DMatMul"] is invalid due to a previous error.
+ - While Validating GetBindGroupLayout (0) on [Invalid ComputePipeline "Conv2DMatMul"]
+
+error An uncaught WebGPU validation error was raised: [Invalid BindGroupLayout (unlabeled)] is invalid due to a previous error.
+ - While validating [BindGroupDescriptor ""Conv2DMatMul""] against [Invalid BindGroupLayout (unlabeled)]
+ - While calling [Device].CreateBindGroup([BindGroupDescriptor ""Conv2DMatMul""]).
+
+error An uncaught WebGPU validation error was raised: [Invalid ComputePipeline "Transpose"] is invalid due to a previous error.
+ - While Validating GetBindGroupLayout (0) on [Invalid ComputePipeline "Transpose"]
+
+error An uncaught WebGPU validation error was raised: [Invalid BindGroupLayout (unlabeled)] is invalid due to a previous error.
+ - While validating [BindGroupDescriptor ""Transpose""] against [Invalid BindGroupLayout (unlabeled)]
+ - While calling [Device].CreateBindGroup([BindGroupDescriptor ""Transpose""]).
+
+error An uncaught WebGPU validation error was raised: Error while parsing WGSL: :22:64 error: 'f16' type used without 'f16' extension enabled
+        @group(0) @binding(0) var<storage, read> x: array<vec4<f16>>;
+                                                               ^^^
+
+
+ - While calling [Device].CreateShaderModule([ShaderModuleDescriptor ""Conv2DMatMul""]).
+
+error An uncaught WebGPU validation error was raised: [Invalid ShaderModule "Conv2DMatMul"] is invalid due to a previous error.
+ - While validating compute stage ([Invalid ShaderModule "Conv2DMatMul"], entryPoint: "main").
+ - While calling [Device].CreateComputePipeline([ComputePipelineDescriptor ""Conv2DMatMul""]).
+
+error An uncaught WebGPU validation error was raised: [Invalid ComputePipeline "Conv2DMatMul"] is invalid due to a previous error.
+ - While Validating GetBindGroupLayout (0) on [Invalid ComputePipeline "Conv2DMatMul"]
+
+error An uncaught WebGPU validation error was raised: [Invalid BindGroupLayout (unlabeled)] is invalid due to a previous error.
+ - While validating [BindGroupDescriptor ""Conv2DMatMul""] against [Invalid BindGroupLayout (unlabeled)]
+ - While calling [Device].CreateBindGroup([BindGroupDescriptor ""Conv2DMatMul""]).
+
+error An uncaught WebGPU validation error was raised: [Invalid ComputePipeline "TransposeShared"] is invalid due to a previous error.
+ - While Validating GetBindGroupLayout (0) on [Invalid ComputePipeline "TransposeShared"]
+
+error An uncaught WebGPU validation error was raised: [Invalid BindGroupLayout (unlabeled)] is invalid due to a previous error.
+ - While validating [BindGroupDescriptor ""TransposeShared""] against [Invalid BindGroupLayout (unlabeled)]
+ - While calling [Device].CreateBindGroup([BindGroupDescriptor ""TransposeShared""]).
+
+error An uncaught WebGPU validation error was raised: [Invalid ComputePipeline "Conv2DMatMul"] is invalid due to a previous error.
+ - While Validating GetBindGroupLayout (0) on [Invalid ComputePipeline "Conv2DMatMul"]
+
+error An uncaught WebGPU validation error was raised: [Invalid BindGroupLayout (unlabeled)] is invalid due to a previous error.
+ - While validating [BindGroupDescriptor ""Conv2DMatMul""] against [Invalid BindGroupLayout (unlabeled)]
+ - While calling [Device].CreateBindGroup([BindGroupDescriptor ""Conv2DMatMul""]).
+
+error An uncaught WebGPU validation error was raised: [Invalid ComputePipeline "Add"] is invalid due to a previous error.
+ - While Validating GetBindGroupLayout (0) on [Invalid ComputePipeline "Add"]
+
+error An uncaught WebGPU validation error was raised: [Invalid BindGroupLayout (unlabeled)] is invalid due to a previous error.
+ - While validating [BindGroupDescriptor ""Add""] against [Invalid BindGroupLayout (unlabeled)]
+ - While calling [Device].CreateBindGroup([BindGroupDescriptor ""Add""]).
+
+error An uncaught WebGPU validation error was raised: [Invalid ComputePipeline "Relu"] is invalid due to a previous error.
+ - While Validating GetBindGroupLayout (0) on [Invalid ComputePipeline "Relu"]
+
+error An uncaught WebGPU validation error was raised: [Invalid BindGroupLayout (unlabeled)] is invalid due to a previous error.
+ - While validating [BindGroupDescriptor ""Relu""] against [Invalid BindGroupLayout (unlabeled)]
+ - While calling [Device].CreateBindGroup([BindGroupDescriptor ""Relu""]).
+
+error An uncaught WebGPU validation error was raised: [Invalid ComputePipeline "Transpose"] is invalid due to a previous error.
+ - While Validating GetBindGroupLayout (0) on [Invalid ComputePipeline "Transpose"]
+
+error An uncaught WebGPU validation error was raised: [Invalid BindGroupLayout (unlabeled)] is invalid due to a previous error.
+ - While validating [BindGroupDescriptor ""Transpose""] against [Invalid BindGroupLayout (unlabeled)]
+ - While calling [Device].CreateBindGroup([BindGroupDescriptor ""Transpose""]).
+
+error An uncaught WebGPU validation error was raised: [Invalid ComputePipeline "Conv2DMatMul"] is invalid due to a previous error.
+ - While Validating GetBindGroupLayout (0) on [Invalid ComputePipeline "Conv2DMatMul"]
+
+error An uncaught WebGPU validation error was raised: [Invalid BindGroupLayout (unlabeled)] is invalid due to a previous error.
+ - While validating [BindGroupDescriptor ""Conv2DMatMul""] against [Invalid BindGroupLayout (unlabeled)]
+ - While calling [Device].CreateBindGroup([BindGroupDescriptor ""Conv2DMatMul""]).
+
+error An uncaught WebGPU validation error was raised: [Invalid ComputePipeline "Transpose"] is invalid due to a previous error.
+ - While Validating GetBindGroupLayout (0) on [Invalid ComputePipeline "Transpose"]
+
+error An uncaught WebGPU validation error was raised: [Invalid BindGroupLayout (unlabeled)] is invalid due to a previous error.
+ - While validating [BindGroupDescriptor ""Transpose""] against [Invalid BindGroupLayout (unlabeled)]
+ - While calling [Device].CreateBindGroup([BindGroupDescriptor ""Transpose""]).
+
+error An uncaught WebGPU validation error was raised: [Invalid ComputePipeline "Conv2DMatMul"] is invalid due to a previous error.
+ - While Validating GetBindGroupLayout (0) on [Invalid ComputePipeline "Conv2DMatMul"]
+
+error An uncaught WebGPU validation error was raised: [Invalid BindGroupLayout (unlabeled)] is invalid due to a previous error.
+ - While validating [BindGroupDescriptor ""Conv2DMatMul""] against [Invalid BindGroupLayout (unlabeled)]
+ - While calling [Device].CreateBindGroup([BindGroupDescriptor ""Conv2DMatMul""]).
+
+error An uncaught WebGPU validation error was raised: [Invalid ComputePipeline "Add"] is invalid due to a previous error.
+ - While Validating GetBindGroupLayout (0) on [Invalid ComputePipeline "Add"]
+
+error An uncaught WebGPU validation error was raised: [Invalid BindGroupLayout (unlabeled)] is invalid due to a previous error.
+ - While validating [BindGroupDescriptor ""Add""] against [Invalid BindGroupLayout (unlabeled)]
+ - While calling [Device].CreateBindGroup([BindGroupDescriptor ""Add""]).
+
+error An uncaught WebGPU validation error was raised: [Invalid ComputePipeline "Add"] is invalid due to a previous error.
+ - While encoding [ComputePassEncoder (unlabeled)].SetPipeline([Invalid ComputePipeline "Add"]).
+ - While finishing [CommandEncoder (unlabeled)].
+
+error An uncaught WebGPU validation error was raised: [Invalid CommandBuffer] is invalid due to a previous error.
+ - While calling [Queue].Submit([[Invalid CommandBuffer]])
+
+error An uncaught WebGPU validation error was raised: [Invalid ComputePipeline "Relu"] is invalid due to a previous error.
+ - While Validating GetBindGroupLayout (0) on [Invalid ComputePipeline "Relu"]
+
+error An uncaught WebGPU validation error was raised: [Invalid BindGroupLayout (unlabeled)] is invalid due to a previous error.
+ - While validating [BindGroupDescriptor ""Relu""] against [Invalid BindGroupLayout (unlabeled)]
+ - While calling [Device].CreateBindGroup([BindGroupDescriptor ""Relu""]).
+
+error An uncaught WebGPU validation error was raised: [Invalid ComputePipeline "Transpose"] is invalid due to a previous error.
+ - While Validating GetBindGroupLayout (0) on [Invalid ComputePipeline "Transpose"]
+
+error An uncaught WebGPU validation error was raised: [Invalid BindGroupLayout (unlabeled)] is invalid due to a previous error.
+ - While validating [BindGroupDescriptor ""Transpose""] against [Invalid BindGroupLayout (unlabeled)]
+ - While calling [Device].CreateBindGroup([BindGroupDescriptor ""Transpose""]).
+
+error An uncaught WebGPU validation error was raised: [Invalid ComputePipeline "Transpose"] is invalid due to a previous error.
+ - While Validating GetBindGroupLayout (0) on [Invalid ComputePipeline "Transpose"]
+
+error An uncaught WebGPU validation error was raised: [Invalid BindGroupLayout (unlabeled)] is invalid due to a previous error.
+ - While validating [BindGroupDescriptor ""Transpose""] against [Invalid BindGroupLayout (unlabeled)]
+ - While calling [Device].CreateBindGroup([BindGroupDescriptor ""Transpose""]).
+
+error An uncaught WebGPU validation error was raised: [Invalid ComputePipeline "Conv2DMatMul"] is invalid due to a previous error.
+ - While Validating GetBindGroupLayout (0) on [Invalid ComputePipeline "Conv2DMatMul"]
+
+error An uncaught WebGPU validation error was raised: [Invalid BindGroupLayout (unlabeled)] is invalid due to a previous error.
+ - While validating [BindGroupDescriptor ""Conv2DMatMul""] against [Invalid BindGroupLayout (unlabeled)]
+ - While calling [Device].CreateBindGroup([BindGroupDescriptor ""Conv2DMatMul""]).
+
+error An uncaught WebGPU validation error was raised: [Invalid ComputePipeline "Transpose"] is invalid due to a previous error.
+ - While Validating GetBindGroupLayout (0) on [Invalid ComputePipeline "Transpose"]
+
+error An uncaught WebGPU validation error was raised: [Invalid BindGroupLayout (unlabeled)] is invalid due to a previous error.
+ - While validating [BindGroupDescriptor ""Transpose""] against [Invalid BindGroupLayout (unlabeled)]
+ - While calling [Device].CreateBindGroup([BindGroupDescriptor ""Transpose""]).
+
+error An uncaught WebGPU validation error was raised: [Invalid ComputePipeline "Conv2DMatMul"] is invalid due to a previous error.
+ - While Validating GetBindGroupLayout (0) on [Invalid ComputePipeline "Conv2DMatMul"]
+
+error An uncaught WebGPU validation error was raised: [Invalid BindGroupLayout (unlabeled)] is invalid due to a previous error.
+ - While validating [BindGroupDescriptor ""Conv2DMatMul""] against [Invalid BindGroupLayout (unlabeled)]
+ - While calling [Device].CreateBindGroup([BindGroupDescriptor ""Conv2DMatMul""]).
+
+error An uncaught WebGPU validation error was raised: [Invalid ComputePipeline "TransposeShared"] is invalid due to a previous error.
+ - While Validating GetBindGroupLayout (0) on [Invalid ComputePipeline "TransposeShared"]
+
+error An uncaught WebGPU validation error was raised: [Invalid BindGroupLayout (unlabeled)] is invalid due to a previous error.
+ - While validating [BindGroupDescriptor ""TransposeShared""] against [Invalid BindGroupLayout (unlabeled)]
+ - While calling [Device].CreateBindGroup([BindGroupDescriptor ""TransposeShared""]).
+
+error An uncaught WebGPU validation error was raised: [Invalid ComputePipeline "Conv2DMatMul"] is invalid due to a previous error.
+ - While Validating GetBindGroupLayout (0) on [Invalid ComputePipeline "Conv2DMatMul"]
+
+error An uncaught WebGPU validation error was raised: [Invalid BindGroupLayout (unlabeled)] is invalid due to a previous error.
+ - While validating [BindGroupDescriptor ""Conv2DMatMul""] against [Invalid BindGroupLayout (unlabeled)]
+ - While calling [Device].CreateBindGroup([BindGroupDescriptor ""Conv2DMatMul""]).
+
+error An uncaught WebGPU validation error was raised: [Invalid ComputePipeline "Add"] is invalid due to a previous error.
+ - While Validating GetBindGroupLayout (0) on [Invalid ComputePipeline "Add"]
+
+error An uncaught WebGPU validation error was raised: [Invalid BindGroupLayout (unlabeled)] is invalid due to a previous error.
+ - While validating [BindGroupDescriptor ""Add""] against [Invalid BindGroupLayout (unlabeled)]
+ - While calling [Device].CreateBindGroup([BindGroupDescriptor ""Add""]).
+
+error An uncaught WebGPU validation error was raised: [Invalid ComputePipeline "Relu"] is invalid due to a previous error.
+ - While Validating GetBindGroupLayout (0) on [Invalid ComputePipeline "Relu"]
+
+error An uncaught WebGPU validation error was raised: [Invalid BindGroupLayout (unlabeled)] is invalid due to a previous error.
+ - While validating [BindGroupDescriptor ""Relu""] against [Invalid BindGroupLayout (unlabeled)]
+ - While calling [Device].CreateBindGroup([BindGroupDescriptor ""Relu""]).
+
+error An uncaught WebGPU validation error was raised: [Invalid ComputePipeline "Transpose"] is invalid due to a previous error.
+ - While Validating GetBindGroupLayout (0) on [Invalid ComputePipeline "Transpose"]
+
+error An uncaught WebGPU validation error was raised: [Invalid BindGroupLayout (unlabeled)] is invalid due to a previous error.
+ - While validating [BindGroupDescriptor ""Transpose""] against [Invalid BindGroupLayout (unlabeled)]
+ - While calling [Device].CreateBindGroup([BindGroupDescriptor ""Transpose""]).
+
+error An uncaught WebGPU validation error was raised: [Invalid ComputePipeline "Conv2DMatMul"] is invalid due to a previous error.
+ - While Validating GetBindGroupLayout (0) on [Invalid ComputePipeline "Conv2DMatMul"]
+
+error An uncaught WebGPU validation error was raised: [Invalid BindGroupLayout (unlabeled)] is invalid due to a previous error.
+ - While validating [BindGroupDescriptor ""Conv2DMatMul""] against [Invalid BindGroupLayout (unlabeled)]
+ - While calling [Device].CreateBindGroup([BindGroupDescriptor ""Conv2DMatMul""]).
+
+error An uncaught WebGPU validation error was raised: [Invalid ComputePipeline "Transpose"] is invalid due to a previous error.
+ - While Validating GetBindGroupLayout (0) on [Invalid ComputePipeline "Transpose"]
+
+error An uncaught WebGPU validation error was raised: [Invalid BindGroupLayout (unlabeled)] is invalid due to a previous error.
+ - While validating [BindGroupDescriptor ""Transpose""] against [Invalid BindGroupLayout (unlabeled)]
+ - While calling [Device].CreateBindGroup([BindGroupDescriptor ""Transpose""]).
+
+error An uncaught WebGPU validation error was raised: [Invalid ComputePipeline "Conv2DMatMul"] is invalid due to a previous error.
+ - While Validating GetBindGroupLayout (0) on [Invalid ComputePipeline "Conv2DMatMul"]
+
+error An uncaught WebGPU validation error was raised: [Invalid BindGroupLayout (unlabeled)] is invalid due to a previous error.
+ - While validating [BindGroupDescriptor ""Conv2DMatMul""] against [Invalid BindGroupLayout (unlabeled)]
+ - While calling [Device].CreateBindGroup([BindGroupDescriptor ""Conv2DMatMul""]).
+
+error An uncaught WebGPU validation error was raised: [Invalid ComputePipeline "Add"] is invalid due to a previous error.
+ - While Validating GetBindGroupLayout (0) on [Invalid ComputePipeline "Add"]
+
+error An uncaught WebGPU validation error was raised: [Invalid BindGroupLayout (unlabeled)] is invalid due to a previous error.
+ - While validating [BindGroupDescriptor ""Add""] against [Invalid BindGroupLayout (unlabeled)]
+ - While calling [Device].CreateBindGroup([BindGroupDescriptor ""Add""]).
+
+error An uncaught WebGPU validation error was raised: [Invalid ComputePipeline "Relu"] is invalid due to a previous error.
+ - While Validating GetBindGroupLayout (0) on [Invalid ComputePipeline "Relu"]
+
+error An uncaught WebGPU validation error was raised: [Invalid BindGroupLayout (unlabeled)] is invalid due to a previous error.
+ - While validating [BindGroupDescriptor ""Relu""] against [Invalid BindGroupLayout (unlabeled)]
+ - While calling [Device].CreateBindGroup([BindGroupDescriptor ""Relu""]).
+
+error An uncaught WebGPU validation error was raised: [Invalid ComputePipeline "Relu"] is invalid due to a previous error.
+ - While encoding [ComputePassEncoder (unlabeled)].SetPipeline([Invalid ComputePipeline "Relu"]).
+ - While finishing [CommandEncoder (unlabeled)].
+
+error An uncaught WebGPU validation error was raised: [Invalid CommandBuffer] is invalid due to a previous error.
+ - While calling [Queue].Submit([[Invalid CommandBuffer]])
+
+error An uncaught WebGPU validation error was raised: Error while parsing WGSL: :7:70 error: 'f16' type used without 'f16' extension enabled
+      @group(0) @binding(0) var<storage, read> inputData: array<vec4<f16>>;
+                                                                     ^^^
+
+
+ - While calling [Device].CreateShaderModule([ShaderModuleDescriptor ""Cast""]).
+
+error An uncaught WebGPU validation error was raised: [Invalid ShaderModule "Cast"] is invalid due to a previous error.
+ - While validating compute stage ([Invalid ShaderModule "Cast"], entryPoint: "main").
+ - While calling [Device].CreateComputePipeline([ComputePipelineDescriptor ""Cast""]).
+
+error An uncaught WebGPU validation error was raised: [Invalid ComputePipeline "Cast"] is invalid due to a previous error.
+ - While Validating GetBindGroupLayout (0) on [Invalid ComputePipeline "Cast"]
+
+error An uncaught WebGPU validation error was raised: [Invalid BindGroupLayout (unlabeled)] is invalid due to a previous error.
+ - While validating [BindGroupDescriptor ""Cast""] against [Invalid BindGroupLayout (unlabeled)]
+ - While calling [Device].CreateBindGroup([BindGroupDescriptor ""Cast""]).
+
+error An uncaught WebGPU validation error was raised: Error while parsing WGSL: :8:71 error: 'f16' type used without 'f16' extension enabled
+@group(0) @binding(1) var<storage, read_write> outputData: array<vec4<f16>>;
+                                                                      ^^^
+
+
+ - While calling [Device].CreateShaderModule([ShaderModuleDescriptor ""Cast""]).
+
+error An uncaught WebGPU validation error was raised: [Invalid ShaderModule "Cast"] is invalid due to a previous error.
+ - While validating compute stage ([Invalid ShaderModule "Cast"], entryPoint: "main").
+ - While calling [Device].CreateComputePipeline([ComputePipelineDescriptor ""Cast""]).
+
+error An uncaught WebGPU validation error was raised: [Invalid ComputePipeline "Cast"] is invalid due to a previous error.
+ - While Validating GetBindGroupLayout (0) on [Invalid ComputePipeline "Cast"]
+
+error An uncaught WebGPU validation error was raised: [Invalid BindGroupLayout (unlabeled)] is invalid due to a previous error.
+ - While validating [BindGroupDescriptor ""Cast""] against [Invalid BindGroupLayout (unlabeled)]
+ - While calling [Device].CreateBindGroup([BindGroupDescriptor ""Cast""]).
+
+error An uncaught WebGPU validation error was raised: Error while parsing WGSL: :44:58 error: 'f16' type used without 'f16' extension enabled
+  @group(0) @binding(0) var<storage, read> input0: array<f16>;
+                                                         ^^^
+
+
+ - While calling [Device].CreateShaderModule([ShaderModuleDescriptor ""Concat""]).
+
+error An uncaught WebGPU validation error was raised: [Invalid ShaderModule "Concat"] is invalid due to a previous error.
+ - While validating compute stage ([Invalid ShaderModule "Concat"], entryPoint: "main").
+ - While calling [Device].CreateComputePipeline([ComputePipelineDescriptor ""Concat""]).
+
+error An uncaught WebGPU validation error was raised: [Invalid ComputePipeline "Concat"] is invalid due to a previous error.
+ - While Validating GetBindGroupLayout (0) on [Invalid ComputePipeline "Concat"]
+
+error An uncaught WebGPU validation error was raised: [Invalid BindGroupLayout (unlabeled)] is invalid due to a previous error.
+ - While validating [BindGroupDescriptor ""Concat""] against [Invalid BindGroupLayout (unlabeled)]
+ - While calling [Device].CreateBindGroup([BindGroupDescriptor ""Concat""]).
+
+error An uncaught WebGPU validation error was raised: [Invalid ComputePipeline "Transpose"] is invalid due to a previous error.
+ - While Validating GetBindGroupLayout (0) on [Invalid ComputePipeline "Transpose"]
+
+error An uncaught WebGPU validation error was raised: [Invalid BindGroupLayout (unlabeled)] is invalid due to a previous error.
+ - While validating [BindGroupDescriptor ""Transpose""] against [Invalid BindGroupLayout (unlabeled)]
+ - While calling [Device].CreateBindGroup([BindGroupDescriptor ""Transpose""]).
+
+error An uncaught WebGPU validation error was raised: [Invalid ComputePipeline "Transpose"] is invalid due to a previous error.
+ - While Validating GetBindGroupLayout (0) on [Invalid ComputePipeline "Transpose"]
+
+error An uncaught WebGPU validation error was raised: [Invalid BindGroupLayout (unlabeled)] is invalid due to a previous error.
+ - While validating [BindGroupDescriptor ""Transpose""] against [Invalid BindGroupLayout (unlabeled)]
+ - While calling [Device].CreateBindGroup([BindGroupDescriptor ""Transpose""]).
+
+error An uncaught WebGPU validation error was raised: [Invalid ComputePipeline "Conv2DMatMul"] is invalid due to a previous error.
+ - While Validating GetBindGroupLayout (0) on [Invalid ComputePipeline "Conv2DMatMul"]
+
+error An uncaught WebGPU validation error was raised: [Invalid BindGroupLayout (unlabeled)] is invalid due to a previous error.
+ - While validating [BindGroupDescriptor ""Conv2DMatMul""] against [Invalid BindGroupLayout (unlabeled)]
+ - While calling [Device].CreateBindGroup([BindGroupDescriptor ""Conv2DMatMul""]).
+
+error An uncaught WebGPU validation error was raised: [Invalid ComputePipeline "Transpose"] is invalid due to a previous error.
+ - While Validating GetBindGroupLayout (0) on [Invalid ComputePipeline "Transpose"]
+
+error An uncaught WebGPU validation error was raised: [Invalid BindGroupLayout (unlabeled)] is invalid due to a previous error.
+ - While validating [BindGroupDescriptor ""Transpose""] against [Invalid BindGroupLayout (unlabeled)]
+ - While calling [Device].CreateBindGroup([BindGroupDescriptor ""Transpose""]).
+
+error An uncaught WebGPU validation error was raised: [Invalid ComputePipeline "Conv2DMatMul"] is invalid due to a previous error.
+ - While Validating GetBindGroupLayout (0) on [Invalid ComputePipeline "Conv2DMatMul"]
+
+error An uncaught WebGPU validation error was raised: [Invalid BindGroupLayout (unlabeled)] is invalid due to a previous error.
+ - While validating [BindGroupDescriptor ""Conv2DMatMul""] against [Invalid BindGroupLayout (unlabeled)]
+ - While calling [Device].CreateBindGroup([BindGroupDescriptor ""Conv2DMatMul""]).
+
+error An uncaught WebGPU validation error was raised: [Invalid ComputePipeline "Cast"] is invalid due to a previous error.
+ - While Validating GetBindGroupLayout (0) on [Invalid ComputePipeline "Cast"]
+
+error An uncaught WebGPU validation error was raised: [Invalid BindGroupLayout (unlabeled)] is invalid due to a previous error.
+ - While validating [BindGroupDescriptor ""Cast""] against [Invalid BindGroupLayout (unlabeled)]
+ - While calling [Device].CreateBindGroup([BindGroupDescriptor ""Cast""]).
+
+error An uncaught WebGPU validation error was raised: [Invalid ComputePipeline "Cast"] is invalid due to a previous error.
+ - While Validating GetBindGroupLayout (0) on [Invalid ComputePipeline "Cast"]
+
+error An uncaught WebGPU validation error was raised: [Invalid BindGroupLayout (unlabeled)] is invalid due to a previous error.
+ - While validating [BindGroupDescriptor ""Cast""] against [Invalid BindGroupLayout (unlabeled)]
+ - While calling [Device].CreateBindGroup([BindGroupDescriptor ""Cast""]).
+
+error An uncaught WebGPU validation error was raised: Error while parsing WGSL: :44:58 error: 'f16' type used without 'f16' extension enabled
+  @group(0) @binding(0) var<storage, read> input0: array<f16>;
+                                                         ^^^
+
+
+ - While calling [Device].CreateShaderModule([ShaderModuleDescriptor ""Concat""]).
+
+error An uncaught WebGPU validation error was raised: [Invalid ShaderModule "Concat"] is invalid due to a previous error.
+ - While validating compute stage ([Invalid ShaderModule "Concat"], entryPoint: "main").
+ - While calling [Device].CreateComputePipeline([ComputePipelineDescriptor ""Concat""]).
+
+error An uncaught WebGPU validation error was raised: [Invalid ComputePipeline "Concat"] is invalid due to a previous error.
+ - While Validating GetBindGroupLayout (0) on [Invalid ComputePipeline "Concat"]
+
+error An uncaught WebGPU validation error was raised: [Invalid BindGroupLayout (unlabeled)] is invalid due to a previous error.
+ - While validating [BindGroupDescriptor ""Concat""] against [Invalid BindGroupLayout (unlabeled)]
+ - While calling [Device].CreateBindGroup([BindGroupDescriptor ""Concat""]).
+
+error An uncaught WebGPU validation error was raised: Error while parsing WGSL: :35:53 error: 'f16' type used without 'f16' extension enabled
+  @group(0) @binding(0) var<storage, read> a: array<f16>;
+                                                    ^^^
+
+
+ - While calling [Device].CreateShaderModule([ShaderModuleDescriptor ""Transpose""]).
+
+error An uncaught WebGPU validation error was raised: [Invalid ShaderModule "Transpose"] is invalid due to a previous error.
+ - While validating compute stage ([Invalid ShaderModule "Transpose"], entryPoint: "main").
+ - While calling [Device].CreateComputePipeline([ComputePipelineDescriptor ""Transpose""]).
+
+error An uncaught WebGPU validation error was raised: [Invalid ComputePipeline "Transpose"] is invalid due to a previous error.
+ - While Validating GetBindGroupLayout (0) on [Invalid ComputePipeline "Transpose"]
+
+error An uncaught WebGPU validation error was raised: [Invalid BindGroupLayout (unlabeled)] is invalid due to a previous error.
+ - While validating [BindGroupDescriptor ""Transpose""] against [Invalid BindGroupLayout (unlabeled)]
+ - While calling [Device].CreateBindGroup([BindGroupDescriptor ""Transpose""]).
+
+error An uncaught WebGPU validation error was raised: [Invalid ComputePipeline "Cast"] is invalid due to a previous error.
+ - While encoding [ComputePassEncoder (unlabeled)].SetPipeline([Invalid ComputePipeline "Cast"]).
+ - While finishing [CommandEncoder (unlabeled)].
+
+error An uncaught WebGPU validation error was raised: [Invalid CommandBuffer] is invalid due to a previous error.
+ - While calling [Queue].Submit([[Invalid CommandBuffer]])
+
+error An uncaught WebGPU validation error was raised: [Invalid ComputePipeline "Transpose"] is invalid due to a previous error.
+ - While Validating GetBindGroupLayout (0) on [Invalid ComputePipeline "Transpose"]
+
+error An uncaught WebGPU validation error was raised: [Invalid BindGroupLayout (unlabeled)] is invalid due to a previous error.
+ - While validating [BindGroupDescriptor ""Transpose""] against [Invalid BindGroupLayout (unlabeled)]
+ - While calling [Device].CreateBindGroup([BindGroupDescriptor ""Transpose""]).
+
+error An uncaught WebGPU validation error was raised: [Invalid ComputePipeline "Conv2DMatMul"] is invalid due to a previous error.
+ - While Validating GetBindGroupLayout (0) on [Invalid ComputePipeline "Conv2DMatMul"]
+
+error An uncaught WebGPU validation error was raised: [Invalid BindGroupLayout (unlabeled)] is invalid due to a previous error.
+ - While validating [BindGroupDescriptor ""Conv2DMatMul""] against [Invalid BindGroupLayout (unlabeled)]
+ - While calling [Device].CreateBindGroup([BindGroupDescriptor ""Conv2DMatMul""]).
+
+error An uncaught WebGPU validation error was raised: [Invalid ComputePipeline "Transpose"] is invalid due to a previous error.
+ - While Validating GetBindGroupLayout (0) on [Invalid ComputePipeline "Transpose"]
+
+error An uncaught WebGPU validation error was raised: [Invalid BindGroupLayout (unlabeled)] is invalid due to a previous error.
+ - While validating [BindGroupDescriptor ""Transpose""] against [Invalid BindGroupLayout (unlabeled)]
+ - While calling [Device].CreateBindGroup([BindGroupDescriptor ""Transpose""]).
+
+error An uncaught WebGPU validation error was raised: [Invalid ComputePipeline "Conv2DMatMul"] is invalid due to a previous error.
+ - While Validating GetBindGroupLayout (0) on [Invalid ComputePipeline "Conv2DMatMul"]
+
+error An uncaught WebGPU validation error was raised: [Invalid BindGroupLayout (unlabeled)] is invalid due to a previous error.
+ - While validating [BindGroupDescriptor ""Conv2DMatMul""] against [Invalid BindGroupLayout (unlabeled)]
+ - While calling [Device].CreateBindGroup([BindGroupDescriptor ""Conv2DMatMul""]).
+
+error An uncaught WebGPU validation error was raised: [Invalid ComputePipeline "Cast"] is invalid due to a previous error.
+ - While Validating GetBindGroupLayout (0) on [Invalid ComputePipeline "Cast"]
+
+error An uncaught WebGPU validation error was raised: [Invalid BindGroupLayout (unlabeled)] is invalid due to a previous error.
+ - While validating [BindGroupDescriptor ""Cast""] against [Invalid BindGroupLayout (unlabeled)]
+ - While calling [Device].CreateBindGroup([BindGroupDescriptor ""Cast""]).
+
+error An uncaught WebGPU validation error was raised: [Invalid ComputePipeline "Cast"] is invalid due to a previous error.
+ - While Validating GetBindGroupLayout (0) on [Invalid ComputePipeline "Cast"]
+
+error An uncaught WebGPU validation error was raised: [Invalid BindGroupLayout (unlabeled)] is invalid due to a previous error.
+ - While validating [BindGroupDescriptor ""Cast""] against [Invalid BindGroupLayout (unlabeled)]
+ - While calling [Device].CreateBindGroup([BindGroupDescriptor ""Cast""]).
+
+error An uncaught WebGPU validation error was raised: [Invalid ComputePipeline "Concat"] is invalid due to a previous error.
+ - While Validating GetBindGroupLayout (0) on [Invalid ComputePipeline "Concat"]
+
+error An uncaught WebGPU validation error was raised: [Invalid BindGroupLayout (unlabeled)] is invalid due to a previous error.
+ - While validating [BindGroupDescriptor ""Concat""] against [Invalid BindGroupLayout (unlabeled)]
+ - While calling [Device].CreateBindGroup([BindGroupDescriptor ""Concat""]).
+
+error An uncaught WebGPU validation error was raised: [Invalid ComputePipeline "Transpose"] is invalid due to a previous error.
+ - While Validating GetBindGroupLayout (0) on [Invalid ComputePipeline "Transpose"]
+
+error An uncaught WebGPU validation error was raised: [Invalid BindGroupLayout (unlabeled)] is invalid due to a previous error.
+ - While validating [BindGroupDescriptor ""Transpose""] against [Invalid BindGroupLayout (unlabeled)]
+ - While calling [Device].CreateBindGroup([BindGroupDescriptor ""Transpose""]).
+
+error An uncaught WebGPU validation error was raised: [Invalid ComputePipeline "Transpose"] is invalid due to a previous error.
+ - While Validating GetBindGroupLayout (0) on [Invalid ComputePipeline "Transpose"]
+
+error An uncaught WebGPU validation error was raised: [Invalid BindGroupLayout (unlabeled)] is invalid due to a previous error.
+ - While validating [BindGroupDescriptor ""Transpose""] against [Invalid BindGroupLayout (unlabeled)]
+ - While calling [Device].CreateBindGroup([BindGroupDescriptor ""Transpose""]).
+
+error An uncaught WebGPU validation error was raised: [Invalid ComputePipeline "Conv2DMatMul"] is invalid due to a previous error.
+ - While Validating GetBindGroupLayout (0) on [Invalid ComputePipeline "Conv2DMatMul"]
+
+error An uncaught WebGPU validation error was raised: [Invalid BindGroupLayout (unlabeled)] is invalid due to a previous error.
+ - While validating [BindGroupDescriptor ""Conv2DMatMul""] against [Invalid BindGroupLayout (unlabeled)]
+ - While calling [Device].CreateBindGroup([BindGroupDescriptor ""Conv2DMatMul""]).
+
+error An uncaught WebGPU validation error was raised: [Invalid ComputePipeline "Transpose"] is invalid due to a previous error.
+ - While Validating GetBindGroupLayout (0) on [Invalid ComputePipeline "Transpose"]
+
+error An uncaught WebGPU validation error was raised: [Invalid BindGroupLayout (unlabeled)] is invalid due to a previous error.
+ - While validating [BindGroupDescriptor ""Transpose""] against [Invalid BindGroupLayout (unlabeled)]
+ - While calling [Device].CreateBindGroup([BindGroupDescriptor ""Transpose""]).
+
+error An uncaught WebGPU validation error was raised: [Invalid ComputePipeline "Conv2DMatMul"] is invalid due to a previous error.
+ - While Validating GetBindGroupLayout (0) on [Invalid ComputePipeline "Conv2DMatMul"]
+
+error An uncaught WebGPU validation error was raised: [Invalid BindGroupLayout (unlabeled)] is invalid due to a previous error.
+ - While validating [BindGroupDescriptor ""Conv2DMatMul""] against [Invalid BindGroupLayout (unlabeled)]
+ - While calling [Device].CreateBindGroup([BindGroupDescriptor ""Conv2DMatMul""]).
+
+error An uncaught WebGPU validation error was raised: [Invalid ComputePipeline "Cast"] is invalid due to a previous error.
+ - While Validating GetBindGroupLayout (0) on [Invalid ComputePipeline "Cast"]
+
+error An uncaught WebGPU validation error was raised: [Invalid BindGroupLayout (unlabeled)] is invalid due to a previous error.
+ - While validating [BindGroupDescriptor ""Cast""] against [Invalid BindGroupLayout (unlabeled)]
+ - While calling [Device].CreateBindGroup([BindGroupDescriptor ""Cast""]).
+
+error An uncaught WebGPU validation error was raised: [Invalid ComputePipeline "Transpose"] is invalid due to a previous error.
+ - While encoding [ComputePassEncoder (unlabeled)].SetPipeline([Invalid ComputePipeline "Transpose"]).
+ - While finishing [CommandEncoder (unlabeled)].
+
+error An uncaught WebGPU validation error was raised: [Invalid CommandBuffer] is invalid due to a previous error.
+ - While calling [Queue].Submit([[Invalid CommandBuffer]])
+
+error An uncaught WebGPU validation error was raised: [Invalid ComputePipeline "Cast"] is invalid due to a previous error.
+ - While Validating GetBindGroupLayout (0) on [Invalid ComputePipeline "Cast"]
+
+error An uncaught WebGPU validation error was raised: [Invalid BindGroupLayout (unlabeled)] is invalid due to a previous error.
+ - While validating [BindGroupDescriptor ""Cast""] against [Invalid BindGroupLayout (unlabeled)]
+ - While calling [Device].CreateBindGroup([BindGroupDescriptor ""Cast""]).
+
+error An uncaught WebGPU validation error was raised: [Invalid ComputePipeline "Concat"] is invalid due to a previous error.
+ - While Validating GetBindGroupLayout (0) on [Invalid ComputePipeline "Concat"]
+
+error An uncaught WebGPU validation error was raised: [Invalid BindGroupLayout (unlabeled)] is invalid due to a previous error.
+ - While validating [BindGroupDescriptor ""Concat""] against [Invalid BindGroupLayout (unlabeled)]
+ - While calling [Device].CreateBindGroup([BindGroupDescriptor ""Concat""]).
+
+error An uncaught WebGPU validation error was raised: [Invalid ComputePipeline "Transpose"] is invalid due to a previous error.
+ - While Validating GetBindGroupLayout (0) on [Invalid ComputePipeline "Transpose"]
+
+error An uncaught WebGPU validation error was raised: [Invalid BindGroupLayout (unlabeled)] is invalid due to a previous error.
+ - While validating [BindGroupDescriptor ""Transpose""] against [Invalid BindGroupLayout (unlabeled)]
+ - While calling [Device].CreateBindGroup([BindGroupDescriptor ""Transpose""]).
+
+error An uncaught WebGPU validation error was raised: [Invalid ComputePipeline "Transpose"] is invalid due to a previous error.
+ - While Validating GetBindGroupLayout (0) on [Invalid ComputePipeline "Transpose"]
+
+error An uncaught WebGPU validation error was raised: [Invalid BindGroupLayout (unlabeled)] is invalid due to a previous error.
+ - While validating [BindGroupDescriptor ""Transpose""] against [Invalid BindGroupLayout (unlabeled)]
+ - While calling [Device].CreateBindGroup([BindGroupDescriptor ""Transpose""]).
+
+error An uncaught WebGPU validation error was raised: [Invalid ComputePipeline "Conv2DMatMul"] is invalid due to a previous error.
+ - While Validating GetBindGroupLayout (0) on [Invalid ComputePipeline "Conv2DMatMul"]
+
+error An uncaught WebGPU validation error was raised: [Invalid BindGroupLayout (unlabeled)] is invalid due to a previous error.
+ - While validating [BindGroupDescriptor ""Conv2DMatMul""] against [Invalid BindGroupLayout (unlabeled)]
+ - While calling [Device].CreateBindGroup([BindGroupDescriptor ""Conv2DMatMul""]).
+
+error An uncaught WebGPU validation error was raised: [Invalid ComputePipeline "Transpose"] is invalid due to a previous error.
+ - While Validating GetBindGroupLayout (0) on [Invalid ComputePipeline "Transpose"]
+
+error An uncaught WebGPU validation error was raised: [Invalid BindGroupLayout (unlabeled)] is invalid due to a previous error.
+ - While validating [BindGroupDescriptor ""Transpose""] against [Invalid BindGroupLayout (unlabeled)]
+ - While calling [Device].CreateBindGroup([BindGroupDescriptor ""Transpose""]).
+
+error An uncaught WebGPU validation error was raised: [Invalid ComputePipeline "Conv2DMatMul"] is invalid due to a previous error.
+ - While Validating GetBindGroupLayout (0) on [Invalid ComputePipeline "Conv2DMatMul"]
+
+error An uncaught WebGPU validation error was raised: [Invalid BindGroupLayout (unlabeled)] is invalid due to a previous error.
+ - While validating [BindGroupDescriptor ""Conv2DMatMul""] against [Invalid BindGroupLayout (unlabeled)]
+ - While calling [Device].CreateBindGroup([BindGroupDescriptor ""Conv2DMatMul""]).
+
+error An uncaught WebGPU validation error was raised: [Invalid ComputePipeline "Cast"] is invalid due to a previous error.
+ - While Validating GetBindGroupLayout (0) on [Invalid ComputePipeline "Cast"]
+
+error An uncaught WebGPU validation error was raised: [Invalid BindGroupLayout (unlabeled)] is invalid due to a previous error.
+ - While validating [BindGroupDescriptor ""Cast""] against [Invalid BindGroupLayout (unlabeled)]
+ - While calling [Device].CreateBindGroup([BindGroupDescriptor ""Cast""]).
+
+error An uncaught WebGPU validation error was raised: Error while parsing WGSL: :8:71 error: 'f16' type used without 'f16' extension enabled
+@group(0) @binding(1) var<storage, read_write> outputData: array<vec4<f16>>;
+                                                                      ^^^
+
+
+ - While calling [Device].CreateShaderModule([ShaderModuleDescriptor ""Cast""]).
+
+error An uncaught WebGPU validation error was raised: [Invalid ShaderModule "Cast"] is invalid due to a previous error.
+ - While validating compute stage ([Invalid ShaderModule "Cast"], entryPoint: "main").
+ - While calling [Device].CreateComputePipeline([ComputePipelineDescriptor ""Cast""]).
+
+error An uncaught WebGPU validation error was raised: [Invalid ComputePipeline "Cast"] is invalid due to a previous error.
+ - While Validating GetBindGroupLayout (0) on [Invalid ComputePipeline "Cast"]
+
+error An uncaught WebGPU validation error was raised: [Invalid BindGroupLayout (unlabeled)] is invalid due to a previous error.
+ - While validating [BindGroupDescriptor ""Cast""] against [Invalid BindGroupLayout (unlabeled)]
+ - While calling [Device].CreateBindGroup([BindGroupDescriptor ""Cast""]).
+
+error An uncaught WebGPU validation error was raised: [Invalid ComputePipeline "Transpose"] is invalid due to a previous error.
+ - While Validating GetBindGroupLayout (0) on [Invalid ComputePipeline "Transpose"]
+
+error An uncaught WebGPU validation error was raised: [Invalid BindGroupLayout (unlabeled)] is invalid due to a previous error.
+ - While validating [BindGroupDescriptor ""Transpose""] against [Invalid BindGroupLayout (unlabeled)]
+ - While calling [Device].CreateBindGroup([BindGroupDescriptor ""Transpose""]).
+
+error An uncaught WebGPU validation error was raised: [Invalid ComputePipeline "Transpose"] is invalid due to a previous error.
+ - While Validating GetBindGroupLayout (0) on [Invalid ComputePipeline "Transpose"]
+
+error An uncaught WebGPU validation error was raised: [Invalid BindGroupLayout (unlabeled)] is invalid due to a previous error.
+ - While validating [BindGroupDescriptor ""Transpose""] against [Invalid BindGroupLayout (unlabeled)]
+ - While calling [Device].CreateBindGroup([BindGroupDescriptor ""Transpose""]).
+
+error An uncaught WebGPU validation error was raised: Error while parsing WGSL: :22:64 error: 'f16' type used without 'f16' extension enabled
+        @group(0) @binding(0) var<storage, read> x: array<vec4<f16>>;
+                                                               ^^^
+
+
+ - While calling [Device].CreateShaderModule([ShaderModuleDescriptor ""Conv2DMatMul""]).
+
+error An uncaught WebGPU validation error was raised: [Invalid ShaderModule "Conv2DMatMul"] is invalid due to a previous error.
+ - While validating compute stage ([Invalid ShaderModule "Conv2DMatMul"], entryPoint: "main").
+ - While calling [Device].CreateComputePipeline([ComputePipelineDescriptor ""Conv2DMatMul""]).
+
+error An uncaught WebGPU validation error was raised: [Invalid ComputePipeline "Conv2DMatMul"] is invalid due to a previous error.
+ - While Validating GetBindGroupLayout (0) on [Invalid ComputePipeline "Conv2DMatMul"]
+
+error An uncaught WebGPU validation error was raised: [Invalid BindGroupLayout (unlabeled)] is invalid due to a previous error.
+ - While validating [BindGroupDescriptor ""Conv2DMatMul""] against [Invalid BindGroupLayout (unlabeled)]
+ - While calling [Device].CreateBindGroup([BindGroupDescriptor ""Conv2DMatMul""]).
+
+error An uncaught WebGPU validation error was raised: [Invalid ComputePipeline "Transpose"] is invalid due to a previous error.
+ - While Validating GetBindGroupLayout (0) on [Invalid ComputePipeline "Transpose"]
+
+error An uncaught WebGPU validation error was raised: [Invalid BindGroupLayout (unlabeled)] is invalid due to a previous error.
+ - While validating [BindGroupDescriptor ""Transpose""] against [Invalid BindGroupLayout (unlabeled)]
+ - While calling [Device].CreateBindGroup([BindGroupDescriptor ""Transpose""]).
+
+error An uncaught WebGPU validation error was raised: [Invalid ComputePipeline "Cast"] is invalid due to a previous error.
+ - While encoding [ComputePassEncoder (unlabeled)].SetPipeline([Invalid ComputePipeline "Cast"]).
+ - While finishing [CommandEncoder (unlabeled)].
+
+error An uncaught WebGPU validation error was raised: [Invalid CommandBuffer] is invalid due to a previous error.
+ - While calling [Queue].Submit([[Invalid CommandBuffer]])
+
+error An uncaught WebGPU validation error was raised: Error while parsing WGSL: :22:64 error: 'f16' type used without 'f16' extension enabled
+        @group(0) @binding(0) var<storage, read> x: array<vec4<f16>>;
+                                                               ^^^
+
+
+ - While calling [Device].CreateShaderModule([ShaderModuleDescriptor ""Conv2DMatMul""]).
+
+error An uncaught WebGPU validation error was raised: [Invalid ShaderModule "Conv2DMatMul"] is invalid due to a previous error.
+ - While validating compute stage ([Invalid ShaderModule "Conv2DMatMul"], entryPoint: "main").
+ - While calling [Device].CreateComputePipeline([ComputePipelineDescriptor ""Conv2DMatMul""]).
+
+error An uncaught WebGPU validation error was raised: [Invalid ComputePipeline "Conv2DMatMul"] is invalid due to a previous error.
+ - While Validating GetBindGroupLayout (0) on [Invalid ComputePipeline "Conv2DMatMul"]
+
+error An uncaught WebGPU validation error was raised: [Invalid BindGroupLayout (unlabeled)] is invalid due to a previous error.
+ - While validating [BindGroupDescriptor ""Conv2DMatMul""] against [Invalid BindGroupLayout (unlabeled)]
+ - While calling [Device].CreateBindGroup([BindGroupDescriptor ""Conv2DMatMul""]).
+
+error An uncaught WebGPU validation error was raised: [Invalid ComputePipeline "Transpose"] is invalid due to a previous error.
+ - While Validating GetBindGroupLayout (0) on [Invalid ComputePipeline "Transpose"]
+
+error An uncaught WebGPU validation error was raised: [Invalid BindGroupLayout (unlabeled)] is invalid due to a previous error.
+ - While validating [BindGroupDescriptor ""Transpose""] against [Invalid BindGroupLayout (unlabeled)]
+ - While calling [Device].CreateBindGroup([BindGroupDescriptor ""Transpose""]).
+
+error An uncaught WebGPU validation error was raised: Error while parsing WGSL: :22:59 error: 'f16' type used without 'f16' extension enabled
+        @group(0) @binding(0) var<storage, read> x: array<f16>;
+                                                          ^^^
+
+
+ - While calling [Device].CreateShaderModule([ShaderModuleDescriptor ""Conv2DMatMul""]).
+
+error An uncaught WebGPU validation error was raised: [Invalid ShaderModule "Conv2DMatMul"] is invalid due to a previous error.
+ - While validating compute stage ([Invalid ShaderModule "Conv2DMatMul"], entryPoint: "main").
+ - While calling [Device].CreateComputePipeline([ComputePipelineDescriptor ""Conv2DMatMul""]).
+
+error An uncaught WebGPU validation error was raised: [Invalid ComputePipeline "Conv2DMatMul"] is invalid due to a previous error.
+ - While Validating GetBindGroupLayout (0) on [Invalid ComputePipeline "Conv2DMatMul"]
+
+error An uncaught WebGPU validation error was raised: [Invalid BindGroupLayout (unlabeled)] is invalid due to a previous error.
+ - While validating [BindGroupDescriptor ""Conv2DMatMul""] against [Invalid BindGroupLayout (unlabeled)]
+ - While calling [Device].CreateBindGroup([BindGroupDescriptor ""Conv2DMatMul""]).
+
+error An uncaught WebGPU validation error was raised: [Invalid ComputePipeline "Transpose"] is invalid due to a previous error.
+ - While Validating GetBindGroupLayout (0) on [Invalid ComputePipeline "Transpose"]
+
+error An uncaught WebGPU validation error was raised: [Invalid BindGroupLayout (unlabeled)] is invalid due to a previous error.
+ - While validating [BindGroupDescriptor ""Transpose""] against [Invalid BindGroupLayout (unlabeled)]
+ - While calling [Device].CreateBindGroup([BindGroupDescriptor ""Transpose""]).
+
+error An uncaught WebGPU validation error was raised: [Invalid ComputePipeline "Conv2DMatMul"] is invalid due to a previous error.
+ - While encoding [ComputePassEncoder (unlabeled)].SetPipeline([Invalid ComputePipeline "Conv2DMatMul"]).
+ - While finishing [CommandEncoder (unlabeled)].
+
+error An uncaught WebGPU validation error was raised: [Invalid CommandBuffer] is invalid due to a previous error.
+ - While calling [Queue].Submit([[Invalid CommandBuffer]])
+
+error An uncaught WebGPU validation error was raised: [Invalid ComputePipeline "Sub"] is invalid due to a previous error.
+ - While Validating GetBindGroupLayout (0) on [Invalid ComputePipeline "Sub"]
+
+error An uncaught WebGPU validation error was raised: [Invalid BindGroupLayout (unlabeled)] is invalid due to a previous error.
+ - While validating [BindGroupDescriptor ""Sub""] against [Invalid BindGroupLayout (unlabeled)]
+ - While calling [Device].CreateBindGroup([BindGroupDescriptor ""Sub""]).
+
+error An uncaught WebGPU validation error was raised: [Invalid ComputePipeline "Div"] is invalid due to a previous error.
+ - While Validating GetBindGroupLayout (0) on [Invalid ComputePipeline "Div"]
+
+error An uncaught WebGPU validation error was raised: [Invalid BindGroupLayout (unlabeled)] is invalid due to a previous error.
+ - While validating [BindGroupDescriptor ""Div""] against [Invalid BindGroupLayout (unlabeled)]
+ - While calling [Device].CreateBindGroup([BindGroupDescriptor ""Div""]).
+
+error An uncaught WebGPU validation error was raised: [Invalid ComputePipeline "Transpose"] is invalid due to a previous error.
+ - While Validating GetBindGroupLayout (0) on [Invalid ComputePipeline "Transpose"]
+
+error An uncaught WebGPU validation error was raised: [Invalid BindGroupLayout (unlabeled)] is invalid due to a previous error.
+ - While validating [BindGroupDescriptor ""Transpose""] against [Invalid BindGroupLayout (unlabeled)]
+ - While calling [Device].CreateBindGroup([BindGroupDescriptor ""Transpose""]).
+
+error An uncaught WebGPU validation error was raised: [Invalid ComputePipeline "Conv2DMatMul"] is invalid due to a previous error.
+ - While Validating GetBindGroupLayout (0) on [Invalid ComputePipeline "Conv2DMatMul"]
+
+error An uncaught WebGPU validation error was raised: [Invalid BindGroupLayout (unlabeled)] is invalid due to a previous error.
+ - While validating [BindGroupDescriptor ""Conv2DMatMul""] against [Invalid BindGroupLayout (unlabeled)]
+ - While calling [Device].CreateBindGroup([BindGroupDescriptor ""Conv2DMatMul""]).
+
+error An uncaught WebGPU validation error was raised: [Invalid ComputePipeline "Transpose"] is invalid due to a previous error.
+ - While Validating GetBindGroupLayout (0) on [Invalid ComputePipeline "Transpose"]
+
+error An uncaught WebGPU validation error was raised: [Invalid BindGroupLayout (unlabeled)] is invalid due to a previous error.
+ - While validating [BindGroupDescriptor ""Transpose""] against [Invalid BindGroupLayout (unlabeled)]
+ - While calling [Device].CreateBindGroup([BindGroupDescriptor ""Transpose""]).
+
+error An uncaught WebGPU validation error was raised: [Invalid ComputePipeline "MaxPool"] is invalid due to a previous error.
+ - While Validating GetBindGroupLayout (0) on [Invalid ComputePipeline "MaxPool"]
+
+error An uncaught WebGPU validation error was raised: [Invalid BindGroupLayout (unlabeled)] is invalid due to a previous error.
+ - While validating [BindGroupDescriptor ""MaxPool""] against [Invalid BindGroupLayout (unlabeled)]
+ - While calling [Device].CreateBindGroup([BindGroupDescriptor ""MaxPool""]).
+
+error An uncaught WebGPU validation error was raised: [Invalid ComputePipeline "Conv2DMatMul"] is invalid due to a previous error.
+ - While Validating GetBindGroupLayout (0) on [Invalid ComputePipeline "Conv2DMatMul"]
+
+error An uncaught WebGPU validation error was raised: [Invalid BindGroupLayout (unlabeled)] is invalid due to a previous error.
+ - While validating [BindGroupDescriptor ""Conv2DMatMul""] against [Invalid BindGroupLayout (unlabeled)]
+ - While calling [Device].CreateBindGroup([BindGroupDescriptor ""Conv2DMatMul""]).
+
+error An uncaught WebGPU validation error was raised: [Invalid ComputePipeline "Conv2DMatMul"] is invalid due to a previous error.
+ - While Validating GetBindGroupLayout (0) on [Invalid ComputePipeline "Conv2DMatMul"]
+
+error An uncaught WebGPU validation error was raised: [Invalid BindGroupLayout (unlabeled)] is invalid due to a previous error.
+ - While validating [BindGroupDescriptor ""Conv2DMatMul""] against [Invalid BindGroupLayout (unlabeled)]
+ - While calling [Device].CreateBindGroup([BindGroupDescriptor ""Conv2DMatMul""]).
+
+error An uncaught WebGPU validation error was raised: [Invalid ComputePipeline "Add"] is invalid due to a previous error.
+ - While Validating GetBindGroupLayout (0) on [Invalid ComputePipeline "Add"]
+
+error An uncaught WebGPU validation error was raised: [Invalid BindGroupLayout (unlabeled)] is invalid due to a previous error.
+ - While validating [BindGroupDescriptor ""Add""] against [Invalid BindGroupLayout (unlabeled)]
+ - While calling [Device].CreateBindGroup([BindGroupDescriptor ""Add""]).
+
+error An uncaught WebGPU validation error was raised: [Invalid ComputePipeline "Relu"] is invalid due to a previous error.
+ - While Validating GetBindGroupLayout (0) on [Invalid ComputePipeline "Relu"]
+
+error An uncaught WebGPU validation error was raised: [Invalid BindGroupLayout (unlabeled)] is invalid due to a previous error.
+ - While validating [BindGroupDescriptor ""Relu""] against [Invalid BindGroupLayout (unlabeled)]
+ - While calling [Device].CreateBindGroup([BindGroupDescriptor ""Relu""]).
+
+error An uncaught WebGPU validation error was raised: [Invalid ComputePipeline "Conv2DMatMul"] is invalid due to a previous error.
+ - While Validating GetBindGroupLayout (0) on [Invalid ComputePipeline "Conv2DMatMul"]
+
+error An uncaught WebGPU validation error was raised: [Invalid BindGroupLayout (unlabeled)] is invalid due to a previous error.
+ - While validating [BindGroupDescriptor ""Conv2DMatMul""] against [Invalid BindGroupLayout (unlabeled)]
+ - While calling [Device].CreateBindGroup([BindGroupDescriptor ""Conv2DMatMul""]).
+
+error An uncaught WebGPU validation error was raised: [Invalid ComputePipeline "Conv2DMatMul"] is invalid due to a previous error.
+ - While Validating GetBindGroupLayout (0) on [Invalid ComputePipeline "Conv2DMatMul"]
+
+error An uncaught WebGPU validation error was raised: [Invalid BindGroupLayout (unlabeled)] is invalid due to a previous error.
+ - While validating [BindGroupDescriptor ""Conv2DMatMul""] against [Invalid BindGroupLayout (unlabeled)]
+ - While calling [Device].CreateBindGroup([BindGroupDescriptor ""Conv2DMatMul""]).
+
+error An uncaught WebGPU validation error was raised: [Invalid ComputePipeline "Add"] is invalid due to a previous error.
+ - While Validating GetBindGroupLayout (0) on [Invalid ComputePipeline "Add"]
+
+error An uncaught WebGPU validation error was raised: [Invalid BindGroupLayout (unlabeled)] is invalid due to a previous error.
+ - While validating [BindGroupDescriptor ""Add""] against [Invalid BindGroupLayout (unlabeled)]
+ - While calling [Device].CreateBindGroup([BindGroupDescriptor ""Add""]).
+
+error An uncaught WebGPU validation error was raised: [Invalid ComputePipeline "Relu"] is invalid due to a previous error.
+ - While Validating GetBindGroupLayout (0) on [Invalid ComputePipeline "Relu"]
+
+error An uncaught WebGPU validation error was raised: [Invalid BindGroupLayout (unlabeled)] is invalid due to a previous error.
+ - While validating [BindGroupDescriptor ""Relu""] against [Invalid BindGroupLayout (unlabeled)]
+ - While calling [Device].CreateBindGroup([BindGroupDescriptor ""Relu""]).
+
+error An uncaught WebGPU validation error was raised: [Invalid ComputePipeline "Transpose"] is invalid due to a previous error.
+ - While Validating GetBindGroupLayout (0) on [Invalid ComputePipeline "Transpose"]
+
+error An uncaught WebGPU validation error was raised: [Invalid BindGroupLayout (unlabeled)] is invalid due to a previous error.
+ - While validating [BindGroupDescriptor ""Transpose""] against [Invalid BindGroupLayout (unlabeled)]
+ - While calling [Device].CreateBindGroup([BindGroupDescriptor ""Transpose""]).
+
+error An uncaught WebGPU validation error was raised: [Invalid ComputePipeline "Conv2DMatMul"] is invalid due to a previous error.
+ - While Validating GetBindGroupLayout (0) on [Invalid ComputePipeline "Conv2DMatMul"]
+
+error An uncaught WebGPU validation error was raised: [Invalid BindGroupLayout (unlabeled)] is invalid due to a previous error.
+ - While validating [BindGroupDescriptor ""Conv2DMatMul""] against [Invalid BindGroupLayout (unlabeled)]
+ - While calling [Device].CreateBindGroup([BindGroupDescriptor ""Conv2DMatMul""]).
+
+error An uncaught WebGPU validation error was raised: [Invalid ComputePipeline "Sub"] is invalid due to a previous error.
+ - While encoding [ComputePassEncoder (unlabeled)].SetPipeline([Invalid ComputePipeline "Sub"]).
+ - While finishing [CommandEncoder (unlabeled)].
+
+error An uncaught WebGPU validation error was raised: [Invalid CommandBuffer] is invalid due to a previous error.
+ - While calling [Queue].Submit([[Invalid CommandBuffer]])
+
+error An uncaught WebGPU validation error was raised: [Invalid ComputePipeline "Conv2DMatMul"] is invalid due to a previous error.
+ - While Validating GetBindGroupLayout (0) on [Invalid ComputePipeline "Conv2DMatMul"]
+
+error An uncaught WebGPU validation error was raised: [Invalid BindGroupLayout (unlabeled)] is invalid due to a previous error.
+ - While validating [BindGroupDescriptor ""Conv2DMatMul""] against [Invalid BindGroupLayout (unlabeled)]
+ - While calling [Device].CreateBindGroup([BindGroupDescriptor ""Conv2DMatMul""]).
+
+error An uncaught WebGPU validation error was raised: [Invalid ComputePipeline "Conv2DMatMul"] is invalid due to a previous error.
+ - While Validating GetBindGroupLayout (0) on [Invalid ComputePipeline "Conv2DMatMul"]
+
+error An uncaught WebGPU validation error was raised: [Invalid BindGroupLayout (unlabeled)] is invalid due to a previous error.
+ - While validating [BindGroupDescriptor ""Conv2DMatMul""] against [Invalid BindGroupLayout (unlabeled)]
+ - While calling [Device].CreateBindGroup([BindGroupDescriptor ""Conv2DMatMul""]).
+
+error An uncaught WebGPU validation error was raised: [Invalid ComputePipeline "Add"] is invalid due to a previous error.
+ - While Validating GetBindGroupLayout (0) on [Invalid ComputePipeline "Add"]
+
+error An uncaught WebGPU validation error was raised: [Invalid BindGroupLayout (unlabeled)] is invalid due to a previous error.
+ - While validating [BindGroupDescriptor ""Add""] against [Invalid BindGroupLayout (unlabeled)]
+ - While calling [Device].CreateBindGroup([BindGroupDescriptor ""Add""]).
+
+error An uncaught WebGPU validation error was raised: [Invalid ComputePipeline "Relu"] is invalid due to a previous error.
+ - While Validating GetBindGroupLayout (0) on [Invalid ComputePipeline "Relu"]
+
+error An uncaught WebGPU validation error was raised: [Invalid BindGroupLayout (unlabeled)] is invalid due to a previous error.
+ - While validating [BindGroupDescriptor ""Relu""] against [Invalid BindGroupLayout (unlabeled)]
+ - While calling [Device].CreateBindGroup([BindGroupDescriptor ""Relu""]).
+
+error An uncaught WebGPU validation error was raised: [Invalid ComputePipeline "Conv2DMatMul"] is invalid due to a previous error.
+ - While Validating GetBindGroupLayout (0) on [Invalid ComputePipeline "Conv2DMatMul"]
+
+error An uncaught WebGPU validation error was raised: [Invalid BindGroupLayout (unlabeled)] is invalid due to a previous error.
+ - While validating [BindGroupDescriptor ""Conv2DMatMul""] against [Invalid BindGroupLayout (unlabeled)]
+ - While calling [Device].CreateBindGroup([BindGroupDescriptor ""Conv2DMatMul""]).
+
+error An uncaught WebGPU validation error was raised: [Invalid ComputePipeline "Conv2DMatMul"] is invalid due to a previous error.
+ - While Validating GetBindGroupLayout (0) on [Invalid ComputePipeline "Conv2DMatMul"]
+
+error An uncaught WebGPU validation error was raised: [Invalid BindGroupLayout (unlabeled)] is invalid due to a previous error.
+ - While validating [BindGroupDescriptor ""Conv2DMatMul""] against [Invalid BindGroupLayout (unlabeled)]
+ - While calling [Device].CreateBindGroup([BindGroupDescriptor ""Conv2DMatMul""]).
+
+error An uncaught WebGPU validation error was raised: [Invalid ComputePipeline "Add"] is invalid due to a previous error.
+ - While Validating GetBindGroupLayout (0) on [Invalid ComputePipeline "Add"]
+
+error An uncaught WebGPU validation error was raised: [Invalid BindGroupLayout (unlabeled)] is invalid due to a previous error.
+ - While validating [BindGroupDescriptor ""Add""] against [Invalid BindGroupLayout (unlabeled)]
+ - While calling [Device].CreateBindGroup([BindGroupDescriptor ""Add""]).
+
+error An uncaught WebGPU validation error was raised: [Invalid ComputePipeline "Relu"] is invalid due to a previous error.
+ - While Validating GetBindGroupLayout (0) on [Invalid ComputePipeline "Relu"]
+
+error An uncaught WebGPU validation error was raised: [Invalid BindGroupLayout (unlabeled)] is invalid due to a previous error.
+ - While validating [BindGroupDescriptor ""Relu""] against [Invalid BindGroupLayout (unlabeled)]
+ - While calling [Device].CreateBindGroup([BindGroupDescriptor ""Relu""]).
+
+error An uncaught WebGPU validation error was raised: [Invalid ComputePipeline "Transpose"] is invalid due to a previous error.
+ - While Validating GetBindGroupLayout (0) on [Invalid ComputePipeline "Transpose"]
+
+error An uncaught WebGPU validation error was raised: [Invalid BindGroupLayout (unlabeled)] is invalid due to a previous error.
+ - While validating [BindGroupDescriptor ""Transpose""] against [Invalid BindGroupLayout (unlabeled)]
+ - While calling [Device].CreateBindGroup([BindGroupDescriptor ""Transpose""]).
+
+error An uncaught WebGPU validation error was raised: [Invalid ComputePipeline "Conv2DMatMul"] is invalid due to a previous error.
+ - While Validating GetBindGroupLayout (0) on [Invalid ComputePipeline "Conv2DMatMul"]
+
+error An uncaught WebGPU validation error was raised: [Invalid BindGroupLayout (unlabeled)] is invalid due to a previous error.
+ - While validating [BindGroupDescriptor ""Conv2DMatMul""] against [Invalid BindGroupLayout (unlabeled)]
+ - While calling [Device].CreateBindGroup([BindGroupDescriptor ""Conv2DMatMul""]).
+
+error An uncaught WebGPU validation error was raised: [Invalid ComputePipeline "Conv2DMatMul"] is invalid due to a previous error.
+ - While Validating GetBindGroupLayout (0) on [Invalid ComputePipeline "Conv2DMatMul"]
+
+error An uncaught WebGPU validation error was raised: [Invalid BindGroupLayout (unlabeled)] is invalid due to a previous error.
+ - While validating [BindGroupDescriptor ""Conv2DMatMul""] against [Invalid BindGroupLayout (unlabeled)]
+ - While calling [Device].CreateBindGroup([BindGroupDescriptor ""Conv2DMatMul""]).
+
+error An uncaught WebGPU validation error was raised: [Invalid ComputePipeline "Conv2DMatMul"] is invalid due to a previous error.
+ - While Validating GetBindGroupLayout (0) on [Invalid ComputePipeline "Conv2DMatMul"]
+
+error An uncaught WebGPU validation error was raised: [Invalid BindGroupLayout (unlabeled)] is invalid due to a previous error.
+ - While validating [BindGroupDescriptor ""Conv2DMatMul""] against [Invalid BindGroupLayout (unlabeled)]
+ - While calling [Device].CreateBindGroup([BindGroupDescriptor ""Conv2DMatMul""]).
+
+error An uncaught WebGPU validation error was raised: [Invalid ComputePipeline "Add"] is invalid due to a previous error.
+ - While Validating GetBindGroupLayout (0) on [Invalid ComputePipeline "Add"]
+
+error An uncaught WebGPU validation error was raised: [Invalid BindGroupLayout (unlabeled)] is invalid due to a previous error.
+ - While validating [BindGroupDescriptor ""Add""] against [Invalid BindGroupLayout (unlabeled)]
+ - While calling [Device].CreateBindGroup([BindGroupDescriptor ""Add""]).
+
+error An uncaught WebGPU validation error was raised: [Invalid ComputePipeline "Relu"] is invalid due to a previous error.
+ - While Validating GetBindGroupLayout (0) on [Invalid ComputePipeline "Relu"]
+
+error An uncaught WebGPU validation error was raised: [Invalid BindGroupLayout (unlabeled)] is invalid due to a previous error.
+ - While validating [BindGroupDescriptor ""Relu""] against [Invalid BindGroupLayout (unlabeled)]
+ - While calling [Device].CreateBindGroup([BindGroupDescriptor ""Relu""]).
+
+error An uncaught WebGPU validation error was raised: [Invalid ComputePipeline "Conv2DMatMul"] is invalid due to a previous error.
+ - While Validating GetBindGroupLayout (0) on [Invalid ComputePipeline "Conv2DMatMul"]
+
+error An uncaught WebGPU validation error was raised: [Invalid BindGroupLayout (unlabeled)] is invalid due to a previous error.
+ - While validating [BindGroupDescriptor ""Conv2DMatMul""] against [Invalid BindGroupLayout (unlabeled)]
+ - While calling [Device].CreateBindGroup([BindGroupDescriptor ""Conv2DMatMul""]).
+
+error An uncaught WebGPU validation error was raised: [Invalid ComputePipeline "Conv2DMatMul"] is invalid due to a previous error.
+ - While Validating GetBindGroupLayout (0) on [Invalid ComputePipeline "Conv2DMatMul"]
+
+error An uncaught WebGPU validation error was raised: [Invalid BindGroupLayout (unlabeled)] is invalid due to a previous error.
+ - While validating [BindGroupDescriptor ""Conv2DMatMul""] against [Invalid BindGroupLayout (unlabeled)]
+ - While calling [Device].CreateBindGroup([BindGroupDescriptor ""Conv2DMatMul""]).
+
+error An uncaught WebGPU validation error was raised: [Invalid ComputePipeline "Conv2DMatMul"] is invalid due to a previous error.
+ - While encoding [ComputePassEncoder (unlabeled)].SetPipeline([Invalid ComputePipeline "Conv2DMatMul"]).
+ - While finishing [CommandEncoder (unlabeled)].
+
+error An uncaught WebGPU validation error was raised: [Invalid CommandBuffer] is invalid due to a previous error.
+ - While calling [Queue].Submit([[Invalid CommandBuffer]])
+
+error An uncaught WebGPU validation error was raised: [Invalid ComputePipeline "Add"] is invalid due to a previous error.
+ - While Validating GetBindGroupLayout (0) on [Invalid ComputePipeline "Add"]
+
+error An uncaught WebGPU validation error was raised: [Invalid BindGroupLayout (unlabeled)] is invalid due to a previous error.
+ - While validating [BindGroupDescriptor ""Add""] against [Invalid BindGroupLayout (unlabeled)]
+ - While calling [Device].CreateBindGroup([BindGroupDescriptor ""Add""]).
+
+error An uncaught WebGPU validation error was raised: [Invalid ComputePipeline "Relu"] is invalid due to a previous error.
+ - While Validating GetBindGroupLayout (0) on [Invalid ComputePipeline "Relu"]
+
+error An uncaught WebGPU validation error was raised: [Invalid BindGroupLayout (unlabeled)] is invalid due to a previous error.
+ - While validating [BindGroupDescriptor ""Relu""] against [Invalid BindGroupLayout (unlabeled)]
+ - While calling [Device].CreateBindGroup([BindGroupDescriptor ""Relu""]).
+
+error An uncaught WebGPU validation error was raised: [Invalid ComputePipeline "Transpose"] is invalid due to a previous error.
+ - While Validating GetBindGroupLayout (0) on [Invalid ComputePipeline "Transpose"]
+
+error An uncaught WebGPU validation error was raised: [Invalid BindGroupLayout (unlabeled)] is invalid due to a previous error.
+ - While validating [BindGroupDescriptor ""Transpose""] against [Invalid BindGroupLayout (unlabeled)]
+ - While calling [Device].CreateBindGroup([BindGroupDescriptor ""Transpose""]).
+
+error An uncaught WebGPU validation error was raised: [Invalid ComputePipeline "Conv2DMatMul"] is invalid due to a previous error.
+ - While Validating GetBindGroupLayout (0) on [Invalid ComputePipeline "Conv2DMatMul"]
+
+error An uncaught WebGPU validation error was raised: [Invalid BindGroupLayout (unlabeled)] is invalid due to a previous error.
+ - While validating [BindGroupDescriptor ""Conv2DMatMul""] against [Invalid BindGroupLayout (unlabeled)]
+ - While calling [Device].CreateBindGroup([BindGroupDescriptor ""Conv2DMatMul""]).
+
+error An uncaught WebGPU validation error was raised: [Invalid ComputePipeline "Conv2DMatMul"] is invalid due to a previous error.
+ - While Validating GetBindGroupLayout (0) on [Invalid ComputePipeline "Conv2DMatMul"]
+
+error An uncaught WebGPU validation error was raised: [Invalid BindGroupLayout (unlabeled)] is invalid due to a previous error.
+ - While validating [BindGroupDescriptor ""Conv2DMatMul""] against [Invalid BindGroupLayout (unlabeled)]
+ - While calling [Device].CreateBindGroup([BindGroupDescriptor ""Conv2DMatMul""]).
+
+error An uncaught WebGPU validation error was raised: [Invalid ComputePipeline "Conv2DMatMul"] is invalid due to a previous error.
+ - While Validating GetBindGroupLayout (0) on [Invalid ComputePipeline "Conv2DMatMul"]
+
+error An uncaught WebGPU validation error was raised: [Invalid BindGroupLayout (unlabeled)] is invalid due to a previous error.
+ - While validating [BindGroupDescriptor ""Conv2DMatMul""] against [Invalid BindGroupLayout (unlabeled)]
+ - While calling [Device].CreateBindGroup([BindGroupDescriptor ""Conv2DMatMul""]).
+
+error An uncaught WebGPU validation error was raised: [Invalid ComputePipeline "Add"] is invalid due to a previous error.
+ - While Validating GetBindGroupLayout (0) on [Invalid ComputePipeline "Add"]
+
+error An uncaught WebGPU validation error was raised: [Invalid BindGroupLayout (unlabeled)] is invalid due to a previous error.
+ - While validating [BindGroupDescriptor ""Add""] against [Invalid BindGroupLayout (unlabeled)]
+ - While calling [Device].CreateBindGroup([BindGroupDescriptor ""Add""]).
+
+error An uncaught WebGPU validation error was raised: [Invalid ComputePipeline "Relu"] is invalid due to a previous error.
+ - While Validating GetBindGroupLayout (0) on [Invalid ComputePipeline "Relu"]
+
+error An uncaught WebGPU validation error was raised: [Invalid BindGroupLayout (unlabeled)] is invalid due to a previous error.
+ - While validating [BindGroupDescriptor ""Relu""] against [Invalid BindGroupLayout (unlabeled)]
+ - While calling [Device].CreateBindGroup([BindGroupDescriptor ""Relu""]).
+
+error An uncaught WebGPU validation error was raised: [Invalid ComputePipeline "Conv2DMatMul"] is invalid due to a previous error.
+ - While Validating GetBindGroupLayout (0) on [Invalid ComputePipeline "Conv2DMatMul"]
+
+error An uncaught WebGPU validation error was raised: [Invalid BindGroupLayout (unlabeled)] is invalid due to a previous error.
+ - While validating [BindGroupDescriptor ""Conv2DMatMul""] against [Invalid BindGroupLayout (unlabeled)]
+ - While calling [Device].CreateBindGroup([BindGroupDescriptor ""Conv2DMatMul""]).
+
+error An uncaught WebGPU validation error was raised: [Invalid ComputePipeline "Conv2DMatMul"] is invalid due to a previous error.
+ - While Validating GetBindGroupLayout (0) on [Invalid ComputePipeline "Conv2DMatMul"]
+
+error An uncaught WebGPU validation error was raised: [Invalid BindGroupLayout (unlabeled)] is invalid due to a previous error.
+ - While validating [BindGroupDescriptor ""Conv2DMatMul""] against [Invalid BindGroupLayout (unlabeled)]
+ - While calling [Device].CreateBindGroup([BindGroupDescriptor ""Conv2DMatMul""]).
+
+error An uncaught WebGPU validation error was raised: [Invalid ComputePipeline "Add"] is invalid due to a previous error.
+ - While Validating GetBindGroupLayout (0) on [Invalid ComputePipeline "Add"]
+
+error An uncaught WebGPU validation error was raised: [Invalid BindGroupLayout (unlabeled)] is invalid due to a previous error.
+ - While validating [BindGroupDescriptor ""Add""] against [Invalid BindGroupLayout (unlabeled)]
+ - While calling [Device].CreateBindGroup([BindGroupDescriptor ""Add""]).
+
+error An uncaught WebGPU validation error was raised: [Invalid ComputePipeline "Relu"] is invalid due to a previous error.
+ - While Validating GetBindGroupLayout (0) on [Invalid ComputePipeline "Relu"]
+
+error An uncaught WebGPU validation error was raised: [Invalid BindGroupLayout (unlabeled)] is invalid due to a previous error.
+ - While validating [BindGroupDescriptor ""Relu""] against [Invalid BindGroupLayout (unlabeled)]
+ - While calling [Device].CreateBindGroup([BindGroupDescriptor ""Relu""]).
+
+error An uncaught WebGPU validation error was raised: [Invalid ComputePipeline "Cast"] is invalid due to a previous error.
+ - While Validating GetBindGroupLayout (0) on [Invalid ComputePipeline "Cast"]
+
+error An uncaught WebGPU validation error was raised: [Invalid BindGroupLayout (unlabeled)] is invalid due to a previous error.
+ - While validating [BindGroupDescriptor ""Cast""] against [Invalid BindGroupLayout (unlabeled)]
+ - While calling [Device].CreateBindGroup([BindGroupDescriptor ""Cast""]).
+
+error An uncaught WebGPU validation error was raised: [Invalid ComputePipeline "Cast"] is invalid due to a previous error.
+ - While Validating GetBindGroupLayout (0) on [Invalid ComputePipeline "Cast"]
+
+error An uncaught WebGPU validation error was raised: [Invalid BindGroupLayout (unlabeled)] is invalid due to a previous error.
+ - While validating [BindGroupDescriptor ""Cast""] against [Invalid BindGroupLayout (unlabeled)]
+ - While calling [Device].CreateBindGroup([BindGroupDescriptor ""Cast""]).
+
+error An uncaught WebGPU validation error was raised: [Invalid ComputePipeline "Add"] is invalid due to a previous error.
+ - While encoding [ComputePassEncoder (unlabeled)].SetPipeline([Invalid ComputePipeline "Add"]).
+ - While finishing [CommandEncoder (unlabeled)].
+
+error An uncaught WebGPU validation error was raised: [Invalid CommandBuffer] is invalid due to a previous error.
+ - While calling [Queue].Submit([[Invalid CommandBuffer]])
+
+error An uncaught WebGPU validation error was raised: [Invalid ComputePipeline "Concat"] is invalid due to a previous error.
+ - While Validating GetBindGroupLayout (0) on [Invalid ComputePipeline "Concat"]
+
+error An uncaught WebGPU validation error was raised: [Invalid BindGroupLayout (unlabeled)] is invalid due to a previous error.
+ - While validating [BindGroupDescriptor ""Concat""] against [Invalid BindGroupLayout (unlabeled)]
+ - While calling [Device].CreateBindGroup([BindGroupDescriptor ""Concat""]).
+
+error An uncaught WebGPU validation error was raised: [Invalid ComputePipeline "Transpose"] is invalid due to a previous error.
+ - While Validating GetBindGroupLayout (0) on [Invalid ComputePipeline "Transpose"]
+
+error An uncaught WebGPU validation error was raised: [Invalid BindGroupLayout (unlabeled)] is invalid due to a previous error.
+ - While validating [BindGroupDescriptor ""Transpose""] against [Invalid BindGroupLayout (unlabeled)]
+ - While calling [Device].CreateBindGroup([BindGroupDescriptor ""Transpose""]).
+
+error An uncaught WebGPU validation error was raised: [Invalid ComputePipeline "Conv2DMatMul"] is invalid due to a previous error.
+ - While Validating GetBindGroupLayout (0) on [Invalid ComputePipeline "Conv2DMatMul"]
+
+error An uncaught WebGPU validation error was raised: [Invalid BindGroupLayout (unlabeled)] is invalid due to a previous error.
+ - While validating [BindGroupDescriptor ""Conv2DMatMul""] against [Invalid BindGroupLayout (unlabeled)]
+ - While calling [Device].CreateBindGroup([BindGroupDescriptor ""Conv2DMatMul""]).
+
+error An uncaught WebGPU validation error was raised: [Invalid ComputePipeline "Conv2DMatMul"] is invalid due to a previous error.
+ - While Validating GetBindGroupLayout (0) on [Invalid ComputePipeline "Conv2DMatMul"]
+
+error An uncaught WebGPU validation error was raised: [Invalid BindGroupLayout (unlabeled)] is invalid due to a previous error.
+ - While validating [BindGroupDescriptor ""Conv2DMatMul""] against [Invalid BindGroupLayout (unlabeled)]
+ - While calling [Device].CreateBindGroup([BindGroupDescriptor ""Conv2DMatMul""]).
+
+error An uncaught WebGPU validation error was raised: [Invalid ComputePipeline "Cast"] is invalid due to a previous error.
+ - While Validating GetBindGroupLayout (0) on [Invalid ComputePipeline "Cast"]
+
+error An uncaught WebGPU validation error was raised: [Invalid BindGroupLayout (unlabeled)] is invalid due to a previous error.
+ - While validating [BindGroupDescriptor ""Cast""] against [Invalid BindGroupLayout (unlabeled)]
+ - While calling [Device].CreateBindGroup([BindGroupDescriptor ""Cast""]).
+
+error An uncaught WebGPU validation error was raised: [Invalid ComputePipeline "Cast"] is invalid due to a previous error.
+ - While Validating GetBindGroupLayout (0) on [Invalid ComputePipeline "Cast"]
+
+error An uncaught WebGPU validation error was raised: [Invalid BindGroupLayout (unlabeled)] is invalid due to a previous error.
+ - While validating [BindGroupDescriptor ""Cast""] against [Invalid BindGroupLayout (unlabeled)]
+ - While calling [Device].CreateBindGroup([BindGroupDescriptor ""Cast""]).
+
+error An uncaught WebGPU validation error was raised: [Invalid ComputePipeline "Concat"] is invalid due to a previous error.
+ - While Validating GetBindGroupLayout (0) on [Invalid ComputePipeline "Concat"]
+
+error An uncaught WebGPU validation error was raised: [Invalid BindGroupLayout (unlabeled)] is invalid due to a previous error.
+ - While validating [BindGroupDescriptor ""Concat""] against [Invalid BindGroupLayout (unlabeled)]
+ - While calling [Device].CreateBindGroup([BindGroupDescriptor ""Concat""]).
+
+error An uncaught WebGPU validation error was raised: [Invalid ComputePipeline "Transpose"] is invalid due to a previous error.
+ - While Validating GetBindGroupLayout (0) on [Invalid ComputePipeline "Transpose"]
+
+error An uncaught WebGPU validation error was raised: [Invalid BindGroupLayout (unlabeled)] is invalid due to a previous error.
+ - While validating [BindGroupDescriptor ""Transpose""] against [Invalid BindGroupLayout (unlabeled)]
+ - While calling [Device].CreateBindGroup([BindGroupDescriptor ""Transpose""]).
+
+error An uncaught WebGPU validation error was raised: [Invalid ComputePipeline "Conv2DMatMul"] is invalid due to a previous error.
+ - While Validating GetBindGroupLayout (0) on [Invalid ComputePipeline "Conv2DMatMul"]
+
+error An uncaught WebGPU validation error was raised: [Invalid BindGroupLayout (unlabeled)] is invalid due to a previous error.
+ - While validating [BindGroupDescriptor ""Conv2DMatMul""] against [Invalid BindGroupLayout (unlabeled)]
+ - While calling [Device].CreateBindGroup([BindGroupDescriptor ""Conv2DMatMul""]).
+
+error An uncaught WebGPU validation error was raised: [Invalid ComputePipeline "Conv2DMatMul"] is invalid due to a previous error.
+ - While Validating GetBindGroupLayout (0) on [Invalid ComputePipeline "Conv2DMatMul"]
+
+error An uncaught WebGPU validation error was raised: [Invalid BindGroupLayout (unlabeled)] is invalid due to a previous error.
+ - While validating [BindGroupDescriptor ""Conv2DMatMul""] against [Invalid BindGroupLayout (unlabeled)]
+ - While calling [Device].CreateBindGroup([BindGroupDescriptor ""Conv2DMatMul""]).
+
+error An uncaught WebGPU validation error was raised: [Invalid ComputePipeline "Cast"] is invalid due to a previous error.
+ - While Validating GetBindGroupLayout (0) on [Invalid ComputePipeline "Cast"]
+
+error An uncaught WebGPU validation error was raised: [Invalid BindGroupLayout (unlabeled)] is invalid due to a previous error.
+ - While validating [BindGroupDescriptor ""Cast""] against [Invalid BindGroupLayout (unlabeled)]
+ - While calling [Device].CreateBindGroup([BindGroupDescriptor ""Cast""]).
+
+error An uncaught WebGPU validation error was raised: [Invalid ComputePipeline "Cast"] is invalid due to a previous error.
+ - While Validating GetBindGroupLayout (0) on [Invalid ComputePipeline "Cast"]
+
+error An uncaught WebGPU validation error was raised: [Invalid BindGroupLayout (unlabeled)] is invalid due to a previous error.
+ - While validating [BindGroupDescriptor ""Cast""] against [Invalid BindGroupLayout (unlabeled)]
+ - While calling [Device].CreateBindGroup([BindGroupDescriptor ""Cast""]).
+
+error An uncaught WebGPU validation error was raised: [Invalid ComputePipeline "Concat"] is invalid due to a previous error.
+ - While encoding [ComputePassEncoder (unlabeled)].SetPipeline([Invalid ComputePipeline "Concat"]).
+ - While finishing [CommandEncoder (unlabeled)].
+
+error An uncaught WebGPU validation error was raised: [Invalid CommandBuffer] is invalid due to a previous error.
+ - While calling [Queue].Submit([[Invalid CommandBuffer]])
+
+error An uncaught WebGPU validation error was raised: [Invalid ComputePipeline "Concat"] is invalid due to a previous error.
+ - While Validating GetBindGroupLayout (0) on [Invalid ComputePipeline "Concat"]
+
+error An uncaught WebGPU validation error was raised: [Invalid BindGroupLayout (unlabeled)] is invalid due to a previous error.
+ - While validating [BindGroupDescriptor ""Concat""] against [Invalid BindGroupLayout (unlabeled)]
+ - While calling [Device].CreateBindGroup([BindGroupDescriptor ""Concat""]).
+
+error An uncaught WebGPU validation error was raised: [Invalid ComputePipeline "Transpose"] is invalid due to a previous error.
+ - While Validating GetBindGroupLayout (0) on [Invalid ComputePipeline "Transpose"]
+
+error An uncaught WebGPU validation error was raised: [Invalid BindGroupLayout (unlabeled)] is invalid due to a previous error.
+ - While validating [BindGroupDescriptor ""Transpose""] against [Invalid BindGroupLayout (unlabeled)]
+ - While calling [Device].CreateBindGroup([BindGroupDescriptor ""Transpose""]).
+
+error An uncaught WebGPU validation error was raised: [Invalid ComputePipeline "Conv2DMatMul"] is invalid due to a previous error.
+ - While Validating GetBindGroupLayout (0) on [Invalid ComputePipeline "Conv2DMatMul"]
+
+error An uncaught WebGPU validation error was raised: [Invalid BindGroupLayout (unlabeled)] is invalid due to a previous error.
+ - While validating [BindGroupDescriptor ""Conv2DMatMul""] against [Invalid BindGroupLayout (unlabeled)]
+ - While calling [Device].CreateBindGroup([BindGroupDescriptor ""Conv2DMatMul""]).
+
+error An uncaught WebGPU validation error was raised: [Invalid ComputePipeline "Conv2DMatMul"] is invalid due to a previous error.
+ - While Validating GetBindGroupLayout (0) on [Invalid ComputePipeline "Conv2DMatMul"]
+
+error An uncaught WebGPU validation error was raised: [Invalid BindGroupLayout (unlabeled)] is invalid due to a previous error.
+ - While validating [BindGroupDescriptor ""Conv2DMatMul""] against [Invalid BindGroupLayout (unlabeled)]
+ - While calling [Device].CreateBindGroup([BindGroupDescriptor ""Conv2DMatMul""]).
+
+error An uncaught WebGPU validation error was raised: [Invalid ComputePipeline "Cast"] is invalid due to a previous error.
+ - While Validating GetBindGroupLayout (0) on [Invalid ComputePipeline "Cast"]
+
+error An uncaught WebGPU validation error was raised: [Invalid BindGroupLayout (unlabeled)] is invalid due to a previous error.
+ - While validating [BindGroupDescriptor ""Cast""] against [Invalid BindGroupLayout (unlabeled)]
+ - While calling [Device].CreateBindGroup([BindGroupDescriptor ""Cast""]).
+
+error An uncaught WebGPU validation error was raised: [Invalid ComputePipeline "Cast"] is invalid due to a previous error.
+ - While Validating GetBindGroupLayout (0) on [Invalid ComputePipeline "Cast"]
+
+error An uncaught WebGPU validation error was raised: [Invalid BindGroupLayout (unlabeled)] is invalid due to a previous error.
+ - While validating [BindGroupDescriptor ""Cast""] against [Invalid BindGroupLayout (unlabeled)]
+ - While calling [Device].CreateBindGroup([BindGroupDescriptor ""Cast""]).
+
+error An uncaught WebGPU validation error was raised: [Invalid ComputePipeline "Concat"] is invalid due to a previous error.
+ - While Validating GetBindGroupLayout (0) on [Invalid ComputePipeline "Concat"]
+
+error An uncaught WebGPU validation error was raised: [Invalid BindGroupLayout (unlabeled)] is invalid due to a previous error.
+ - While validating [BindGroupDescriptor ""Concat""] against [Invalid BindGroupLayout (unlabeled)]
+ - While calling [Device].CreateBindGroup([BindGroupDescriptor ""Concat""]).
+
+error An uncaught WebGPU validation error was raised: [Invalid ComputePipeline "Transpose"] is invalid due to a previous error.
+ - While Validating GetBindGroupLayout (0) on [Invalid ComputePipeline "Transpose"]
+
+error An uncaught WebGPU validation error was raised: [Invalid BindGroupLayout (unlabeled)] is invalid due to a previous error.
+ - While validating [BindGroupDescriptor ""Transpose""] against [Invalid BindGroupLayout (unlabeled)]
+ - While calling [Device].CreateBindGroup([BindGroupDescriptor ""Transpose""]).
+
+error An uncaught WebGPU validation error was raised: [Invalid ComputePipeline "Conv2DMatMul"] is invalid due to a previous error.
+ - While Validating GetBindGroupLayout (0) on [Invalid ComputePipeline "Conv2DMatMul"]
+
+error An uncaught WebGPU validation error was raised: [Invalid BindGroupLayout (unlabeled)] is invalid due to a previous error.
+ - While validating [BindGroupDescriptor ""Conv2DMatMul""] against [Invalid BindGroupLayout (unlabeled)]
+ - While calling [Device].CreateBindGroup([BindGroupDescriptor ""Conv2DMatMul""]).
+
+error An uncaught WebGPU validation error was raised: [Invalid ComputePipeline "Conv2DMatMul"] is invalid due to a previous error.
+ - While Validating GetBindGroupLayout (0) on [Invalid ComputePipeline "Conv2DMatMul"]
+
+error An uncaught WebGPU validation error was raised: [Invalid BindGroupLayout (unlabeled)] is invalid due to a previous error.
+ - While validating [BindGroupDescriptor ""Conv2DMatMul""] against [Invalid BindGroupLayout (unlabeled)]
+ - While calling [Device].CreateBindGroup([BindGroupDescriptor ""Conv2DMatMul""]).
+
+error An uncaught WebGPU validation error was raised: [Invalid ComputePipeline "Cast"] is invalid due to a previous error.
+ - While Validating GetBindGroupLayout (0) on [Invalid ComputePipeline "Cast"]
+
+error An uncaught WebGPU validation error was raised: [Invalid BindGroupLayout (unlabeled)] is invalid due to a previous error.
+ - While validating [BindGroupDescriptor ""Cast""] against [Invalid BindGroupLayout (unlabeled)]
+ - While calling [Device].CreateBindGroup([BindGroupDescriptor ""Cast""]).
+
+error An uncaught WebGPU validation error was raised: [Invalid ComputePipeline "Cast"] is invalid due to a previous error.
+ - While Validating GetBindGroupLayout (0) on [Invalid ComputePipeline "Cast"]
+
+error An uncaught WebGPU validation error was raised: [Invalid BindGroupLayout (unlabeled)] is invalid due to a previous error.
+ - While validating [BindGroupDescriptor ""Cast""] against [Invalid BindGroupLayout (unlabeled)]
+ - While calling [Device].CreateBindGroup([BindGroupDescriptor ""Cast""]).
+
+error An uncaught WebGPU validation error was raised: [Invalid ComputePipeline "Concat"] is invalid due to a previous error.
+ - While encoding [ComputePassEncoder (unlabeled)].SetPipeline([Invalid ComputePipeline "Concat"]).
+ - While finishing [CommandEncoder (unlabeled)].
+
+error An uncaught WebGPU validation error was raised: [Invalid CommandBuffer] is invalid due to a previous error.
+ - While calling [Queue].Submit([[Invalid CommandBuffer]])
+
+error An uncaught WebGPU validation error was raised: [Invalid ComputePipeline "Transpose"] is invalid due to a previous error.
+ - While Validating GetBindGroupLayout (0) on [Invalid ComputePipeline "Transpose"]
+
+error An uncaught WebGPU validation error was raised: [Invalid BindGroupLayout (unlabeled)] is invalid due to a previous error.
+ - While validating [BindGroupDescriptor ""Transpose""] against [Invalid BindGroupLayout (unlabeled)]
+ - While calling [Device].CreateBindGroup([BindGroupDescriptor ""Transpose""]).
+
+error An uncaught WebGPU validation error was raised: [Invalid ComputePipeline "Conv2DMatMul"] is invalid due to a previous error.
+ - While Validating GetBindGroupLayout (0) on [Invalid ComputePipeline "Conv2DMatMul"]
+
+error An uncaught WebGPU validation error was raised: [Invalid BindGroupLayout (unlabeled)] is invalid due to a previous error.
+ - While validating [BindGroupDescriptor ""Conv2DMatMul""] against [Invalid BindGroupLayout (unlabeled)]
+ - While calling [Device].CreateBindGroup([BindGroupDescriptor ""Conv2DMatMul""]).
+
+error An uncaught WebGPU validation error was raised: [Invalid ComputePipeline "Conv2DMatMul"] is invalid due to a previous error.
+ - While Validating GetBindGroupLayout (0) on [Invalid ComputePipeline "Conv2DMatMul"]
+
+error An uncaught WebGPU validation error was raised: [Invalid BindGroupLayout (unlabeled)] is invalid due to a previous error.
+ - While validating [BindGroupDescriptor ""Conv2DMatMul""] against [Invalid BindGroupLayout (unlabeled)]
+ - While calling [Device].CreateBindGroup([BindGroupDescriptor ""Conv2DMatMul""]).
+
+error An uncaught WebGPU validation error was raised: [Invalid ComputePipeline "Conv2DMatMul"] is invalid due to a previous error.
+ - While Validating GetBindGroupLayout (0) on [Invalid ComputePipeline "Conv2DMatMul"]
+
+error An uncaught WebGPU validation error was raised: [Invalid BindGroupLayout (unlabeled)] is invalid due to a previous error.
+ - While validating [BindGroupDescriptor ""Conv2DMatMul""] against [Invalid BindGroupLayout (unlabeled)]
+ - While calling [Device].CreateBindGroup([BindGroupDescriptor ""Conv2DMatMul""]).
+
+error An uncaught WebGPU validation error was raised: [Invalid ComputePipeline "Transpose"] is invalid due to a previous error.
+ - While Validating GetBindGroupLayout (0) on [Invalid ComputePipeline "Transpose"]
+
+error An uncaught WebGPU validation error was raised: [Invalid BindGroupLayout (unlabeled)] is invalid due to a previous error.
+ - While validating [BindGroupDescriptor ""Transpose""] against [Invalid BindGroupLayout (unlabeled)]
+ - While calling [Device].CreateBindGroup([BindGroupDescriptor ""Transpose""]).
+
+error An uncaught WebGPU validation error was raised: [Invalid ComputePipeline "Transpose"] is invalid due to a previous error.
+ - While encoding [ComputePassEncoder (unlabeled)].SetPipeline([Invalid ComputePipeline "Transpose"]).
+ - While finishing [CommandEncoder (unlabeled)].
+
+error An uncaught WebGPU validation error was raised: [Invalid CommandBuffer] is invalid due to a previous error.
+ - While calling [Queue].Submit([[Invalid CommandBuffer]])
+
+warning The music reader answered not_music on webgpu. DetectionError: No noteheads found
