@@ -1,0 +1,13 @@
+without the piano it started after ms: 454
+melody started after ms: 141
+with a slow piano it started after ms: 2551
+blocked: {"seconds":5.851428571428571,"marks":[["play",1.6486167800453515]],"over":0}
+seek: {"seconds":6.222947845804988,"marks":[["play",1.7182766439909298],["seek to the end part",3.236281179138322],["seek done",3.3378684807256236]],"over":0}
+loop: {"seconds":9.195102040816327,"marks":[["play",1.689251700680272],["loop",1.8895238095238096]],"over":0}
+hymn: {"seconds":10.031020408163265,"marks":[["play",1.895328798185941]],"over":0}
+melody: {"seconds":10.95981859410431,"marks":[["play",1.7589115646258504]],"over":0}
+held: {"seconds":10.866938775510205,"marks":[["play",1.268390022675737]],"over":0}
+pause: {"seconds":11.42421768707483,"marks":[["play",1.7792290249433107],["pause",3.2769160997732425],["resume",4.818140589569161]],"over":0}
+late: {"seconds":12.26013605442177,"marks":[["play",3.5584580498866214]],"over":0}
+slow: {"seconds":13.56045351473923,"marks":[["play",1.9185487528344674],["half tempo",5.3783219954648525]],"over":0}
+range: {"seconds":22.941315192743765,"marks":[["play",1.857596371882086]],"over":0}

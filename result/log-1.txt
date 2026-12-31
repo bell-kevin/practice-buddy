@@ -1,0 +1,18 @@
+melody.musicxml: ["16 measures · 62 notes","played by itself","0:02",[]]
+melody.mxl: ["16 measures · 62 notes","played by itself","0:02",[]]
+sample: ["4 measures · 14 notes","played by itself","0:02,0:08",[]]
+old test address: ["http://127.0.0.1:41813/practiceBuddy/","Practice Buddy: Turn sheet music into sound",[]]
+page from before the update: 0 old notice
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+locator.click: Timeout 30000ms exceeded.
+Call log:
+  - waiting for getByRole('button', { name: /hear the sample/i })
+
+    at /tmp/w/site.mjs:10:333 {
+  name: 'TimeoutError'
+}
+
+Node.js v24.24.0
