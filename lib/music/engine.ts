@@ -1,13 +1,16 @@
 import * as Tone from 'tone';
+import { Piano } from './piano';
 import { MusicData, Note, PlaybackState, TempoChange } from './types';
 
 const EPSILON = 1e-7;
 const MIN_BPM = 1;
 const MAX_BPM = 1000;
+/** Play waits this long for the piano. After that the synth starts, and the piano takes over. */
+const PIANO_WAIT_MS = 2500;
 
 interface NotePlaybackEvent {
   time: string;
-  frequency: number;
+  midi: number;
   duration: string;
   velocity: number;
 }
@@ -37,12 +40,15 @@ export interface AudioEngineOptions {
 /**
  * Browser-side Tone.js playback for MusicXML data.
  *
- * `initialize()` is intentionally silent and retained for backwards
- * compatibility. AudioContext activation happens only when `play()` is called,
- * so callers should invoke `play()` directly from a click, key, or touch event.
+ * Notes are played on a recorded piano, or on a synth while its recordings are
+ * not there. `initialize()` fetches them and stays silent. AudioContext
+ * activation happens only when `play()` is called, so callers should invoke
+ * `play()` directly from a click, key, or touch event.
  * Score positions accepted by `seek()` and `setLoop()` are quarter-note beats.
  */
 export class AudioEngine {
+  private piano: Piano | null = null;
+  private pianoLoading: Promise<void> | null = null;
   private synth: Tone.PolySynth | null = null;
   private notePart: Tone.Part<NotePlaybackEvent> | null = null;
   private tempoPart: Tone.Part<TempoPlaybackEvent> | null = null;
@@ -69,12 +75,19 @@ export class AudioEngine {
     this.metronomeVolume = options.metronomeVolume ?? -10;
   }
 
-  /**
-   * Compatibility no-op. Keeping this method silent allows existing loading
-   * flows to prepare an engine without violating browser autoplay policies.
-   */
-  async initialize(): Promise<void> {
+  /** Resolves once the piano is ready, or cannot be had. */
+  initialize(): Promise<void> {
     this.assertUsable();
+    this.pianoLoading ??= Piano.load().then(
+      (piano) => {
+        if (this.disposed) piano.dispose();
+        else this.piano = piano;
+      },
+      () => {
+        this.pianoLoading = null; // The synth plays instead. The next play tries again.
+      }
+    );
+    return this.pianoLoading;
   }
 
   loadMusic(musicData: MusicData): void {
@@ -127,8 +140,13 @@ export class AudioEngine {
 
   private async finishPlay(audioStart: Promise<void>): Promise<void> {
     await audioStart;
-    this.assertUsable();
-    if (!this.musicData) return;
+    if (!this.piano) {
+      await Promise.race([
+        this.initialize(),
+        new Promise((resolve) => setTimeout(resolve, PIANO_WAIT_MS)),
+      ]);
+    }
+    if (this.disposed || !this.musicData) return;
 
     if (!this.audioReady) {
       this.createAudioNodes();
@@ -372,7 +390,9 @@ export class AudioEngine {
       this.synth?.dispose();
       this.metronome?.dispose();
     }
+    this.piano?.dispose();
 
+    this.piano = null;
     this.synth = null;
     this.metronome = null;
     this.musicData = null;
@@ -421,18 +441,23 @@ export class AudioEngine {
       );
       return {
         time: ticks(startTick),
-        frequency: midiToFrequency(note.midi),
+        midi: note.midi,
         duration: ticks(endTick - startTick),
         velocity: note.isGrace ? 0.55 : 0.72,
       };
     });
     this.notePart = new Tone.Part<NotePlaybackEvent>((time, event) => {
-      this.synth?.triggerAttackRelease(
-        event.frequency,
-        event.duration,
-        time,
-        event.velocity
-      );
+      const duration = Tone.Time(event.duration).toSeconds();
+      if (this.piano) {
+        this.piano.play(event.midi, duration, time, event.velocity);
+      } else {
+        this.synth?.triggerAttackRelease(
+          midiToFrequency(event.midi),
+          duration,
+          time,
+          event.velocity
+        );
+      }
     }, noteEvents).start(0);
 
     const tempoEvents: TempoPlaybackEvent[] = data.tempoChanges.map(
@@ -556,6 +581,7 @@ export class AudioEngine {
   private releaseAll(): void {
     if (!this.audioReady) return;
     const now = Tone.immediate();
+    this.piano?.silence(now);
     this.synth?.releaseAll(now);
     this.metronome?.triggerRelease(now);
   }
