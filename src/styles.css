@@ -31,6 +31,69 @@
   --input: 38 18% 80%;
   --ring: 9 78% 58%;
   --radius: 0.9rem;
+
+  /* Things that keep their part when the page turns dark. */
+  --raised: 0 0% 100%;
+  --sheet: 45 100% 98.43%;
+  --notes: 0 0% 0%;
+  --coral-fill: 9 78% 58%;
+  --coral-fill-deep: 8 65% 48%;
+  --mint-fill: 164 44% 43%;
+  --band: 222 31% 14%;
+  --band-ink: 43 35% 94%;
+  --logo: 222 31% 14%;
+  --scrim: 222 31% 14%;
+  --glow: 0 0% 100% / 0.75;
+  --warn: 26 90.5% 37.1%;
+  --alert: 0 86% 97%;
+  --alert-ink: 0 70% 35%;
+}
+
+/* Dark colors, for the screen only: music prints black on white. */
+@media screen {
+  .dark {
+    color-scheme: dark;
+    --paper: 222 24% 10%;
+    --paper-deep: 222 28% 7%;
+    --ink: 40 30% 92%;
+    --ink-soft: 220 13% 70%;
+    --coral: 9 85% 66%;
+    --coral-dark: 9 88% 72%;
+    --mint: 164 48% 58%;
+    --sun: 43 91% 66%;
+    --background: 222 22% 14%;
+    --foreground: 40 30% 92%;
+    --card: 222 22% 14%;
+    --card-foreground: 40 30% 92%;
+    --popover: 222 22% 14%;
+    --popover-foreground: 40 30% 92%;
+    --primary: 40 30% 92%;
+    --primary-foreground: 222 31% 12%;
+    --secondary: 222 15% 28%;
+    --secondary-foreground: 40 30% 92%;
+    --muted: 222 18% 21%;
+    --muted-foreground: 220 13% 70%;
+    --accent: 9 85% 66%;
+    --accent-foreground: 222 31% 12%;
+    --border: 222 14% 28%;
+    --input: 222 10% 44%;
+    --ring: 9 85% 66%;
+
+    --raised: 222 18% 22%;
+    --sheet: 222 20% 13%;
+    --notes: 40 30% 92%;
+    --coral-fill: 8 62% 48%;
+    --coral-fill-deep: 8 62% 43%;
+    --mint-fill: 164 45% 23%;
+    --band: 222 34% 6%;
+    --band-ink: 40 30% 92%;
+    --logo: 222 26% 22%;
+    --scrim: 222 45% 3%;
+    --glow: 222 30% 22% / 0.5;
+    --warn: 43 91% 66%;
+    --alert: 0 45% 18%;
+    --alert-ink: 0 85% 88%;
+  }
 }
 
 * {
@@ -61,8 +124,8 @@ select {
 }
 
 ::selection {
-  background: hsl(var(--sun) / 0.75);
-  color: hsl(var(--ink));
+  background: hsl(43 91% 63% / 0.75);
+  color: hsl(222 31% 14%);
 }
 
 :focus-visible {
@@ -82,7 +145,7 @@ select {
 
   .paper-grain {
     background-image:
-      radial-gradient(circle at 18% 12%, hsl(0 0% 100% / 0.75), transparent 32%),
+      radial-gradient(circle at 18% 12%, hsl(var(--glow)), transparent 32%),
       radial-gradient(circle at 84% 86%, hsl(var(--paper-deep) / 0.8), transparent 36%);
   }
 
@@ -99,16 +162,38 @@ select {
 
   .shadow-paper {
     box-shadow:
-      0 1px 0 hsl(0 0% 100% / 0.75) inset,
-      0 24px 70px hsl(222 31% 14% / 0.12),
-      0 3px 12px hsl(222 31% 14% / 0.08);
+      0 1px 0 hsl(var(--glow)) inset,
+      0 24px 70px hsl(var(--scrim) / 0.12),
+      0 3px 12px hsl(var(--scrim) / 0.08);
   }
 
   .shadow-float {
     box-shadow:
-      0 16px 48px hsl(222 31% 14% / 0.16),
-      0 2px 8px hsl(222 31% 14% / 0.08);
+      0 16px 48px hsl(var(--scrim) / 0.16),
+      0 2px 8px hsl(var(--scrim) / 0.08);
   }
+}
+
+/*
+ * The notation is drawn in black. Its black parts take the color for notes, so
+ * they show on a dark page, and anything the score itself colors stays as it is.
+ */
+.notation svg {
+  fill: hsl(var(--notes));
+}
+
+.notation svg :is([fill='black'], [fill='#000000'], [fill='#000']) {
+  fill: hsl(var(--notes));
+}
+
+.notation svg :is([stroke='black'], [stroke='#000000'], [stroke='#000']) {
+  stroke: hsl(var(--notes));
+}
+
+/* The highlight's height comes from its height attribute, which Tailwind's base styles override. */
+.notation img {
+  max-width: none;
+  height: revert-layer;
 }
 
 @keyframes score-in {
