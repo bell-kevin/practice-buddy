@@ -60,6 +60,15 @@ BSD-3-Clause (11), Apache-2.0 (4), MIT (3), ISC (2), AGPL-3.0-only (1, homr-web)
 and the Unlicense (1), all compatible with `AGPL-3.0-only`. npm also installs
 `@napi-rs/canvas` (MIT), an optional part of PDF.js that browsers never load.
 
+## Piano recordings
+
+The files in `public/piano` come from the
+[Salamander Grand Piano V3](https://github.com/sfzinstruments/SalamanderGrandPiano)
+by Alexander Holm, licensed under
+[CC BY 3.0](https://creativecommons.org/licenses/by/3.0/). They were changed:
+19 keys of one loudness were kept, with one of the two microphones, shortened,
+evened out in loudness so that held notes fade more slowly, and saved as MP3.
+
 ## Music reader in the browser
 
 Photos and PDFs are read on the visitor's own device by the software and
