@@ -95,8 +95,8 @@ export function createStoredScore(
   recognitionWarning = false
 ): StoredScore {
   const normalizedXml = normalizeMusicXml(xml);
-  const metadata = readScoreMetadata(normalizedXml, fileName);
   const now = Date.now();
+  const metadata = readScoreMetadata(normalizedXml, fileName, now);
 
   return {
     id: makeId(),

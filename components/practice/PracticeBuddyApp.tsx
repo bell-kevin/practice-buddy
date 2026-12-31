@@ -337,6 +337,16 @@ export default function PracticeBuddyApp() {
     }
   }, [refreshRecents]);
 
+  const rename = useCallback(async (score: StoredScore, title: string) => {
+    const renamed = { ...score, title };
+    setCurrentScore(renamed);
+    try {
+      await saveScore(renamed);
+    } catch {
+      toast.info('This browser did not allow saving the new name.');
+    }
+  }, []);
+
   const deleteRecent = useCallback(
     async (id: string) => {
       try {
@@ -356,6 +366,7 @@ export default function PracticeBuddyApp() {
         <PracticeWorkspace
           score={currentScore}
           startPlaying={startPlaying}
+          onRename={(title) => void rename(currentScore, title)}
           onClose={() => {
             setCurrentScore(null);
             refreshRecents();

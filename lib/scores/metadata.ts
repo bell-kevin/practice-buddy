@@ -1,14 +1,9 @@
+import { titleFromFile } from './title';
+
 export interface ScoreMetadata {
   title: string;
   composer: string | null;
 }
-
-const fileTitle = (fileName: string) =>
-  fileName
-    .replace(/\.(musicxml|mxl|xml)$/i, '')
-    .replace(/[_-]+/g, ' ')
-    .replace(/\s+/g, ' ')
-    .trim();
 
 export function validateMusicXml(xml: string): Document {
   const document = new DOMParser().parseFromString(xml, 'application/xml');
@@ -102,7 +97,11 @@ export function normalizeMusicXml(xml: string): string {
   )}`;
 }
 
-export function readScoreMetadata(xml: string, fileName: string): ScoreMetadata {
+export function readScoreMetadata(
+  xml: string,
+  fileName: string,
+  openedAt: number
+): ScoreMetadata {
   const document = validateMusicXml(xml);
   const elements = Array.from(document.getElementsByTagName('*'));
   const firstText = (
@@ -119,8 +118,7 @@ export function readScoreMetadata(xml: string, fileName: string): ScoreMetadata 
     firstText('work-title') ||
     firstText('movement-title') ||
     firstText('credit-words') ||
-    fileTitle(fileName) ||
-    'Untitled score';
+    titleFromFile(fileName, openedAt);
   const composer =
     firstText(
       'creator',
