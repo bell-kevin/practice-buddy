@@ -1,0 +1,59 @@
+dist:
+total 40
+drwxr-xr-x  5 runner runner 4096 Dec 31 04:18 .
+drwxr-xr-x 15 runner runner 4096 Dec 31 04:18 ..
+drwxr-xr-x  2 runner runner 4096 Dec 31 04:18 assets
+-rw-r--r--  1 runner runner  446 Dec 31 04:18 icon.svg
+-rw-r--r--  1 runner runner 1257 Dec 31 04:18 index.html
+-rw-r--r--  1 runner runner  420 Dec 31 04:18 manifest.json
+-rw-r--r--  1 runner runner  689 Dec 31 04:18 omr-config.js
+drwxr-xr-x  4 runner runner 4096 Dec 31 04:18 reader
+-rw-r--r--  1 runner runner 3524 Dec 31 04:18 sample.musicxml
+drwxr-xr-x  2 runner runner 4096 Dec 31 04:18 scan-test
+
+dist/assets:
+total 65532
+drwxr-xr-x 2 runner runner     4096 Dec 31 04:18 .
+drwxr-xr-x 5 runner runner     4096 Dec 31 04:18 ..
+-rw-r--r-- 1 runner runner  1324250 Dec 31 04:18 PracticeWorkspace-DeHbkxsR.js
+-rw-r--r-- 1 runner runner  2793928 Dec 31 04:18 PracticeWorkspace-DeHbkxsR.js.map
+-rw-r--r-- 1 runner runner  1323049 Dec 31 04:18 PracticeWorkspace-DzJYyvJH.js
+-rw-r--r-- 1 runner runner   410097 Dec 31 04:18 dist-CMzkKivE.js
+-rw-r--r-- 1 runner runner   963301 Dec 31 04:18 dist-CMzkKivE.js.map
+-rw-r--r-- 1 runner runner   410097 Dec 31 04:18 dist-e9BRWfq8.js
+-rw-r--r-- 1 runner runner   222180 Dec 31 04:18 index-BL6brvnO.js
+-rw-r--r-- 1 runner runner    30778 Dec 31 04:18 index-BT_vNQIy.css
+-rw-r--r-- 1 runner runner   224249 Dec 31 04:18 index-Cu_3UUZ4.js
+-rw-r--r-- 1 runner runner   556589 Dec 31 04:18 index-Cu_3UUZ4.js.map
+-rw-r--r-- 1 runner runner    31417 Dec 31 04:18 index-DJCJm9lH.css
+-rw-r--r-- 1 runner runner    95763 Dec 31 04:18 jszip.min-CgBo5-Ru.js
+-rw-r--r-- 1 runner runner    95763 Dec 31 04:18 jszip.min-U5-EXco7.js
+-rw-r--r-- 1 runner runner   222044 Dec 31 04:18 jszip.min-U5-EXco7.js.map
+-rw-r--r-- 1 runner runner 28312028 Dec 31 04:18 ort-wasm-simd-threaded.jsep-MDYUKy93.wasm
+-rw-r--r-- 1 runner runner   499997 Dec 31 04:18 pdf-BQsJ4-A-.js
+-rw-r--r-- 1 runner runner  1865169 Dec 31 04:18 pdf-BQsJ4-A-.js.map
+-rw-r--r-- 1 runner runner  1327591 Dec 31 04:18 pdf.worker.min-B5Yc7dP4.mjs
+-rw-r--r-- 1 runner runner      139 Dec 31 04:18 pdf.worker.min-DslHqOBp.js
+-rw-r--r-- 1 runner runner      400 Dec 31 04:18 pdf.worker.min-DslHqOBp.js.map
+-rw-r--r-- 1 runner runner    16150 Dec 31 04:18 reader-check-CV1TjRZM.png
+-rw-r--r-- 1 runner runner   241093 Dec 31 04:18 sound-ByGc0Xo1.js
+-rw-r--r-- 1 runner runner  1352304 Dec 31 04:18 sound-ByGc0Xo1.js.map
+-rw-r--r-- 1 runner runner   241093 Dec 31 04:18 sound-CnGNZnKC.js
+-rw-r--r-- 1 runner runner 11391127 Dec 31 04:18 worker-CEH1sB-A.js
+-rw-r--r-- 1 runner runner 13076842 Dec 31 04:18 worker-CEH1sB-A.js.map
+
+dist/reader:
+total 32
+drwxr-xr-x  4 runner runner 4096 Dec 31 04:18 .
+drwxr-xr-x  5 runner runner 4096 Dec 31 04:18 ..
+-rw-r--r--  1 runner runner 8839 Dec 31 04:18 credits.txt
+drwxr-xr-x 11 runner runner 4096 Dec 31 04:18 models
+-rw-r--r--  1 runner runner  998 Dec 31 04:18 models.json
+drwxr-xr-x  2 runner runner 4096 Dec 31 04:18 pdf
+
+dist/scan-test:
+total 12
+drwxr-xr-x 2 runner runner 4096 Dec 31 04:18 .
+drwxr-xr-x 5 runner runner 4096 Dec 31 04:18 ..
+-rw-r--r-- 1 runner runner  492 Dec 31 04:18 index.html
+{"graphics":[{"path":"60f495496cb41473c0521d0811d8f44b9d5cff892d287974a8aebb3eaee2fa83/segnet_308-3296ccd40960f90ca6ab9c035cca945675d30a0f_fp16.onnx","bytes":28667207},{"path":"9db62d5a6a13c8df2df321af3bcf72c7f81a95d4f876d4f0c202b28f8658087e/encoder_pytorch_model_396-f6feedb42ff90087d898b0941a55d040fa6b2903_fp16.onnx","bytes":26466256},{"path":"3e10fd5ae52d0b86792721922fcd954c283a7ed365de7446425bdabe38f3e57d/decoder_pytorch_model_396-f6feedb42ff90087d898b0941a55d040fa6b2903.onnx","bytes":47299551}],"processor":[{"path":"6ed36640db4ef5d223098b6d5efe4eda97c66b24a2c72faab8a018c749003a8d/segnet_308-3296ccd40960f90ca6ab9c035cca945675d30a0f.onnx","bytes":57311361},{"path":"4c16df852b3789f2676b0d49f0545dab0740e4005f7b472c5252add642f5d5eb/encoder_pytorch_model_396-f6feedb42ff90087d898b0941a55d040fa6b2903.onnx","bytes":52861122},{"path":"3e10fd5ae52d0b86792721922fcd954c283a7ed365de7446425bdabe38f3e57d/decoder_pytorch_model_396-f6feedb42ff90087d898b0941a55d040fa6b2903.onnx","bytes":47299551}]}299	dist

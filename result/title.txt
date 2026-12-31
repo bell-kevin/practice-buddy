@@ -1,0 +1,15 @@
+a picture named by a number is called: "Sheet music, Dec 30"
+today there: "Dec 30"
+renaming: {"field":"Name of this music","value":"Sheet music, Dec 30","selected":19,"font":"16px"}
+new name: "Danny Boy part 1"
+music went on: {"before":"0:03","after":"0:05","playing":2}
+escape keeps it: "Danny Boy part 1"
+empty keeps it: "Danny Boy part 1"
+in the list: ["Danny Boy  part 1"]
+after a reload: ["Danny Boy  part 1"]
+scans from the version before: ["Danny Boy  part 1","Sheet music, Dec 30","amazing grace"]
+opened: "Sheet music, Dec 30"
+427x795 text 1.56: {"sideways":0,"titleCut":[0,0],"bar":84,"pen":[272,14],"tap":[218,67]}
+360x700 text 2: {"sideways":0,"titleCut":[0,35],"bar":99,"pen":[187,14],"tap":[133,82]}
+320x640 text 1.56: {"sideways":0,"titleCut":[0,27],"bar":84,"pen":[165,14],"tap":[111,67]}
+1280x800 text 1: {"sideways":0,"titleCut":[0,0],"bar":73,"pen":[495,14],"tap":[204,32]}
