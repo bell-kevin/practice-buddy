@@ -1,0 +1,12 @@
+light start: {"texts":62,"low":["2.63 \"Tempo\""],"sideways":0}
+light menu: {"texts":66,"low":["2.63 \"Tempo\""],"sideways":0}
+light scanning: {"texts":70,"low":["2.63 \"Tempo\""],"sideways":0}
+light error: {"texts":65,"low":["2.63 \"Tempo\""],"sideways":0}
+light player: {"texts":61,"low":["3.16 \"Ready\"","2.80 \"Playing\""],"sideways":0}
+light player-all: {"texts":77,"low":["3.16 \"Ready\"","2.80 \"Playing\""],"sideways":0}
+light title-edit: {"texts":76,"low":["3.16 \"Ready\"","2.80 \"Playing\""],"sideways":0}
+light highlight: {"shown":"block","box":[20,197,361,40]}
+light on paper: {"page":"rgb(245, 242, 234)","sheet":"rgb(255, 253, 247)","note":"none","words":"rgb(25, 31, 47)"}
+light recent: {"texts":69,"low":["2.63 \"Tempo\""],"sideways":0}
+light message: {"texts":63,"low":["2.63 \"Tempo\"","4.26 \"On-device score history cleared.\""],"sideways":0}
+light message: ["rgb(236, 253, 243)","rgb(0, 138, 46)","rgb(211, 253, 229)","light"]

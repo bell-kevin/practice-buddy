@@ -1,0 +1,11 @@
+# npm audit report
+
+tar  <=8.2.0
+node-tar: Windows Drive Root Bypasses preservePaths False in PackBase.#finish() via Post-Strip winchars.decode() - https://github.com/advisories/GHSA-q375-c72j-q2hj
+fix available via `npm audit fix`
+node_modules/tar
+
+1 low severity vulnerability
+
+To address all issues, run:
+  npm audit fix
