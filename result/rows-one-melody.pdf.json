@@ -1,0 +1,31 @@
+[
+ {
+  "name": "one-melody-pdf",
+  "seconds": 51,
+  "done": "16 measures · 62 notes",
+  "play": "Pause|Pause 0:07",
+  "peakMB": 1553,
+  "downloadedMB": 157,
+  "steps": [
+   "Opening your pageIt stays on this device.",
+   "Reading the notesStarting the music reader…",
+   "Reading the notesGetting the music reader ready: N of 157 MB. This happens once, so Wi-Fi is best.",
+   "Reading the notesFinding the staves…",
+   "Reading the notesWorking out the notation…"
+  ]
+ },
+ {
+  "name": "one-hymn-sideways-jpg",
+  "seconds": 47,
+  "done": "8 measures · 122 notes",
+  "play": "Pause|Pause 0:06",
+  "peakMB": 1433,
+  "downloadedMB": 157,
+  "steps": [
+   "Opening your pageIt stays on this device.",
+   "Reading the notesStarting the music reader…",
+   "Reading the notesFinding the staves…",
+   "Reading the notesWorking out the notation…"
+  ]
+ }
+]

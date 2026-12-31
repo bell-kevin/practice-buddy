@@ -1,0 +1,10 @@
+connection lost for 7 s: {"cutAtMB":77,"result":"16 measures · 62 notes","downloadedMB":158,"steps":["Opening your page: It stays on this device.","Reading the notes: Starting the music reader…","Reading the notes: Getting the music reader ready: N of 157 MB. This happens once, so Wi-Fi is best.","Reading the notes: Finding the staves…","Reading the notes: Working out the notation…"]}
+wake lock: {"asked":1,"released":1}
+page closed while downloading: {"closedAtMB":89,"result":"16 measures · 62 notes","downloadedMB":161,"steps":["Reading the notes: Starting the music reader…","Reading the notes: Getting the music reader ready: N of 157 MB. This happens once, so Wi-Fi is best.","Reading the notes: Finding the staves…","Reading the notes: Working out the notation…"],"playing":0,"left":[null,["homr-web-models","practice-buddy-reader-pieces"]]}
+page closed on page 2 of 2: {"result":"24 measures · 142 notes","steps":["Picking up where it left off: Your browser had closed Practice Buddy.","Reading page 2 of 2: Starting the music reader…","Reading page 2 of 2: Finding the staves…","Reading page 2 of 2: Working out the notation…"],"downloadedMB":161}
+dark screen took the reader away: {"whileDark":"Reading the notes\n\nFinding the staves…","result":"8 measures · 122 notes","steps":["Opening your page: It stays on this device.","Reading the notes: Starting the music reader…","Reading the notes: Finding the staves…","Reading the notes: Working out the notation…"],"locks":2,"chip":[]}
+closed twice in full view: {"late":true,"dialog":"Reading the notes\n\nStarting the music reader…","alert":"","text":""}
+and the visit after that: {"dialog":"Reading the notes\n\nStarting the music reader…","alert":"","text":""}
+after cancelling, MB still coming: 29
+cancelled: [{"dialog":"","alert":"","text":""},[null,["homr-web-models","practice-buddy-reader-pieces"]]]
+second page with no connection at all: {"result":{"dialog":"","alert":"That didn’t work\n\nThe music reader could not be downloaded. Check your connection and try again. It goes on from where it stopped.\n\nChoose another file","text":""},"seconds":0,"newMB":0}

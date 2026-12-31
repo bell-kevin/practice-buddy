@@ -1,0 +1,14 @@
+melody.musicxml: ["16 measures · 62 notes","played by itself","0:02",[]]
+melody.mxl: ["16 measures · 62 notes","played by itself","0:02",[]]
+sample: ["4 measures · 14 notes","played by itself","0:02,0:08",[]]
+old test address: ["http://127.0.0.1:33387/practiceBuddy/","Practice Buddy: Turn sheet music into sound",[]]
+page from before the update: 1 old notice
+sample on it: ["4 measures · 14 notes","needed Play","0:02,0:08",[]]
+picked with a tap: ["16 measures · 62 notes","played by itself","0:02",[]]
+camera button opens: environment
+setup words left: none
+a text file: That didn’t work
+
+Choose MusicXML, MXL, PDF, PNG, JPG, WebP, TIFF, BMP, HEIC, or HEIF.
+
+Choose another file
