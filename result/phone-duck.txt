@@ -1,0 +1,15 @@
+1s 8080  
+19s buttons []
+30s buttons []
+38s /hello {"id":"s6si","give":null,"ua":"Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36","gpu":"no adapter","lock":true,"locks":true,"caches":"object","memory":4,"size":[412,775,412]}
+39s page s6si|true|||
+40s page s6si|true|||
+75s screen timeout is 15 s, 35 s in: mWakefulness=Asleep mHoldScreenWindow=null
+501s RESULT plain NOT FINISHED 460 s clock  mWakefulness=Asleep mHoldScreenWindow=null
+501s page s6si|false|||
+502s page s6si|true|||
+704s screen off / app left
+705s page s6si|false|||
+708s page s6si|true|||
+749s reports in 45 s of darkness: 4 last state  hidden true
+779s back

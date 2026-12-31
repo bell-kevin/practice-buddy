@@ -1,0 +1,112 @@
+1s 8080  
+7s /hello {"id":"m4a0","give":"melody.pdf","ua":"Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36","gpu":"no adapter","lock":true,"locks":true,"caches":"object","memory":4,"size":[412,783,412]}
+8s page m4a0|false|||
+10s /err m4a0 wake lock granted
+16s page m4a0|false|Reading the notes: Getting the page ready…||
+20s page m4a0|false|Reading the notes: Starting the music reader…||
+26s page m4a0|false|Reading the notes: Getting the music reader ready: N of 157 MB. This happens once, so Wi-Fi is best.||
+44s screen timeout is 15 s, 35 s in: mWakefulness=Awake SCREEN_BRIGHT_WAKE_LOCK 'WindowManager/displayId:0' ON_AFTER_RELEASE ACQ=-33s709ms (uid=1000 pid=563 ws=WorkSource{10146 com.android.chrome}) mHoldScreenWindow=Window{3e5911 u0 com.android.chrome/org.chromium.chrome.browser.ChromeTabbedActivity}
+55s page m4a0|false|Reading the notes: Starting the music reader…||
+104s page m4a0|false|Reading the notes: Finding the staves…||
+470s RESULT plain NOT FINISHED 461 s clock  mWakefulness=Asleep mHoldScreenWindow=null
+471s /hello {"id":"radw","give":null,"ua":"Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36","gpu":"no adapter","lock":true,"locks":true,"caches":"object","memory":4,"size":[412,783,412]}
+471s /err radw wake lock granted
+472s page radw|false|Reading the notes: Getting the page ready…||
+675s screen off / app left
+676s page radw|false|Reading the notes: Starting the music reader…||
+708s page radw|false|Reading the notes: Finding the staves…||
+720s reports in 45 s of darkness: 42 last state Reading the notes: Finding the staves… hidden false
+722s back
+800s page radw|false|Reading the notes: Working out the notation…||
+802s page radw|false|Reading the notes: Starting the music reader…||
+806s page radw|false|Reading the notes: Working out the notation…||
+829s page radw|false|Reading the notes: Reading the notes: staff 3 of 3…||
+830s page radw|false|Reading the notes: Working out the notation…||
+839s page radw|false|||
+840s page radw|false|||16 measures · 62 notes
+844s RESULT dark 16 measures · 62 notes 372 s clock 0:00 mWakefulness=Awake SCREEN_BRIGHT_WAKE_LOCK 'WindowManager/displayId:0' ON_AFTER_RELEASE ACQ=-2m48s335ms (uid=1000 pid=563 ws=WorkSource{10146 com.android.chrome}) mHoldScreenWindow=Window{f6bc513 u0 com.android.chrome/org.chromium.chrome.browser.ChromeTabbedActivity}
+845s page radw|true|||16 measures · 62 notes
+846s /hello {"id":"fydx","give":"minuet-photo.jpg","ua":"Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36","gpu":"no adapter","lock":true,"locks":true,"caches":"object","memory":4,"size":[412,783,412]}
+847s page fydx|false|||
+847s page radw|true|||16 measures · 62 notes
+847s /err fydx wake lock granted
+848s page fydx|false|Reading the notes: Starting the music reader…||
+848s page radw|true|||16 measures · 62 notes
+849s page fydx|false|Reading the notes: Starting the music reader…||
+849s page radw|true|||16 measures · 62 notes
+850s page fydx|false|Reading the notes: Starting the music reader…||
+850s page radw|true|||16 measures · 62 notes
+851s page fydx|false|Reading the notes: Starting the music reader…||
+851s page radw|true|||16 measures · 62 notes
+852s page fydx|false|Reading the notes: Starting the music reader…||
+852s page radw|true|||16 measures · 62 notes
+853s page fydx|false|Reading the notes: Starting the music reader…||
+853s page radw|true|||16 measures · 62 notes
+854s page fydx|false|Reading the notes: Starting the music reader…||
+854s page radw|true|||16 measures · 62 notes
+855s page fydx|false|Reading the notes: Starting the music reader…||
+855s page radw|true|||16 measures · 62 notes
+856s page fydx|false|Reading the notes: Starting the music reader…||
+856s page radw|true|||16 measures · 62 notes
+857s page fydx|false|Reading the notes: Starting the music reader…||
+857s page radw|true|||16 measures · 62 notes
+858s page fydx|false|Reading the notes: Starting the music reader…||
+858s page radw|true|||16 measures · 62 notes
+859s page fydx|false|Reading the notes: Starting the music reader…||
+859s page radw|true|||16 measures · 62 notes
+860s page fydx|false|Reading the notes: Starting the music reader…||
+860s page radw|true|||16 measures · 62 notes
+861s page fydx|false|Reading the notes: Starting the music reader…||
+861s page radw|true|||16 measures · 62 notes
+862s page fydx|false|Reading the notes: Starting the music reader…||
+862s page radw|true|||16 measures · 62 notes
+863s page fydx|false|Reading the notes: Starting the music reader…||
+863s page radw|true|||16 measures · 62 notes
+864s page fydx|false|Reading the notes: Starting the music reader…||
+864s page radw|true|||16 measures · 62 notes
+865s page fydx|false|Reading the notes: Starting the music reader…||
+865s page radw|true|||16 measures · 62 notes
+866s page fydx|false|Reading the notes: Starting the music reader…||
+866s page radw|true|||16 measures · 62 notes
+867s page fydx|false|Reading the notes: Starting the music reader…||
+867s page radw|true|||16 measures · 62 notes
+868s page fydx|false|Reading the notes: Starting the music reader…||
+868s page radw|true|||16 measures · 62 notes
+869s page fydx|false|Reading the notes: Starting the music reader…||
+869s page radw|true|||16 measures · 62 notes
+870s page fydx|false|Reading the notes: Starting the music reader…||
+870s page radw|true|||16 measures · 62 notes
+871s page fydx|false|Reading the notes: Starting the music reader…||
+871s page radw|true|||16 measures · 62 notes
+872s page fydx|false|Reading the notes: Starting the music reader…||
+872s page radw|true|||16 measures · 62 notes
+873s page fydx|false|Reading the notes: Starting the music reader…||
+873s page radw|true|||16 measures · 62 notes
+874s page fydx|false|Reading the notes: Starting the music reader…||
+874s page radw|true|||16 measures · 62 notes
+875s page fydx|false|Reading the notes: Starting the music reader…||
+875s page radw|true|||16 measures · 62 notes
+876s page fydx|false|Reading the notes: Finding the staves…||
+876s page radw|true|||16 measures · 62 notes
+877s page fydx|false|Reading the notes: Finding the staves…||
+877s page radw|true|||16 measures · 62 notes
+878s page fydx|false|Reading the notes: Finding the staves…||
+878s page radw|true|||16 measures · 62 notes
+879s page fydx|false|Reading the notes: Finding the staves…||
+879s page radw|true|||16 measures · 62 notes
+880s page fydx|false|Reading the notes: Finding the staves…||
+880s page radw|true|||16 measures · 62 notes
+881s page fydx|false|Reading the notes: Finding the staves…||
+881s page radw|true|||16 measures · 62 notes
+882s page fydx|false|Reading the notes: Finding the staves…||
+882s app closed
+888s /hello {"id":"cxlv","give":null,"ua":"Mozilla/5.0 (Linux; Android 10; K) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Mobile Safari/537.36","gpu":"no adapter","lock":true,"locks":true,"caches":"object","memory":4,"size":[412,783,412]}
+889s page cxlv|false|Picking up where it left off: Your browser had closed Practice Buddy.||
+892s /err cxlv wake lock granted
+892s page cxlv|false|Reading the notes: Starting the music reader…||
+923s page cxlv|false|Reading the notes: Finding the staves…||
+1004s page cxlv|false|Reading the notes: Working out the notation…||
+1009s page cxlv|false|Reading the notes: Starting the music reader…||
+1013s page cxlv|false|Reading the notes: Working out the notation…||
+1096s page cxlv|false|||32 measures · 196 notes
+1100s RESULT closed 32 measures · 196 notes 255 s clock 0:00 mWakefulness=Awake mHoldScreenWindow=null
