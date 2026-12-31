@@ -3,7 +3,48 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
     <meta name="theme-color" content="#f6f1e7" />
+    <script>
+      // Light, dark or auto colors. This runs before the page is drawn, so a
+      // dark page never starts with a white flash.
+      (() => {
+        const KEY = 'practice-buddy-colors';
+        const root = document.documentElement;
+        const night = matchMedia('(prefers-color-scheme: dark)');
+        const set = (name, value) => {
+          document.querySelector(`meta[name="${name}"]`).content = value;
+        };
+        const show = (choice) => {
+          const pick = choice === 'light' || choice === 'dark' ? choice : 'auto';
+          const dark = pick === 'dark' || (pick === 'auto' && night.matches);
+          root.dataset.colors = pick;
+          root.classList.toggle('dark', dark);
+          set('color-scheme', dark ? 'dark' : 'only light');
+          set('theme-color', dark ? '#131720' : '#f6f1e7');
+          dispatchEvent(new Event('colorschange'));
+        };
+        window.setColors = (choice) => {
+          try {
+            localStorage.setItem(KEY, choice);
+          } catch {
+            // Storage is off: the choice holds until the page is closed.
+          }
+          show(choice);
+        };
+        night.addEventListener('change', () => show(root.dataset.colors));
+        addEventListener('storage', (event) => {
+          if (event.key === KEY || event.key === null) show(localStorage.getItem(KEY));
+        });
+        let saved = null;
+        try {
+          saved = localStorage.getItem(KEY);
+        } catch {
+          // Storage is off.
+        }
+        show(saved);
+      })();
+    </script>
     <meta
       name="description"
       content="Open MusicXML or scan printed sheet music, then listen with tempo, looping, and metronome practice tools. No account required."

@@ -29,6 +29,7 @@ import {
 } from 'react';
 import { toast } from 'sonner';
 import { BrandMark } from './BrandMark';
+import { ColorMenu } from './ColorPicker';
 import ElapsedTime from './ElapsedTime';
 import {
   createStoredScore,
@@ -405,7 +406,7 @@ export default function PracticeBuddyApp() {
       />
 
       <header className="relative z-20 border-b border-[hsl(var(--ink)/0.09)]">
-        <div className="mx-auto flex h-[74px] max-w-7xl items-center justify-between gap-3 px-5 sm:px-8">
+        <div className="relative mx-auto flex h-[74px] max-w-7xl items-center justify-between gap-3 px-5 sm:px-8">
           <a href="#top" aria-label="Practice Buddy home">
             <BrandMark />
           </a>
@@ -420,15 +421,18 @@ export default function PracticeBuddyApp() {
               Free software
             </a>
           </nav>
-          <button
-            type="button"
-            onClick={loadSample}
-            className="inline-flex h-10 items-center gap-2 rounded-full border border-[hsl(var(--ink)/0.18)] bg-white/45 px-4 text-sm font-semibold transition hover:-translate-y-0.5 hover:bg-white"
-          >
-            <Play className="hidden h-3.5 w-3.5 fill-current sm:block" />
-            <span className="hidden sm:inline">Try a sample</span>
-            <span className="sm:hidden">Demo</span>
-          </button>
+          <div className="flex shrink-0 items-center gap-2 sm:gap-3">
+            <ColorMenu />
+            <button
+              type="button"
+              onClick={loadSample}
+              className="hidden h-10 items-center gap-2 rounded-full border border-[hsl(var(--ink)/0.18)] bg-[hsl(var(--raised)/0.45)] px-4 text-sm font-semibold transition hover:-translate-y-0.5 hover:bg-[hsl(var(--raised))] min-[400px]:inline-flex"
+            >
+              <Play className="hidden h-3.5 w-3.5 fill-current sm:block" />
+              <span className="hidden sm:inline">Try a sample</span>
+              <span className="sm:hidden">Demo</span>
+            </button>
+          </div>
         </div>
       </header>
 
@@ -475,7 +479,7 @@ export default function PracticeBuddyApp() {
                     allowSound();
                     cameraInputRef.current?.click();
                   }}
-                  className="group flex min-h-[104px] items-center gap-4 rounded-2xl bg-[hsl(var(--coral-dark))] p-4 text-left text-white shadow-md transition hover:-translate-y-0.5 hover:shadow-lg sm:p-6"
+                  className="group flex min-h-[104px] items-center gap-4 rounded-2xl bg-[hsl(var(--coral-fill-deep))] p-4 text-left text-white shadow-md transition hover:-translate-y-0.5 hover:shadow-lg sm:p-6"
                 >
                   <span className="grid h-14 w-14 shrink-0 place-items-center rounded-2xl bg-white/20">
                     <Camera className="h-7 w-7" />
@@ -493,7 +497,7 @@ export default function PracticeBuddyApp() {
                     allowSound();
                     fileInputRef.current?.click();
                   }}
-                  className="group flex items-center gap-4 rounded-2xl border border-[hsl(var(--ink)/0.12)] bg-[hsl(var(--paper)/0.68)] p-4 text-left transition hover:-translate-y-0.5 hover:border-[hsl(var(--mint)/0.65)] hover:bg-white hover:shadow-md sm:px-6"
+                  className="group flex items-center gap-4 rounded-2xl border border-[hsl(var(--ink)/0.12)] bg-[hsl(var(--paper)/0.68)] p-4 text-left transition hover:-translate-y-0.5 hover:border-[hsl(var(--mint)/0.65)] hover:bg-[hsl(var(--raised))] hover:shadow-md sm:px-6"
                 >
                   <span className="grid h-10 w-14 shrink-0 place-items-center text-[hsl(var(--ink))]">
                     <Upload className="h-5 w-5" />
@@ -576,7 +580,7 @@ export default function PracticeBuddyApp() {
         </section>
 
         {recentsReady && recentScores.length > 0 && (
-          <section className="border-y border-[hsl(var(--ink)/0.08)] bg-white/35">
+          <section className="border-y border-[hsl(var(--ink)/0.08)] bg-[hsl(var(--raised)/0.35)]">
             <div className="mx-auto max-w-7xl px-5 py-12 sm:px-8">
               <div className="mb-6 flex items-end justify-between gap-4">
                 <div>
@@ -688,10 +692,10 @@ export default function PracticeBuddyApp() {
           </div>
         </section>
 
-        <section className="overflow-hidden bg-[hsl(var(--ink))] text-[hsl(var(--paper))]">
+        <section className="overflow-hidden bg-[hsl(var(--band))] text-[hsl(var(--band-ink))]">
           <div className="mx-auto grid max-w-7xl gap-14 px-5 py-20 sm:px-8 lg:grid-cols-2 lg:items-center lg:py-28">
             <div className="relative min-h-[410px]">
-              <div className="animate-score-in absolute left-[5%] top-[3%] w-[88%] rotate-[-3deg] rounded-sm bg-[#fffdf7] p-7 text-[hsl(var(--ink))] shadow-float sm:p-10">
+              <div className="animate-score-in absolute left-[5%] top-[3%] w-[88%] rotate-[-3deg] rounded-sm bg-[hsl(var(--sheet))] p-7 text-[hsl(var(--ink))] shadow-float sm:p-10">
                 <div className="flex items-start justify-between border-b border-[hsl(var(--ink)/0.12)] pb-5">
                   <div>
                     <p className="font-display text-2xl font-semibold">Your score</p>
@@ -710,8 +714,8 @@ export default function PracticeBuddyApp() {
                   <span className="absolute left-[85%] top-[49px] h-12 w-0.5 bg-[hsl(var(--ink))]" />
                 </div>
               </div>
-              <div className="absolute bottom-0 right-0 flex items-center gap-3 rounded-2xl bg-[hsl(var(--coral))] px-5 py-4 shadow-float">
-                <span className="grid h-10 w-10 place-items-center rounded-full bg-white text-[hsl(var(--coral))]">
+              <div className="absolute bottom-0 right-0 flex items-center gap-3 rounded-2xl bg-[hsl(var(--coral-fill))] px-5 py-4 shadow-float">
+                <span className="grid h-10 w-10 place-items-center rounded-full bg-white text-[hsl(var(--coral-fill))]">
                   <Play className="ml-0.5 h-4 w-4 fill-current" />
                 </span>
                 <div>
@@ -747,7 +751,7 @@ export default function PracticeBuddyApp() {
 
         <section id="privacy" className="mx-auto max-w-7xl px-5 py-24 sm:px-8 lg:py-32">
           <div className="grid gap-6 lg:grid-cols-3">
-            <article className="rounded-[2rem] bg-[hsl(var(--mint))] p-8 text-white lg:col-span-2 sm:p-10">
+            <article className="rounded-[2rem] bg-[hsl(var(--mint-fill))] p-8 text-white lg:col-span-2 sm:p-10">
               <LockKeyhole className="h-8 w-8" />
               <h2 className="font-display mt-12 max-w-xl text-4xl font-medium leading-tight sm:text-5xl">
                 Your music stays on your device.
@@ -769,7 +773,7 @@ export default function PracticeBuddyApp() {
           </div>
         </section>
 
-        <section id="open-source" className="border-t border-[hsl(var(--ink)/0.08)] bg-white/35">
+        <section id="open-source" className="border-t border-[hsl(var(--ink)/0.08)] bg-[hsl(var(--raised)/0.35)]">
           <div className="mx-auto grid max-w-7xl gap-10 px-5 py-20 sm:px-8 lg:grid-cols-[1fr_auto] lg:items-end">
             <div>
               <div className="inline-flex items-center gap-2 text-sm font-bold text-[hsl(var(--coral-dark))]">
@@ -857,7 +861,7 @@ export default function PracticeBuddyApp() {
 
       {processing && (
         <div
-          className="fixed inset-0 z-[100] grid place-items-center bg-[hsl(var(--ink)/0.58)] p-5 backdrop-blur-sm"
+          className="fixed inset-0 z-[100] grid place-items-center bg-[hsl(var(--scrim)/0.58)] p-5 backdrop-blur-sm"
           role="dialog"
           aria-modal="true"
           aria-label={processing.title}

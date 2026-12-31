@@ -18,7 +18,7 @@ export default function ScoreTitle({ title, onRename }: ScoreTitleProps) {
         maxLength={120}
         enterKeyHint="done"
         aria-label="Name of this music"
-        className="h-10 w-full min-w-0 rounded-lg border border-[hsl(var(--ink)/0.25)] bg-white px-2 text-base font-bold"
+        className="h-10 w-full min-w-0 rounded-lg border border-[hsl(var(--ink)/0.25)] bg-[hsl(var(--raised))] px-2 text-base font-bold"
         onFocus={(event) => event.target.select()}
         onKeyDown={(event) => {
           if (event.nativeEvent.isComposing) return;

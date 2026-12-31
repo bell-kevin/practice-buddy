@@ -30,6 +30,7 @@ import { soundIsAllowed } from '@/lib/music/sound';
 import type { MusicData } from '@/lib/music/types';
 import type { StoredScore } from '@/lib/scores/types';
 import { BrandMark } from './BrandMark';
+import { ColorPicker } from './ColorPicker';
 import ScoreTitle from './ScoreTitle';
 import SheetMusicDisplay from './SheetMusicDisplay';
 
@@ -273,7 +274,7 @@ export default function PracticeWorkspace({
           <button
             type="button"
             onClick={onClose}
-            className="grid h-11 w-11 shrink-0 place-items-center rounded-xl text-[hsl(var(--ink-soft))] transition hover:bg-white hover:text-[hsl(var(--ink))]"
+            className="grid h-11 w-11 shrink-0 place-items-center rounded-xl text-[hsl(var(--ink-soft))] transition hover:bg-[hsl(var(--raised))] hover:text-[hsl(var(--ink))]"
             aria-label="Back to Practice Buddy home"
           >
             <ArrowLeft className="h-5 w-5" />
@@ -297,7 +298,7 @@ export default function PracticeWorkspace({
           <button
             type="button"
             onClick={downloadMusicXml}
-            className="hidden h-10 items-center gap-2 rounded-xl px-3 text-sm font-semibold text-[hsl(var(--ink-soft))] transition hover:bg-white hover:text-[hsl(var(--ink))] sm:inline-flex"
+            className="hidden h-10 items-center gap-2 rounded-xl px-3 text-sm font-semibold text-[hsl(var(--ink-soft))] transition hover:bg-[hsl(var(--raised))] hover:text-[hsl(var(--ink))] sm:inline-flex"
           >
             <Download className="h-4 w-4" />
             Export XML
@@ -315,7 +316,7 @@ export default function PracticeWorkspace({
       </header>
 
       <main className="mx-auto grid max-w-[1600px] gap-4 p-3 sm:p-5 lg:grid-cols-[minmax(0,1fr)_348px] lg:items-start">
-        <section className="overflow-hidden rounded-[1.35rem] border border-[hsl(var(--ink)/0.12)] bg-[#fffdf7] shadow-paper">
+        <section className="overflow-hidden rounded-[1.35rem] border border-[hsl(var(--ink)/0.12)] bg-[hsl(var(--sheet))] shadow-paper">
           <div className="flex min-h-[54px] items-center justify-between border-b border-[hsl(var(--ink)/0.1)] bg-[hsl(var(--card))] px-3 sm:px-4">
             <div className="flex items-center gap-2 text-xs font-semibold text-[hsl(var(--ink-soft))]">
               <FileMusic className="h-4 w-4 text-[hsl(var(--coral))]" />
@@ -356,7 +357,7 @@ export default function PracticeWorkspace({
 
           {score.recognitionWarning && (
             <div className="flex gap-3 border-b border-[hsl(var(--sun)/0.45)] bg-[hsl(var(--sun)/0.18)] px-4 py-3 text-xs leading-5">
-              <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-amber-700" />
+              <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-[hsl(var(--warn))]" />
               <p>
                 <strong>Check the scan.</strong> Recognition can miss notes, rhythms,
                 voices, repeats, and markings. Compare this playback with your original.
@@ -411,7 +412,7 @@ export default function PracticeWorkspace({
 
             <div className="p-5">
               {parseError ? (
-                <div role="alert" className="rounded-xl bg-red-50 p-4 text-sm leading-6 text-red-800">
+                <div role="alert" className="rounded-xl bg-[hsl(var(--alert))] p-4 text-sm leading-6 text-[hsl(var(--alert-ink))]">
                   <p className="font-bold">Playback could not be prepared</p>
                   <p className="mt-1">{parseError}</p>
                 </div>
@@ -434,7 +435,7 @@ export default function PracticeWorkspace({
                     <button
                       type="button"
                       onClick={togglePlayback}
-                      className="inline-flex h-12 flex-1 items-center justify-center gap-2 rounded-2xl bg-[hsl(var(--coral))] font-bold text-white shadow-sm transition hover:-translate-y-0.5 hover:bg-[hsl(var(--coral-dark))]"
+                      className="inline-flex h-12 flex-1 items-center justify-center gap-2 rounded-2xl bg-[hsl(var(--coral-fill))] font-bold text-white shadow-sm transition hover:-translate-y-0.5 hover:bg-[hsl(var(--coral-fill-deep))]"
                     >
                       {isPlaying ? (
                         <>
@@ -621,16 +622,21 @@ export default function PracticeWorkspace({
             </section>
           )}
 
+          <section className="rounded-[1.35rem] border border-[hsl(var(--ink)/0.12)] bg-[hsl(var(--card))] p-5 shadow-sm">
+            <h2 className="mb-4 text-sm font-bold">Colors</h2>
+            <ColorPicker />
+          </section>
+
           <p className="px-2 text-center text-[11px] leading-5 text-[hsl(var(--ink-soft))]">
-            Keyboard: <kbd className="rounded border bg-white px-1.5 py-0.5 font-sans">Space</kbd>{' '}
-            play/pause · <kbd className="rounded border bg-white px-1.5 py-0.5 font-sans">Home</kbd>{' '}
+            Keyboard: <kbd className="rounded border bg-[hsl(var(--raised))] px-1.5 py-0.5 font-sans">Space</kbd>{' '}
+            play/pause · <kbd className="rounded border bg-[hsl(var(--raised))] px-1.5 py-0.5 font-sans">Home</kbd>{' '}
             restart
           </p>
         </aside>
       </main>
 
       {musicData && !parseError && (
-        <div className="fixed inset-x-0 bottom-0 z-50 border-t border-[hsl(var(--ink)/0.12)] bg-[hsl(var(--card)/0.96)] p-3 shadow-[0_-12px_40px_hsl(var(--ink)/0.12)] backdrop-blur-xl lg:hidden">
+        <div className="fixed inset-x-0 bottom-0 z-50 border-t border-[hsl(var(--ink)/0.12)] bg-[hsl(var(--card)/0.96)] p-3 shadow-[0_-12px_40px_hsl(var(--scrim)/0.12)] backdrop-blur-xl lg:hidden">
           <div className="mx-auto flex max-w-xl items-center gap-3">
             <button
               type="button"
@@ -643,7 +649,7 @@ export default function PracticeWorkspace({
             <button
               type="button"
               onClick={togglePlayback}
-              className="inline-flex h-12 flex-1 items-center justify-center gap-2 rounded-2xl bg-[hsl(var(--coral))] font-bold text-white"
+              className="inline-flex h-12 flex-1 items-center justify-center gap-2 rounded-2xl bg-[hsl(var(--coral-fill))] font-bold text-white"
             >
               {isPlaying ? (
                 <>
