@@ -1,0 +1,76 @@
+name: Scan check (temporary)
+on:
+  push:
+    branches: ["scan-check-phones"]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - uses: actions/cache@v5
+        with: { path: node_modules/.cache/scan-reader, key: scan-reader-1 }
+      - run: mkdir out; npm run build 2>&1 | tee out/build.txt; test -f dist/index.html
+      - name: The same step as in the deploy workflow
+        run: |
+          mkdir live && cd live
+          curl -fsSo index.html "$SITE/"
+          for round in 1 2 3; do
+            for file in $(grep -ohE '[A-Za-z0-9_.-]+-[A-Za-z0-9_-]{8}\.(js|mjs|css|wasm|png)' * | sort -u); do
+              [ -e "$file" ] || [ -e "../dist/assets/$file" ] || curl -fsSo "$file" "$SITE/assets/$file" || true
+            done
+          done
+          rm index.html && { cp -v ./* ../dist/assets/ || true; }
+        env:
+          SITE: https://bell-kevin.github.io/practiceBuddy
+      - run: |
+          curl -fsS https://bell-kevin.github.io/practiceBuddy/ > old-index.html; cp old-index.html out/; ls -la dist dist/assets dist/reader dist/scan-test > out/ls.txt; cat dist/reader/models.json >> out/ls.txt; du -sm dist >> out/ls.txt; npm audit > out/audit.txt || true
+          bash .github/scan-check/pages.sh > out/pages.txt 2>&1; pdfunite pages/melody.pdf pages/cello.pdf pages/two.pdf
+      - uses: actions/upload-artifact@v6
+        with: { name: site, path: "dist\npages\nold-index.html\n", retention-days: 1, compression-level: 0 }
+      - if: always()
+        uses: actions/upload-artifact@v6
+        with: { name: out-build, path: out, retention-days: 1 }
+  read:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { label: colors-paint, files: "" }
+          - { label: colors-dark, files: "" }
+          - { label: colors-light, files: "" }
+          - { label: colors-play, files: "" }
+          - { label: colors-sizes, files: "" }
+          - { label: site, files: "" }
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v7
+        with: { name: site }
+      - env: { LIMIT: 700 }
+        run: |
+          cd .github/scan-check && npm init -y >/dev/null && npm i --ignore-scripts --no-audit --no-fund playwright-core@1.55.0 >/dev/null
+          if [ ${{ matrix.label }} = webkit ]; then npx playwright-core install --with-deps webkit >/dev/null; fi; cd ../..
+          mkdir -p out/read; cp -r .github/scan-check /tmp/w; cp old-index.html /tmp/w/; if [ ${{ matrix.label }} = gpu ]; then sudo apt-get install -yq mesa-vulkan-drivers >/dev/null; fi; node /tmp/w/read.mjs dist pages out ${{ matrix.label }} ${{ matrix.files }} 2>&1 | tee out/log-${{ strategy.job-index }}.txt
+      - if: always()
+        uses: actions/upload-artifact@v6
+        with: { name: "out-read-${{ strategy.job-index }}", path: out, retention-days: 1 }
+  publish:
+    needs: [build, read]
+    if: always()
+    runs-on: ubuntu-latest
+    permissions: { contents: write }
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v7
+        with: { pattern: "out-*", path: result, merge-multiple: true }
+      - run: |
+          git config user.name Claude; git config user.email noreply@anthropic.com
+          git checkout -q -b r-$GITHUB_RUN_ID; git add -f result; git commit -qm "[results] ${{ github.run_id }}"; git push origin HEAD:refs/heads/scan-check-results-${{ github.run_id }} --force
