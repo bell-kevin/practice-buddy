@@ -1,0 +1,13 @@
+visit 1: note on arrival: null
+visit 1: shows: {"dialog":"Reading the notes\n\nFinding the staves…","alert":"","text":""}
+visit 1: note before the crash: "{\"on\":\"processor\",\"away\":false,\"restarts\":0,\"at\":1798687301055}"
+visit 1: crashed: true
+visit 2: note on arrival: "{\"on\":\"processor\",\"away\":false,\"restarts\":0,\"at\":1798687301055}"
+visit 2: shows: {"dialog":"Reading the notes\n\nFinding the staves…","alert":"","text":""}
+visit 2: note before the crash: "{\"on\":\"processor\",\"away\":false,\"restarts\":1,\"at\":1798687318077}"
+visit 2: crashed: true
+visit 3: note on arrival: "{\"on\":\"processor\",\"away\":false,\"restarts\":1,\"at\":1798687318077}"
+visit 3: shows: {"dialog":"","alert":"That didn’t work\n\nYour browser closed the page while it was reading, most likely because this device ran low on memory. Close other apps and tabs and try again with one page, or use a computer.\n\nChoose another file","text":""}
+    The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+    The AudioContext was not allowed to start. It must be resumed (or created) after a user gesture on the page. https://developer.chrome.com/blog/autoplay/#web_audio
+the visit after that: {"dialog":"","alert":"","text":""}
