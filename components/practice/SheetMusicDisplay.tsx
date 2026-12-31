@@ -2,7 +2,7 @@
 
 import { AlertTriangle, Loader2 } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
-import { OpenSheetMusicDisplay } from 'opensheetmusicdisplay';
+import { CursorType, OpenSheetMusicDisplay } from 'opensheetmusicdisplay';
 
 interface SheetMusicDisplayProps {
   musicXml: string;
@@ -50,7 +50,8 @@ export default function SheetMusicDisplay({
           followCursor: true,
           cursorsOptions: [
             {
-              type: 0,
+              // The whole measure, since that is how closely playback is followed.
+              type: CursorType.CurrentArea,
               color: '#ed654f',
               alpha: 0.24,
               follow: true,
@@ -135,7 +136,7 @@ export default function SheetMusicDisplay({
       aria-busy={loading}
     >
       {loading && (
-        <div className="absolute inset-0 z-10 grid min-h-[420px] place-items-center bg-[#fffdf7]">
+        <div className="absolute inset-0 z-10 grid min-h-[420px] place-items-center bg-[hsl(var(--sheet))]">
           <div className="flex items-center gap-3 text-sm text-[hsl(var(--ink-soft))]">
             <Loader2 className="h-5 w-5 animate-spin text-[hsl(var(--coral))]" />
             Engraving your score…
@@ -143,7 +144,7 @@ export default function SheetMusicDisplay({
         </div>
       )}
       {error ? (
-        <div className="grid min-h-[420px] place-items-center bg-[#fffdf7] px-6 text-center">
+        <div className="grid min-h-[420px] place-items-center bg-[hsl(var(--sheet))] px-6 text-center">
           <div className="max-w-md">
             <AlertTriangle className="mx-auto h-8 w-8 text-[hsl(var(--coral))]" />
             <h2 className="mt-4 text-lg font-bold">This notation could not be displayed</h2>
@@ -154,7 +155,7 @@ export default function SheetMusicDisplay({
           </div>
         </div>
       ) : (
-        <div ref={containerRef} className="min-h-[420px] w-full bg-[#fffdf7] p-3 sm:p-6" />
+        <div ref={containerRef} className="notation isolate min-h-[420px] w-full bg-[hsl(var(--sheet))] p-3 sm:p-6" />
       )}
     </div>
   );

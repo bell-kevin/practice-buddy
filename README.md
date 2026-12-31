@@ -21,6 +21,7 @@ repository. Any other static web host works too.
 - Hear it on a recorded grand piano, with Tone.js and the browser Web Audio API.
 - Change tempo from 30 to 220 BPM, seek, restart, enable a metronome, and loop
   a range of measures.
+- Pick light or dark colors, or let them follow your device.
 - Zoom the score and export the current score as MusicXML.
 - Reopen or remove recent scores stored in the browser.
 - Try the included public-domain sample.
