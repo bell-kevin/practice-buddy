@@ -28,6 +28,7 @@ import { AudioEngine } from '@/lib/music/engine';
 import { musicXMLParser } from '@/lib/music/parser';
 import { soundIsAllowed } from '@/lib/music/sound';
 import type { MusicData } from '@/lib/music/types';
+import { stayAwake } from '@/lib/stay-awake';
 import type { StoredScore } from '@/lib/scores/types';
 import { BrandMark } from './BrandMark';
 import { ColorPicker } from './ColorPicker';
@@ -137,6 +138,10 @@ export default function PracticeWorkspace({
       document.removeEventListener('visibilitychange', start);
     };
   }, [startPlaying, drawn, musicData]);
+
+  // A piece of several pages outlasts the time a phone waits before its screen
+  // goes dark, and many phones stop the sound along with the screen.
+  useEffect(() => (isPlaying ? stayAwake() : undefined), [isPlaying]);
 
   useEffect(() => {
     if (!isPlaying) return;
