@@ -15,7 +15,7 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@radix-ui/react-slider": "^1.2.0",
+    "@radix-ui/react-slider": "^1.7.3",
     "@radix-ui/react-switch": "^1.1.0",
     "clsx": "^2.1.1",
     "homr-web": "0.6.3",
