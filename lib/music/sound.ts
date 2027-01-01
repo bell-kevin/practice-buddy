@@ -1,4 +1,5 @@
 import * as Tone from 'tone';
+import { allowSilence } from './dark-screen';
 
 /**
  * Browsers let a page make sound only after a tap. Called on the tap that
@@ -6,6 +7,7 @@ import * as Tone from 'tone';
  */
 export function allowSound() {
   void Tone.start().catch(() => {});
+  allowSilence();
 }
 
 /** Whether music would be heard if it started now, without another tap. */

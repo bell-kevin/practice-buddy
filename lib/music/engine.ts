@@ -7,6 +7,8 @@ const MIN_BPM = 1;
 const MAX_BPM = 1000;
 /** Play waits this long for the piano. After that the synth starts, and the piano takes over. */
 const PIANO_WAIT_MS = 2500;
+/** A note that is late by more than this, in seconds, is left out. */
+const MISSED = 0.5;
 
 interface NotePlaybackEvent {
   time: string;
@@ -447,6 +449,8 @@ export class AudioEngine {
       };
     });
     this.notePart = new Tone.Part<NotePlaybackEvent>((time, event) => {
+      // After a pause forced by the phone, what was missed would sound all at once.
+      if (time < Tone.immediate() - MISSED) return;
       const duration = Tone.Time(event.duration).toSeconds();
       if (this.piano) {
         this.piano.play(event.midi, duration, time, event.velocity);
