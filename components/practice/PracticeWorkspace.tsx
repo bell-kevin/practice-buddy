@@ -24,11 +24,16 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { toast } from 'sonner';
 import { Slider } from '@/components/ui/slider';
 import { Switch } from '@/components/ui/switch';
+import {
+  leaveLockScreen,
+  playInTheDark,
+  showOnLockScreen,
+  showPosition,
+} from '@/lib/music/dark-screen';
 import { AudioEngine } from '@/lib/music/engine';
 import { musicXMLParser } from '@/lib/music/parser';
-import { soundIsAllowed } from '@/lib/music/sound';
+import { allowSound, soundIsAllowed } from '@/lib/music/sound';
 import type { MusicData } from '@/lib/music/types';
-import { stayAwake } from '@/lib/stay-awake';
 import type { StoredScore } from '@/lib/scores/types';
 import { BrandMark } from './BrandMark';
 import { ColorPicker } from './ColorPicker';
@@ -140,8 +145,9 @@ export default function PracticeWorkspace({
   }, [startPlaying, drawn, musicData]);
 
   // A piece of several pages outlasts the time a phone waits before its screen
-  // goes dark, and many phones stop the sound along with the screen.
-  useEffect(() => (isPlaying ? stayAwake() : undefined), [isPlaying]);
+  // goes dark.
+  useEffect(() => (isPlaying ? playInTheDark() : undefined), [isPlaying]);
+  useEffect(() => leaveLockScreen, []);
 
   useEffect(() => {
     if (!isPlaying) return;
@@ -193,22 +199,27 @@ export default function PracticeWorkspace({
     return () => window.removeEventListener('keydown', handleKey);
   });
 
-  const togglePlayback = useCallback(async () => {
+  const play = useCallback(async () => {
     const engine = engineRef.current;
     if (!engine || !musicData || parseError) return;
 
+    allowSound();
     try {
-      if (isPlaying) {
-        engine.pause();
-        setIsPlaying(false);
-      } else {
-        await engine.play();
-        setIsPlaying(true);
-      }
+      await engine.play();
+      setIsPlaying(true);
     } catch {
       toast.error('Audio could not start. Check this browser’s sound permissions.');
     }
-  }, [isPlaying, musicData, parseError]);
+  }, [musicData, parseError]);
+
+  const pause = useCallback(() => {
+    const engine = engineRef.current;
+    if (!engine?.getPlaybackState().isPlaying) return;
+    engine.pause();
+    setIsPlaying(false);
+  }, []);
+
+  const togglePlayback = () => (isPlaying ? pause() : play());
 
   const restart = useCallback(async () => {
     const engine = engineRef.current;
@@ -238,6 +249,21 @@ export default function PracticeWorkspace({
     setElapsedSeconds(engine.getCurrentTime());
   }, []);
 
+  useEffect(
+    () =>
+      showOnLockScreen({
+        title: score.title,
+        composer: score.composer || '',
+        play: () => void play(),
+        pause,
+        seekToSeconds: (seconds) => {
+          engineRef.current?.seekToSeconds(seconds);
+          seek(engineRef.current?.getCurrentBeat() ?? 0);
+        },
+      }),
+    [score.title, score.composer, play, pause, seek]
+  );
+
   const currentMeasureIndex = useMemo(() => {
     if (!musicData?.measureMap.length) return 0;
     let index = 0;
@@ -252,6 +278,11 @@ export default function PracticeWorkspace({
     if (!musicData) return 0;
     return musicData.durationSeconds * (musicData.tempo / tempo);
   }, [musicData, tempo]);
+
+  useEffect(
+    () => showPosition(elapsedSeconds, adjustedDuration, isPlaying),
+    [elapsedSeconds, adjustedDuration, isPlaying]
+  );
 
   const downloadMusicXml = useCallback(() => {
     const blob = new Blob([score.xml], { type: 'application/vnd.recordare.musicxml+xml' });

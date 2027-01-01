@@ -42,10 +42,15 @@ of git; `npm run dev` and `npm run build` do this on their own. The browser load
 the reader only when someone opens a photo or PDF.
 
 Phones pause or close pages while their screen is dark, so nothing starts over.
-`stay-awake.ts` keeps the screen on while pages are read and while music plays,
-`reader-models.ts` downloads the models in small pieces that the browser keeps,
-and `unfinished-scan.ts` keeps the file and the pages that are already read, so
-the scan goes on when the page is opened again.
+`stay-awake.ts` keeps the screen on while pages are read, `reader-models.ts`
+downloads the models in small pieces that the browser keeps, and
+`unfinished-scan.ts` keeps the file and the pages that are already read, so the
+scan goes on when the page is opened again.
+
+Music goes on while the screen is dark. Phones allow that to pages that play a
+recording, so `lib/music/dark-screen.ts` plays a silent one along with the piano,
+and answers the buttons on the lock screen. Browsers that show no such buttons,
+like the ones built into some Android apps, keep the screen on instead.
 
 ## Run it on your computer
 

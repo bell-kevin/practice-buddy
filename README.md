@@ -27,6 +27,7 @@ No music at hand? **Hear a sample first** plays a short tune.
 - **Loop the hard part:** pick the first and last measure, and it repeats them.
 - **Turn on the metronome:** it clicks on every beat.
 - **Jump around:** drag the slider to start anywhere.
+- **Let the screen go dark:** the music goes on, and you can pause it from the lock screen.
 - **Give it a name:** a scan starts out named by its date. Tap the title to change it.
 - **Come back to it:** the pieces you opened last are on the first screen.
 - **Light, dark or auto:** auto follows your phone or computer.
