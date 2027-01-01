@@ -18,7 +18,7 @@
     "@radix-ui/react-slider": "^1.7.3",
     "@radix-ui/react-switch": "^1.1.0",
     "clsx": "^2.1.1",
-    "homr-web": "0.6.3",
+    "homr-web": "0.6.6",
     "jszip": "^3.10.1",
     "lucide-react": "^0.446.0",
     "opensheetmusicdisplay": "^2.1.0",
