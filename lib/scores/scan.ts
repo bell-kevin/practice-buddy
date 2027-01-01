@@ -9,7 +9,7 @@
 
 import type { Backend, Progress, Recognizer } from 'homr-web';
 import { DownloadStopped, downloadModels, untilVisible, type ReaderKind } from './reader-models';
-import { stayAwake } from './stay-awake';
+import { stayAwake } from '../stay-awake';
 import {
   beginScan,
   finishedPage,

@@ -499,13 +499,15 @@ export class AudioEngine {
         this.synth?.releaseAll(time);
         this.metronome?.triggerRelease(time);
 
-        Tone.getDraw().schedule(() => {
+        // Not through Tone.getDraw(): nothing is drawn while the page is hidden,
+        // so music that ends on a dark screen would seem to play forever.
+        Tone.getContext().setTimeout(() => {
           if (this.disposed || this.loopRange) return;
           this.cachedBeat = data.totalBeats;
           this.playing = false;
           this.hasEnded = true;
           this.onEnded?.();
-        }, time);
+        }, time - Tone.immediate());
       }, ticks(this.beatToTicks(data.totalBeats)));
     }
   }
