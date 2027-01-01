@@ -95,27 +95,43 @@ async function readFile(
     window.addEventListener('pagehide', noteLeaving);
   }
 
+  /** Empty when the page has no music on it. */
+  const readIndex = async (index: number, again = false): Promise<string> => {
+    const title =
+      pages.count > 1
+        ? `Reading page ${index + 1} of ${pages.count}${again ? ' again' : ''}`
+        : 'Reading the notes';
+    onStep({ title, detail: 'Getting the page ready…' });
+    const result = await readPage(await pages.render(index, again), signal, (detail) =>
+      onStep({ title, detail })
+    );
+    if (result.ok) return result.musicXml;
+    // A cover or a page of text has no music on it, which is no reason to
+    // give up on the pages that do.
+    if (result.error === 'not_music') return '';
+    throw new Error(messageFor(result.error));
+  };
+
   const read: string[] = [];
-  let problem = '';
   try {
     for (let index = 0; index < pages.count; index++) {
       if (signal.aborted) throw cancelled();
       let musicXml = keep ? await finishedPage(index) : undefined;
       if (musicXml === undefined) {
-        const title =
-          pages.count > 1 ? `Reading page ${index + 1} of ${pages.count}` : 'Reading the notes';
-        onStep({ title, detail: 'Getting the page ready…' });
-        const result = await readPage(await pages.render(index), signal, (detail) =>
-          onStep({ title, detail })
-        );
-        // A cover or a page of text has no music on it, which is no reason to
-        // give up on the pages that do.
-        if (!result.ok && result.error !== 'not_music') throw new Error(messageFor(result.error));
-        musicXml = result.ok ? result.musicXml : '';
+        musicXml = await readIndex(index);
         if (keep) await keepPage(index, musicXml);
       }
-      if (musicXml) read.push(musicXml);
-      else problem = messageFor('not_music');
+      read.push(musicXml);
+    }
+
+    for (const index of CAN_SOFTEN ? pagesShortOfStaves(read) : []) {
+      const again = await readIndex(index, true).catch((error) => {
+        if (signal.aborted) throw error;
+        return ''; // The first reading is still there.
+      });
+      if (!isFuller(again, read[index])) continue;
+      read[index] = again;
+      if (keep) await keepPage(index, again);
     }
   } finally {
     letSleep();
@@ -126,15 +142,50 @@ async function readFile(
     }
   }
 
-  if (!read.length) throw new Error(problem);
-  return joinPages(read);
+  const music = read.filter(Boolean);
+  if (!music.length) throw new Error(messageFor('not_music'));
+  return joinPages(music);
+}
+
+/* ------------------------------------------------------ Second readings -- */
+
+const count = (musicXml: string) => {
+  const page = new DOMParser().parseFromString(musicXml || '<none/>', 'application/xml');
+  const parts = Array.from(page.querySelectorAll('score-partwise > part'));
+  return {
+    /** Staves that are played at the same time: two for piano. */
+    staves: parts.reduce(
+      (sum, part) => sum + Number(part.querySelector('staves')?.textContent ?? 1),
+      0
+    ),
+    notes: page.querySelectorAll('pitch').length,
+  };
+};
+
+/**
+ * Now and then the reader overlooks a staff all the way down a page, such as
+ * one hand of a piano piece. Such a page has fewer staves than most others.
+ */
+function pagesShortOfStaves(pages: string[]): number[] {
+  const staves = pages.map((page) => count(page).staves);
+  const pagesWith = (number: number) => staves.filter((other) => other === number).length;
+  const [usual] = staves
+    .filter((number) => number > 0)
+    .sort((a, b) => pagesWith(b) - pagesWith(a) || b - a);
+  return [...staves.keys()].filter((index) => staves[index] > 0 && staves[index] < usual);
+}
+
+function isFuller(reading: string, other: string): boolean {
+  const [a, b] = [count(reading), count(other)];
+  return a.staves > b.staves || (a.staves === b.staves && a.notes > b.notes);
 }
 
 /* ---------------------------------------------------------------- Pages -- */
 
 interface Pages {
   count: number;
-  render: (index: number) => Promise<ImageBitmap>;
+  /** `soft` blurs the page of a PDF a little, for a second reading. */
+  render: (index: number, soft: boolean) => Promise<ImageBitmap>;
 }
 
 const isPdf = (file: File) => file.type === 'application/pdf' || /\.pdf$/i.test(file.name);
@@ -183,16 +234,30 @@ async function openPdf(file: File): Promise<Pages> {
 
   return {
     count: document.numPages,
-    render: async (index) => {
+    render: async (index, soft) => {
       const page = await document.getPage(index + 1);
       const { width, height } = page.getViewport({ scale: 1 });
       const viewport = page.getViewport({ scale: LONGEST_SIDE / Math.max(width, height) });
       return onWhite(viewport.width, viewport.height, async (context) => {
         await page.render({ canvas: context.canvas, canvasContext: context, viewport }).promise;
         page.cleanup();
+        if (soft) soften(context);
       });
     },
   };
+}
+
+/** Safari has no filters for canvases. A second reading would bring nothing new there. */
+const CAN_SOFTEN = 'filter' in CanvasRenderingContext2D.prototype;
+
+/**
+ * Blurs the page a little. The reader learned from photos and scans, and what
+ * it overlooks on the razor-sharp page of a PDF it mostly finds on a soft one.
+ */
+function soften(context: CanvasRenderingContext2D) {
+  context.filter = 'blur(2px)';
+  context.drawImage(context.canvas, 0, 0);
+  context.filter = 'none';
 }
 
 /** The reader ignores transparency, so a see-through PNG would come out black. */
